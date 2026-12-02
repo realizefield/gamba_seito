@@ -121,12 +121,35 @@ canvas#cf{position:fixed;inset:0;pointer-events:none;z-index:50}
 footer{text-align:center;color:var(--sub);font-size:.8rem;padding:20px}
 @media(max-width:560px){body{font-size:17px}.big{font-size:1.5rem}.nr .lab{min-width:7.5em;font-size:.85rem}}
 .choice svg{max-width:100%;height:auto;display:block;margin:4px auto 0}
+.choices{grid-template-columns:repeat(2,1fr)}
 .choices:has(svg){grid-template-columns:1fr}
 table.tb{border-collapse:collapse;margin:8px auto;font-size:1.05rem}
 table.tb th,table.tb td{border:1px solid var(--blue);padding:4px 12px;text-align:center}
 table.tb th{background:var(--blue-l)}
 .stem svg,.card svg,.fade svg{max-width:100%;height:auto}
 nav.chap button{min-width:118px;font-size:.8rem}
+.idx-head{text-align:center;margin:6px 0 12px}.idx-t{font-size:1.5rem;font-weight:700;color:var(--blue-d)}.idx-s{font-size:.9rem;color:#555}
+.stat{display:flex;align-items:center;gap:22px;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px 18px;margin-bottom:10px;flex-wrap:wrap}
+.sn{text-align:center;line-height:1.2}.sn b{display:block;font-size:2rem;color:var(--blue-d)}.sn.g b{color:var(--green)}.sn.o b{color:var(--orange)}.sn span{font-size:.75rem;color:#666}
+.sbar{flex:1;min-width:200px}.sbar span{font-size:.8rem;color:#666}.pb{height:14px;background:#eee;border-radius:8px;overflow:hidden;margin:2px 0}.pb i{display:block;height:100%;background:#2fbf6a;border-radius:8px;transition:width .6s}.sbar small{font-size:.75rem;color:#777}
+.legend{background:#fff;border:1px solid #ddd;border-radius:12px;padding:8px 14px;margin-bottom:14px;font-size:.8rem;line-height:2.2}
+.lg{display:inline-block;padding:0 8px;margin:0 6px 0 4px;border-radius:4px;border:1px solid #ccc}.lg.l0{background:#fff}.lg.l1{background:#eefaf1}.lg.l3{background:#dbeaf8}
+.lv{display:inline-block;font-size:.72rem;font-weight:700;padding:1px 9px;border-radius:12px;margin-left:6px;white-space:nowrap}.lv1{background:#d6f3df;color:#1c6b3c}.lv2{background:#d8eafc;color:#1d4f86}.lv3{background:#ffe9cf;color:#a2500e}.lv4{background:#fddde4;color:#a3203f}
+.grp{background:#fff;border:1px solid #ddd;border-radius:12px;overflow:hidden;margin-bottom:16px}
+.gh{color:#fff;font-weight:700;padding:10px 16px;font-size:1.05rem;display:flex;justify-content:space-between}.gc{font-size:.85rem;opacity:.95}
+.g1 .gh{background:#1f5476}.g2 .gh{background:#c9701f}.g3 .gh{background:#238451}.g4 .gh{background:#7a3b8f}
+.row{display:flex;align-items:center;border-top:1px solid #e5e5e5;background:#fff}.row.l1{background:#eefaf1}.row.l3{background:#dbeaf8}
+.rn{width:46px;text-align:center;font-size:.95rem;color:#555;align-self:stretch;display:flex;align-items:center;justify-content:center;background:#f4f4f4;border-right:1px solid #e5e5e5}
+.rb{flex:1;padding:8px 12px;min-width:0}.rt{font-weight:700;font-size:1rem;line-height:1.5}.tg{display:inline-block;font-size:.7rem;background:#2b78b8;color:#fff;border-radius:10px;padding:0 9px;margin-left:6px;font-weight:700}
+.rd{font-size:.82rem;color:#666;line-height:1.5}.rs{margin-top:2px}.sb{display:inline-block;font-size:.72rem;background:#ececec;color:#666;border-radius:10px;padding:1px 10px}.sb.on{background:#2f8dc9;color:#fff}.row.l1 .sb.on{background:#2fae5f}.dt{margin-left:6px;color:#888}
+.ra{display:flex;align-items:center;gap:6px;padding:0 12px}.open{background:#1f5476;color:#fff;border:0;border-radius:20px;padding:9px 16px;font:inherit;font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap}.row.l1 .open{background:#2fae5f}.row.l3 .open{background:#2f7fc0}
+.star{background:none;border:0;font-size:1.4rem;cursor:pointer;padding:0 4px;color:#e0a000}
+.reset{text-align:center;margin-top:8px}.reset button{background:#fff;border:1px solid #c33;color:#c33;border-radius:8px;padding:6px 14px;font:inherit;font-size:.8rem;cursor:pointer}
+.back{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:20px;padding:5px 16px;font:inherit;font-weight:700;cursor:pointer;margin-bottom:6px}
+.ctitle{margin:4px 0 10px;color:var(--blue-d)}.card.clear{border:2px solid var(--green);background:var(--green-l)}
+.rvb{background:#fff4e8;border:2px solid var(--orange);color:#a2500e;border-radius:20px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}.rvb.on{background:var(--orange);color:#fff}
+.open,.star,.tabs button,.choice,.btn{min-height:44px}.star{min-width:44px}
+@media(max-width:560px){.ra{flex-direction:column;padding:6px}.rn{width:34px}.stat{gap:12px}}
 </style>
 </head>
 <body>
@@ -135,7 +158,7 @@ nav.chap button{min-width:118px;font-size:.8rem}
     <h1>数学Ⅰ　不等式（一次不等式・絶対値）<small>GAMBA 高校数学　江原予備校</small></h1>
     <a href="https://realizefield.github.io/gamba_seito/gamba_seito.html">GAMBAトップへ</a>
   </div>
-  <nav class="chap" id="chap"></nav>
+  
 </header>
 <main id="main"></main>
 <footer>江原予備校 GAMBA　／　当校テキスト「数学Ⅰ　不等式」をもとに作成</footer>
@@ -199,6 +222,7 @@ function renderQuiz(host,qs,o){
     if(o.onDone)o.onDone(ok,qs.length,pass);
     sumBox.scrollIntoView({behavior:'smooth',block:'center'});
   };
+  if(mode==='confirm'){timerEl=el('div','timer');wrap.appendChild(timerEl);const t0=Date.now();const tk=()=>{const s=Math.floor((Date.now()-t0)/1000);timerEl.textContent='⏱ 経過時間 '+Math.floor(s/60)+'分'+String(s%60).padStart(2,'0')+'秒';};tk();timerId=setInterval(tk,1000);}
   if(mode==='final'&&o.minutes){
     timerEl=el('div','timer');wrap.appendChild(timerEl);
     let left=o.minutes*60;
@@ -287,6 +311,22 @@ const exPage=c=>h=>{
 const PAGES={};
 for(let i=1;i<=24;i++)PAGES['c'+i]={learn:learnPage('c'+i),ex:exPage('c'+i)};
 
+const INFO={
+ c1:['不等号の読み方と、不等式の6つの性質','基礎'],c2:['一次不等式の解き方・向きが逆になるとき','基礎'],c3:['係数・かっこ・分数がある不等式','標準'],
+ c4:['数直線に範囲をかく（○と●）','基礎'],c5:['代金の文章題を不等式で解く','標準'],c6:['連立不等式（共通部分）','標準'],
+ c7:['連立不等式の解き方の流れ','標準'],c8:['A＜B＜C の形の不等式','標準'],c9:['整数・個数の問題','標準'],
+ c10:['自然数・整数解を数直線で探す','標準'],c11:['x,y の範囲から x＋y・x−y の範囲','応用'],c12:['四捨五入で表された数の範囲','標準'],
+ c13:['整数が何個あるかから範囲を決める','応用'],c14:['速さ・時間・道のりの問題','応用'],c15:['入場料・団体割引の問題','応用'],
+ c16:['定価・原価・利益の問題','応用'],c17:['食塩水の濃度の問題','応用'],c18:['配る・過不足の問題','応用'],
+ c19:['|X|＝A は X＝±A（簡便法）','標準'],c20:['|X|＜A は内側・|X|＞A は外側','標準'],c21:['右辺にも x がある絶対値の方程式','応用'],
+ c22:['絶対値が2つの方程式（3つの範囲）','発展'],c23:['場合分けで解く絶対値の不等式','応用'],c24:['絶対値が2つの不等式','発展'],
+ fin1:['第1〜9章から10問・20分・8問で合格','標準'],fin2:['第10〜18章から10問・20分・8問で合格','応用'],fin3:['第19〜24章から10問・20分・8問で合格','応用']};
+const LV={'基礎':['📗','lv1'],'標準':['📘','lv2'],'応用':['📙','lv3'],'発展':['📕','lv4']};
+const GROUPS=[
+ {t:'📖 基本　〜性質・解き方・連立〜',c:'g1',ids:['c1','c2','c3','c4','c5','c6','c7','c8','c9']},
+ {t:'📝 文章題　〜整数・範囲・割合〜',c:'g2',ids:['c10','c11','c12','c13','c14','c15','c16','c17','c18']},
+ {t:'🔀 絶対値　〜簡便法と場合分け〜',c:'g3',ids:['c19','c20','c21','c22','c23','c24']},
+ {t:'🏆 総合テスト　〜まとめの力だめし〜',c:'g4',ids:['fin1','fin2','fin3']}];
 const CHAPS=[
   {id:'c1',t:'① 不等式とは・性質',tabs:['learn','ex','p','c']},
   {id:'c2',t:'② 一次不等式を解く',tabs:['learn','ex','p','c']},
@@ -318,37 +358,70 @@ const CHAPS=[
 ];
 const TABNAME={learn:'📖 学ぶ',ex:'✏️ 例題',p:'🧩 練習',c:'🏅 確認問題',t:'📝 総合テスト'};
 const FINTXT={fin1:['総合テスト①','不等式の性質・一次不等式・連立不等式・整数の問題から出ます。'],fin2:['総合テスト②','整数解・x,y の範囲・四捨五入・距離・入場料・利益・食塩水・過不足の問題から出ます。'],fin3:['総合テスト③','絶対値の等式・不等式（簡便法・場合分け）から出ます。']};
-let curC=store.get('cur')||'c1',curT='learn';
-if(!CHAPS.find(x=>x.id===curC))curC='c1';
-function badge(id){const b=store.get('b_'+id);return b?'🌸':'';}
-function drawNav(){
-  const n=$('#chap');n.innerHTML='';
-  CHAPS.forEach(c=>{const b=el('button',c.id===curC?'on':'',c.t+'<span class="bd">'+badge(c.id)+'</span>');b.onclick=()=>{curC=c.id;curT=c.tabs[0];store.set('cur',curC);render();window.scrollTo({top:0});};n.appendChild(b);});
+let curC=null,curT='learn';
+const NUM='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳㉑㉒㉓㉔';
+const cnt=id=>store.get('n_'+id)||0;
+const rvList=()=>store.get('rv')||{};
+function markDone(id,pass){store.set('n_'+id,cnt(id)+1);const d=new Date();store.set('d_'+id,d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate());if(pass)store.set('b_'+id,1);else{const r=rvList();r[id]=true;store.set('rv',r);}}
+let onlyRv=false;
+function goIndex(){curC=null;render();window.scrollTo({top:0});}
+function drawIndex(m){
+  const all=GROUPS.flatMap(g=>g.ids);
+  const done=all.filter(id=>cnt(id)>0).length,rv=Object.keys(rvList()).filter(k=>rvList()[k]).length;
+  const pct=Math.round(done/all.length*100);
+  m.appendChild(el('div','idx-head',`<div class="idx-t">📐 数学Ⅰ　不等式</div><div class="idx-s">一次不等式から絶対値まで — 学習したい章を選んでください（全${all.length}項目）</div>`));
+  m.appendChild(el('div','stat',`<div class="sn"><b>${all.length}</b><span>総項目数</span></div><div class="sn g"><b>${done}</b><span>学習済み</span></div><div class="sn o"><b>${rv}</b><span>復習リスト</span></div><button class="rvb${onlyRv?' on':''}">${onlyRv?'全部を見る':'⭐ 復習だけ見る'}</button><div class="sbar"><span>学習進捗</span><div class="pb"><i style="width:${pct}%"></i></div><small>${pct}% 完了</small></div>`));
+  m.querySelector('.rvb').onclick=()=>{onlyRv=!onlyRv;render();};
+  m.appendChild(el('div','legend','色の意味：<span class="lg l0">未学習</span><span class="lg l1">学習済み（1〜2回）</span><span class="lg l3">しっかり学習（3回以上）</span><span class="lg lr">⭐ 復習リスト</span>　難易度：<span class="lv lv1">📗 基礎</span><span class="lv lv2">📘 標準</span><span class="lv lv3">📙 応用</span><span class="lv lv4">📕 発展</span><br><small>「学習回数」は、確認問題（総合テスト）を最後まで解いた回数です。不合格のときは、自動で復習リストに入ります（☆を押して自分で入れることもできます）。</small>'));
+  GROUPS.forEach(g=>{
+    const box=el('div','grp '+g.c);m.appendChild(box);
+    box.appendChild(el('div','gh',g.t+`<span class="gc">${g.ids.filter(id=>cnt(id)>0).length}/${g.ids.length}</span>`));
+    g.ids.forEach(id=>{
+      if(onlyRv&&!rvList()[id])return;
+      const ch=CHAPS.find(x=>x.id===id),n=cnt(id),inf=INFO[id],lv=LV[inf[1]];
+      const st=n===0?'l0':n<3?'l1':'l3';
+      const isFin=id.startsWith('fin');
+      const row=el('div','row '+st);
+      const num=isFin?'🏆':NUM[parseInt(id.slice(1))-1];
+      const tag=isFin?'総合テスト':'説明＋練習＋確認';
+      const badge=n===0?'<span class="sb">未学習</span>':`<span class="sb on">${n>=3?'★ ':'✓ '}${n>=3?n+'回学習':'学習済み '+n+'回'}</span>${store.get('d_'+id)?`<small class="dt">最終：${store.get('d_'+id)}</small>`:''}`;
+      row.innerHTML=`<div class="rn">${num}</div><div class="rb"><div class="rt">${ch.t.replace(/^\S+\s/,'')} <span class="tg">${tag}</span><span class="lv ${lv[1]}">${lv[0]} ${inf[1]}</span></div><div class="rd">${inf[0]}</div><div class="rs">${badge}</div></div><div class="ra"><button class="star${rvList()[id]?' on':''}" title="復習リスト">${rvList()[id]?'⭐':'☆'}</button><button class="open">開く →</button></div>`;
+      row.querySelector('.open').onclick=()=>{curC=id;curT=ch.tabs[0];render();window.scrollTo({top:0});};
+      row.querySelector('.star').onclick=e=>{e.stopPropagation();const r=rvList();r[id]=!r[id];store.set('rv',r);render();};
+      box.appendChild(row);
+    });
+  });
+  const rs=el('div','reset','<button>学習記録をすべてリセット</button>');
+  rs.querySelector('button').onclick=()=>{if(confirm('学習記録をすべて消します。よろしいですか？')){all.forEach(id=>{store.set('n_'+id,0);store.set('b_'+id,0);store.set('d_'+id,'');});store.set('rv',{});render();}};
+  m.appendChild(rs);
 }
 function render(){
-  drawNav();
-  const c=CHAPS.find(x=>x.id===curC);if(!c.tabs.includes(curT))curT=c.tabs[0];
   const m=$('#main');m.innerHTML='';
+  if(!curC){drawIndex(m);return;}
+  const c=CHAPS.find(x=>x.id===curC);if(!c.tabs.includes(curT))curT=c.tabs[0];
+  const bk=el('button','back','← 目次へもどる');bk.onclick=goIndex;m.appendChild(bk);
+  m.appendChild(el('h2','ctitle',c.t));
   if(c.tabs.length>1){
     const tb=el('div','tabs');
     c.tabs.forEach(t=>{const b=el('button',t===curT?'on':'',TABNAME[t]);b.onclick=()=>{curT=t;render();window.scrollTo({top:0});};tb.appendChild(b);});
     m.appendChild(tb);
   }
   const body=el('div');m.appendChild(body);
+  const after=(pass)=>{const n=el('div','card clear',pass?'<h2>🌸 '+c.t.replace(/^\S+\s/,'')+'　クリア！</h2><p>学習記録に残しました。目次にもどって、次の章に進みましょう。</p>':'<h2>おつかれさまでした</h2><p>学習記録に残しました。間違えたところを見直して、もう一度挑戦してみましょう。</p>');const bb=el('button','btn','目次へもどる');bb.onclick=goIndex;n.appendChild(bb);body.appendChild(n);n.scrollIntoView({behavior:'smooth',block:'center'});};
   if(FIN[curC]){
     const [a,b]=FIN[curC],ft=FINTXT[curC];
     body.appendChild(el('div','card',`<h2>${ft[0]}</h2><p>全10問・制限時間20分。合格は8問以上です。<br>${ft[1]}<br>一つずつ答えを選んで、最後に「採点する」を押します。何度でも挑戦できます（問題は毎回入れかわります）。</p>`));
     const host=el('div');body.appendChild(host);
-    renderQuiz(host,finQs(a,b,10),{mode:'final',minutes:20,pass:8,title:ft[0]+'の結果',regen:()=>finQs(a,b,10),onDone:(ok,n,p)=>{if(p){store.set('b_'+curC,1);drawNav();}}});
+    renderQuiz(host,finQs(a,b,10),{mode:'final',minutes:20,pass:8,title:ft[0]+'の結果',regen:()=>finQs(a,b,10),onDone:(ok,n,p)=>{markDone(curC,p);after(p);}});
     return;
   }
   if(curT==='learn')PAGES[curC].learn(body);
   else if(curT==='ex')PAGES[curC].ex(body);
   else{
     const key=curC+curT,isP=curT==='p';
-    body.appendChild(el('div','card',isP?`<h2>練習問題</h2><p>1問ずつ、答えを選びましょう。間違えても何度でもやり直せます。ヒント1・2・3も使えます。</p>`:`<h2>確認問題</h2><p>ヒントなし、答えられるのは1回だけです。8割以上正解で「合格」です。</p>`));
+    body.appendChild(el('div','card',isP?`<h2>練習問題</h2><p>1問ずつ、答えを選びましょう。時間は気にせず、ゆっくり取り組めます。間違えても何度でもやり直せます。ヒント1・2・3も使えます。</p>`:`<h2>確認問題</h2><p>ヒントなし、答えられるのは1回だけです。8割以上正解で「合格」です。かかった時間も表示されます。</p>`));
     const host=el('div');body.appendChild(host);
-    renderQuiz(host,BANK[key],{mode:isP?'practice':'confirm',title:isP?'練習問題 お疲れ様！':'確認問題の結果',onDone:(ok,n,p)=>{if(!isP&&p){store.set('b_'+curC,1);drawNav();}}});
+    renderQuiz(host,BANK[key],{mode:isP?'practice':'confirm',title:isP?'練習問題 お疲れ様！':'確認問題の結果',onDone:(ok,n,p)=>{if(!isP){markDone(curC,p);after(p);}}});
   }
 }
 render();
