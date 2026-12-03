@@ -124,6 +124,28 @@
   .s_geo .card-category{ background:#1a7a7a; color:white; }
   .s_geo .unit-tag{ background:#e5f5f5; color:#1a7a7a; }
   .s_geo .card-footer-link{ background:#e5f5f5; color:#1a7a7a; }
+
+  /* 共通テスト対策・入試対策 */
+  .taisaku { background:var(--navy-light); border:2px solid #c9d6ea; border-radius:14px; padding:24px 20px 26px; margin-bottom:48px; }
+  .taisaku-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .taisaku-badge { background:var(--navy); color:#fff; font-size:0.68rem; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:0.06em; }
+  .taisaku-title { font-family:'Noto Serif JP',serif; font-size:1.15rem; font-weight:700; color:var(--navy); line-height:1.5; margin-bottom:6px; }
+  .taisaku-desc { font-size:0.78rem; color:#4a5a78; line-height:1.8; margin-bottom:14px; }
+  .tk-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .tk-tab { border:2px solid var(--navy); background:#fff; color:var(--navy); font-family:inherit; font-weight:700; font-size:0.85rem; padding:6px 18px; border-radius:24px; cursor:pointer; letter-spacing:0.06em; }
+  .tk-tab.on { background:var(--navy); color:#fff; }
+  .tk-tab:hover { border-color:var(--orange); }
+  .tk-search { width:100%; max-width:360px; font-family:inherit; font-size:0.85rem; padding:8px 14px; border:1px solid #c9d6ea; border-radius:24px; margin-bottom:16px; background:#fff; }
+  .tk-sub { font-size:0.95rem; font-weight:700; color:var(--navy); margin:6px 0 10px; padding-left:10px; border-left:4px solid var(--orange); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .tk-sub a { font-size:0.72rem; font-weight:700; color:var(--orange); text-decoration:none; }
+  .tk-sub a:hover { text-decoration:underline; }
+  .tk-grid { margin-bottom:22px !important; }
+  .subject-card.soon { opacity:0.65; cursor:default; }
+  .subject-card.soon:hover { transform:none; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+  .subject-card.soon .card-footer-link { background:#eee !important; color:#888 !important; }
+  .tk-empty { font-size:0.8rem; color:var(--muted); padding:10px 4px 18px; }
+
+  #sec-taisaku { scroll-margin-top:70px; }
 </style>
 </head>
 <body>
@@ -149,12 +171,23 @@
 <div class="container">
 
   <nav class="subject-nav">
+    <a href="#sec-taisaku" style="background:var(--orange)">🎯対策</a>
     <a href="#sec-math">数学</a>
     <a href="#sec-eng">英語</a>
     <a href="#sec-sci">理科</a>
     <a href="#sec-soc">社会</a>
     <a href="#sec-jpn">国語</a>
   </nav>
+
+  <!-- 共通テスト対策・入試対策 -->
+  <div class="taisaku" id="sec-taisaku">
+    <div class="taisaku-head"><span class="taisaku-badge">共通テスト・入試対策</span></div>
+    <div class="taisaku-title">🎯 共通テスト対策・入試対策プログラム</div>
+    <div class="taisaku-desc">科目を選ぶと、共通テスト・入試対策用のプログラムが見つかります。キーワードでも探せます。<br>順次追加していきますので、「準備中」の科目もお楽しみに。</div>
+    <div class="tk-tabs" id="tkTabs"></div>
+    <input type="search" class="tk-search" id="tkSearch" placeholder="🔍 キーワードで探す（例：政治経済）" aria-label="キーワード検索">
+    <div id="tkBody"></div>
+  </div>
 
   <div class="section-title">GAMBAコンテンツ（高校・大学受験対応）</div>
 
@@ -207,71 +240,6 @@
         </div>
       </div>
       <div class="card-desc">数学Ⅰ第1章「展開と因数分解」を全15ページで徹底攻略。乗法公式・たすきがけ・A置換・複二次式・対称式まで基礎から発展まで段階的に学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s7" href="https://realizefield.github.io/gamba_seito/shuugou-ronri.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">📐</div>
-        <div class="card-info">
-          <div class="card-category">数学</div>
-          <div class="card-name">数学Ⅰ　集合と論理</div>
-          <div class="card-level">⭐⭐　基礎〜発展レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">集合の表し方・ベン図・補集合から、命題と条件、必要条件・十分条件、否定、逆・裏・対偶、対偶による証明、背理法、無理数の証明まで全23章＋総合テスト。ベン図を順にぬり重ねるヒントで、基礎からていねいに学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s7" href="https://realizefield.github.io/gamba_seito/bunseki.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">📊</div>
-        <div class="card-info">
-          <div class="card-category">数学</div>
-          <div class="card-name">数学Ⅰ　データの分析</div>
-          <div class="card-level">⭐⭐　基礎〜発展レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">度数分布表・ヒストグラム、平均値・中央値・最頻値、四分位数と箱ひげ図、分散・標準偏差、散布図と相関係数、変量の変換まで全15章＋総合テスト。図を見ながら、基礎からていねいに学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s7" href="https://realizefield.github.io/gamba_seito/sankakuhi.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">📐</div>
-        <div class="card-info">
-          <div class="card-category">数学</div>
-          <div class="card-name">数学Ⅰ　三角比</div>
-          <div class="card-level">⭐⭐　基礎〜発展レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">三平方の定理・三角比の定義から、三角比の相互関係、正弦定理・余弦定理、三角形の面積、空間図形への応用まで全29章＋総合テスト。図を見ながら、基礎からていねいに学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s7" href="https://realizefield.github.io/gamba_seito/jissu-junkan.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">🔢</div>
-        <div class="card-info">
-          <div class="card-category">数学</div>
-          <div class="card-name">数学Ⅰ　実数</div>
-          <div class="card-level">⭐⭐　基礎〜発展レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">実数の分類・循環小数から、絶対値・平方根・分母の有理化、二重根号、対称式、整数部分と小数部分まで全18章。例題→練習→確認問題で、基礎からていねいに学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s7" href="https://realizefield.github.io/gamba_seito/futoshiki.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">⚖️</div>
-        <div class="card-info">
-          <div class="card-category">数学</div>
-          <div class="card-name">数学Ⅰ　不等式</div>
-          <div class="card-level">⭐⭐　基礎〜発展レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">不等式の性質・一次不等式・連立不等式から、文章題（代金・利益・食塩水・過不足）、絶対値の方程式・不等式（場合分け）まで全24章。例題→練習→確認問題で、基礎からていねいに学べます。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
@@ -448,6 +416,19 @@
         </div>
       </div>
       <div class="card-desc">高校化学の「有機化学」を29単元で学習。官能基・脂肪族・芳香族、糖類・アミノ酸・タンパク質・核酸から合成高分子（繊維・樹脂・ゴム）まで、図と暗記法、4択クイズ、フラッシュカードで効率よくマスター。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s3" href="https://realizefield.github.io/y-kagaku-muki/#study" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🥚</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">化学（アミノ酸・タンパク質）</div>
+          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
+        </div>
+      </div>
+      <div class="card-desc">天然高分子の「アミノ酸」「ペプチドとタンパク質」を、酵素・核酸（DNA・RNA）とあわせて学習。等電点・電気泳動・検出反応・タンパク質の構造と変性を、図と暗記法、4択クイズ、フラッシュカードでマスター。（有機化学アプリの「学習」から各単元を選べます）</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
@@ -667,6 +648,70 @@
 <footer>© 江原予備校 / NPO法人Toppa
   〒862-0950　熊本市中央区水前寺3-1-3
 </footer>
+
+<script>
+(function(){
+  var BASE='https://realizefield.github.io/seikei/';
+  var SUBJECTS=[
+    {id:'jpn',name:'国語',icon:'📜',cls:'s5',anchor:'#sec-jpn',items:[]},
+    {id:'eng',name:'英語',icon:'📘',cls:'s2',anchor:'#sec-eng',items:[]},
+    {id:'math',name:'数学',icon:'📐',cls:'s7',anchor:'#sec-math',items:[]},
+    {id:'sci',name:'理科',icon:'🔬',cls:'s3',anchor:'#sec-sci',items:[]},
+    {id:'soc',name:'社会',icon:'🏛️',cls:'s4',anchor:'#sec-soc',items:[
+      {t:'政治経済これだけは',e:'🎯',lv:'⭐⭐⭐　共通テスト対策',u:BASE+'seikei_koredakewa.html',
+       d:'【重要】知識を赤シートで確認し、4択問題で力試し。間違えた問題だけを復習でき、GAMBA政治経済の該当単元へジャンプできます。正解すると花吹雪。（第1章 ①〜⑳）'},
+      {t:'政治経済（GAMBA）',e:'⚖️',lv:'⭐⭐⭐　共通テスト対応',u:BASE+'seikei_index.html',
+       d:'全単元を体系的に学べるGAMBA政治経済。説明・確認問題・正誤・過去問・フラッシュカードで完全マスター。'}
+    ]}
+  ];
+  var cur='all', q='';
+  var tabs=document.getElementById('tkTabs'), body=document.getElementById('tkBody'), box=document.getElementById('tkSearch');
+  function card(s,it){
+    return '<a class="subject-card '+s.cls+'" href="'+it.u+'" target="_blank" rel="noopener">'+
+      '<div class="card-top"><div class="card-emoji">'+it.e+'</div><div class="card-info">'+
+      '<div class="card-category">'+s.name+'</div><div class="card-name">'+it.t+'</div>'+
+      '<div class="card-level">'+it.lv+'</div></div></div>'+
+      '<div class="card-desc">'+it.d+'</div>'+
+      '<div class="card-footer-link">学習する <span>→</span></div></a>';
+  }
+  function soon(s){
+    return '<div class="subject-card soon '+s.cls+'">'+
+      '<div class="card-top"><div class="card-emoji">'+s.icon+'</div><div class="card-info">'+
+      '<div class="card-category">'+s.name+'</div><div class="card-name">'+s.name+'　共通テスト・入試対策</div>'+
+      '<div class="card-level">🚧　準備中</div></div></div>'+
+      '<div class="card-desc">現在作成中です。公開までもうしばらくお待ちください。</div>'+
+      '<div class="card-footer-link">準備中 <span>…</span></div></div>';
+  }
+  function render(){
+    var h='', any=false;
+    SUBJECTS.forEach(function(s){
+      if(cur!=='all' && cur!==s.id) return;
+      var items=s.items.filter(function(it){
+        return !q || (it.t+it.d+s.name).toLowerCase().indexOf(q)>=0;
+      });
+      var showSoon=(!s.items.length && !q);
+      if(!items.length && !showSoon) return;
+      any=true;
+      h+='<div class="tk-sub"><span>'+s.icon+' '+s.name+'</span><a href="'+s.anchor+'">GAMBAの'+s.name+'教材を見る ↓</a></div>';
+      h+='<div class="cards-grid tk-grid">'+items.map(function(it){return card(s,it);}).join('')+(showSoon?soon(s):'')+'</div>';
+    });
+    body.innerHTML=any?h:'<div class="tk-empty">該当するプログラムは見つかりませんでした。別のキーワードをお試しください。</div>';
+  }
+  function tabs_(){
+    var h='<button type="button" class="tk-tab on" data-id="all">すべて</button>';
+    SUBJECTS.forEach(function(s){h+='<button type="button" class="tk-tab" data-id="'+s.id+'">'+s.name+'</button>';});
+    tabs.innerHTML=h;
+  }
+  tabs.addEventListener('click',function(e){
+    var b=e.target.closest('.tk-tab'); if(!b) return;
+    cur=b.getAttribute('data-id');
+    Array.prototype.forEach.call(tabs.children,function(x){x.classList.toggle('on',x===b);});
+    render();
+  });
+  box.addEventListener('input',function(){q=box.value.trim().toLowerCase(); render();});
+  tabs_(); render();
+})();
+</script>
 
 </body>
 </html>
