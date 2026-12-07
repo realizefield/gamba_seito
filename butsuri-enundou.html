@@ -262,8 +262,40 @@ const W={
    return SV(380,335,s);},
   info(v){const t=RAD(v.dth),ex=2*Math.sin(t/2),ap=t;
    return `Δv の大きさ（v＝1 のとき）：<span class="big">${ex.toFixed(3)}</span><br>おうぎ形の弧 vΔθ：<span class="big">${ap.toFixed(3)}</span>　（ずれ ${(Math.abs(ap-ex)/ex*100).toFixed(1)}％）<br><small>ピンクの Δv は，いつも青の点線（2点のまん中から中心へ向かう向き）と平行です。Δθ を小さくすると2点は1つの点に近づくので，その点での速度の変化（加速度）は中心向きになります。大きさも vΔθ に近づくので，a＝vΔθ／Δt＝vω です。</small>`;}},
+ shm:{title:'等速円運動の影が単振動になることを見よう',ctl:[['A','振幅 A（円の半径）〔m〕',0.2,1.0,0.1,0.8],['w','角振動数 ω〔rad/s〕',1,6,0.5,2]],
+  draw(v){const C=[120,170],R=v.A*110,X=300,T0=2*Math.PI/v.w,dur=T0.toFixed(2)+'s';
+   let s=`<circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="none" stroke="#999" stroke-dasharray="5 4" stroke-width="1.5"/><circle cx="${C[0]}" cy="${C[1]}" r="3" fill="#222"/>`+
+    `<line x1="${X}" y1="40" x2="${X}" y2="300" stroke="#222" stroke-width="2"/><line x1="${X-8}" y1="${C[1]}" x2="${X+8}" y2="${C[1]}" stroke="#222"/>`+T(X+14,C[1]+5,'O','#222',12,'start')+
+    `<line x1="${X-8}" y1="${C[1]-R}" x2="${X+8}" y2="${C[1]-R}" stroke="#888"/><line x1="${X-8}" y1="${C[1]+R}" x2="${X+8}" y2="${C[1]+R}" stroke="#888"/>`+T(X+14,C[1]-R+5,'A','#666',12,'start')+T(X+14,C[1]+R+5,'－A','#666',12,'start');
+   s+=`<g><animateTransform attributeName="transform" type="rotate" from="0 ${C[0]} ${C[1]}" to="-360 ${C[0]} ${C[1]}" dur="${dur}" repeatCount="indefinite"/><line x1="${C[0]}" y1="${C[1]}" x2="${C[0]+R}" y2="${C[1]}" stroke="#bbb"/><circle cx="${C[0]+R}" cy="${C[1]}" r="8" fill="#fff" stroke="#222" stroke-width="2"/></g>`;
+   const ys=[];for(let i=0;i<=40;i++)ys.push((C[1]-R*Math.sin(i/40*2*Math.PI)).toFixed(1));
+   s+=`<circle cx="${X}" cy="${C[1]}" r="9" fill="${PK}"><animate attributeName="cy" values="${ys.join(';')}" dur="${dur}" repeatCount="indefinite"/></circle>`;
+   s+=`<line x1="${C[0]+R}" y1="${C[1]}" x2="${X}" y2="${C[1]}" stroke="${PK}" stroke-dasharray="4 4"><animate attributeName="y1" values="${ys.join(';')}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="y2" values="${ys.join(';')}" dur="${dur}" repeatCount="indefinite"/><animate attributeName="x1" values="${Array.from({length:41},(_,i)=>(C[0]+R*Math.cos(i/40*2*Math.PI)).toFixed(1)).join(';')}" dur="${dur}" repeatCount="indefinite"/></line>`;
+   s+=T(10,325,'左：等速円運動　右（ピンク）：その影＝単振動','#334',12,'start');
+   return SV(380,335,s);},
+  info(v){return `周期 T＝2π／ω＝<span class="big">${r2(2*Math.PI/v.w)} s</span><br>速さの最大値 Aω＝<span class="big">${r2(v.A*v.w)} m/s</span>（中心）<br>加速度の最大値 Aω²＝<span class="big">${r2(v.A*v.w*v.w)} m/s²</span>（端）<br><small>影は中心で一番速く，端で止まって向きを変えます。円の半径を変えても，ω が同じなら周期は同じです。</small>`;}},
+ spr:{title:'ばね振り子の周期を確かめよう',ctl:[['m','おもりの質量 m〔kg〕',0.1,2.0,0.1,0.5],['k','ばね定数 k〔N/m〕',5,100,5,20]],
+  draw(v){const T0=2*Math.PI*Math.sqrt(v.m/v.k),dur=T0.toFixed(2)+'s',X0=200,A=60,bw=30+v.m*20;
+   const xs=[];for(let i=0;i<=40;i++)xs.push((X0+A*Math.cos(i/40*2*Math.PI)).toFixed(1));
+   const coil=x=>{let p=`M30 150`;const n=12;for(let i=1;i<=n;i++){p+=` L${(30+(x-30)*i/n).toFixed(1)} ${150+(i%2?-12:12)}`;}return p+` L${x} 150`;};
+   let s=`<line x1="30" y1="100" x2="30" y2="190" stroke="#334" stroke-width="3"/>`+hatch(30,370,180+0)+`<line x1="${X0}" y1="95" x2="${X0}" y2="185" stroke="#999" stroke-dasharray="4 4"/>`+T(X0,88,'O（自然の長さ）','#666',11);
+   s+=`<path d="${coil(X0+A)}" fill="none" stroke="#222" stroke-width="2"><animate attributeName="d" values="${xs.map(x=>coil(+x)).join(';')}" dur="${dur}" repeatCount="indefinite"/></path>`;
+   s+=`<rect x="${X0+A}" y="${180-bw}" width="${bw}" height="${bw}" fill="#fff" stroke="#222" stroke-width="2"><animate attributeName="x" values="${xs.join(';')}" dur="${dur}" repeatCount="indefinite"/></rect>`;
+   s+=T(190,240,'T＝'+r2(T0)+' s','#D6006F',20);
+   return SV(380,270,s);},
+  info(v){const T0=2*Math.PI*Math.sqrt(v.m/v.k);return `周期 T＝2π√(m／k)＝2π√(${v.m}÷${v.k})＝<span class="big">${r2(T0)} s</span><br><small>おもりを重くする（m 大）とゆっくり，かたいばね（k 大）にすると速く振動します。m を4倍にすると周期は2倍です。振幅を変えても周期は変わりません。</small>`;}},
+ pnd:{title:'単振り子の周期を確かめよう',ctl:[['l','糸の長さ l〔m〕',0.1,2.0,0.1,1.0],['g','重力加速度 g〔m/s²〕',1.6,20,0.2,9.8]],
+  draw(v){const T0=2*Math.PI*Math.sqrt(v.l/v.g),dur=T0.toFixed(2)+'s',P=[190,30],L=40+v.l*110,th=0.3;
+   const ang=[];for(let i=0;i<=40;i++)ang.push(th*Math.cos(i/40*2*Math.PI));
+   const bx=ang.map(a=>(P[0]+L*Math.sin(a)).toFixed(1)),by=ang.map(a=>(P[1]+L*Math.cos(a)).toFixed(1));
+   const an=(at,arr)=>`<animate attributeName="${at}" values="${arr.join(';')}" dur="${dur}" repeatCount="indefinite"/>`;
+   let s=hatch(130,250,P[1])+`<line x1="${P[0]}" y1="${P[1]}" x2="${P[0]}" y2="${P[1]+L+15}" stroke="#bbb" stroke-dasharray="4 4"/>`;
+   s+=`<line x1="${P[0]}" y1="${P[1]}" x2="${bx[0]}" y2="${by[0]}" stroke="#222" stroke-width="1.8">${an('x2',bx)}${an('y2',by)}</line><circle cx="${bx[0]}" cy="${by[0]}" r="10" fill="#fff" stroke="#222" stroke-width="2">${an('cx',bx)}${an('cy',by)}</circle>`;
+   s+=T(300,280,'T＝'+r2(T0)+' s','#D6006F',20);
+   return SV(380,300,s);},
+  info(v){const T0=2*Math.PI*Math.sqrt(v.l/v.g);return `周期 T＝2π√(l／g)＝<span class="big">${r2(T0)} s</span><br><small>長さを4倍にすると周期は2倍。g を 1.6（月面くらい）にすると，ゆっくり振れます。おもりの質量は式に入っていません。</small>`;}},
 };
-const WMAP={F3:['decomp'],F7:['floor'],F8:['slope'],F9:['slope'],M1:['fma'],M6:['floor'],M7:['slope'],M8:['slope'],K2:['boat'],K4:['relv1'],K5:['relv2'],K6:['boat'],C1:['circ'],C3:['dv','circ'],C4:['circ'],C7:['cone'],C11:['vloop'],C12:['vloop']};
+const WMAP={F3:['decomp'],F7:['floor'],F8:['slope'],F9:['slope'],M1:['fma'],M6:['floor'],M7:['slope'],M8:['slope'],K2:['boat'],K4:['relv1'],K5:['relv2'],K6:['boat'],C1:['circ'],C3:['dv','circ'],C4:['circ'],C7:['cone'],C11:['vloop'],C12:['vloop'],S1:['shm'],S2:['shm'],S6:['spr'],S7:['spr'],S11:['pnd'],S12:['pnd']};
 function mountWidget(host,key){const w=W[key],v={};w.ctl.forEach(c=>v[c[0]]=c[5]);
   const box=H('<div class="wd"><div class="q" style="margin-top:0">🔧 '+w.title+'</div><div class="two"><div class="figbox"></div><div class="side"><div class="ctls"></div><div class="info" style="margin-top:8px"></div></div></div></div>');
   host.appendChild(box);const cb=$('.ctls',box),fb=$('.figbox',box),ib=$('.info',box);
@@ -354,7 +386,7 @@ function mountGroup(host,title,cls,probs,lbl,onAll){
 function intro(u){return [].concat(u.intro).map(it=>intro1(it)).join('');}
 function intro1(it){const a=it.full;let s='';a.forEach(([k,t])=>{s+=k==='h'?'<h4>'+esc(t)+'</h4>':k==='key'?'<div class="key">'+esc(t)+'</div>':'<p>'+esc(t)+'</p>'});
   return '<div class="card intro"><div class="q"><span class="exh" style="background:var(--navy)">解説</span>'+(it.label||'公式の由来を確かめよう')+'</div><div class="two"><div class="side">'+s+'</div><div class="figbox">'+IMG(it.fig)+'</div></div></div>';}
-const SHORT={C1:'弧の長さと角速度',C2:'周期と回転数',C3:'向心加速度・向心力',C4:'糸で回す',C5:'ばねで回す',C6:'回転円盤',C7:'円すい振り子',C8:'円すい面・バンク',C9:'床から浮き上がる',C10:'振り子の最下点',C11:'最高点を通る条件',C12:'斜面からループへ',C13:'円からはなれる点',C14:'慣性力',C15:'加速する台の斜面',C16:'遠心力',K1:'速度の合成',K2:'直角の合成',K3:'速度の分解',K4:'直線上の相対速度',K5:'雨・風の相対速度',K6:'川を渡る',K7:'加速度',K8:'v‐tグラフ',K9:'等加速度の3公式',K10:'折り返す運動',K11:'変位と道のり',K12:'自由落下',K13:'投げ下ろし',K14:'投げ上げ',K15:'水平投射',K16:'斜方投射',K17:'2球の出会い',K18:'斜面への投射',K19:'動く台車から投げる',F1:'力の見つけ方',F2:'重ねた物体',F3:'力の分解',F4:'糸でつるす',F5:'ばね',F6:'静止摩擦力',F7:'斜めに引く',F8:'なめらかな斜面',F9:'あらい斜面',F10:'滑車と2物体',F11:'浮力',F12:'力のモーメント',
+const SHORT={S1:'等速円運動の影',S2:'速度と加速度',S3:'x‐tグラフ',S4:'中心と端',S5:'復元力と周期',S6:'水平ばね振り子',S7:'鉛直ばね振り子',S8:'斜面のばね振り子',S9:'2本のばね',S10:'単振動のエネルギー',S11:'単振り子の周期',S12:'周期の変化',S13:'エレベーターの振り子',S14:'くぎにかかる振り子',S15:'浮力による単振動',S16:'はなれる・すべる条件',C1:'弧の長さと角速度',C2:'周期と回転数',C3:'向心加速度・向心力',C4:'糸で回す',C5:'ばねで回す',C6:'回転円盤',C7:'円すい振り子',C8:'円すい面・バンク',C9:'床から浮き上がる',C10:'振り子の最下点',C11:'最高点を通る条件',C12:'斜面からループへ',C13:'円からはなれる点',C14:'慣性力',C15:'加速する台の斜面',C16:'遠心力',K1:'速度の合成',K2:'直角の合成',K3:'速度の分解',K4:'直線上の相対速度',K5:'雨・風の相対速度',K6:'川を渡る',K7:'加速度',K8:'v‐tグラフ',K9:'等加速度の3公式',K10:'折り返す運動',K11:'変位と道のり',K12:'自由落下',K13:'投げ下ろし',K14:'投げ上げ',K15:'水平投射',K16:'斜方投射',K17:'2球の出会い',K18:'斜面への投射',K19:'動く台車から投げる',F1:'力の見つけ方',F2:'重ねた物体',F3:'力の分解',F4:'糸でつるす',F5:'ばね',F6:'静止摩擦力',F7:'斜めに引く',F8:'なめらかな斜面',F9:'あらい斜面',F10:'滑車と2物体',F11:'浮力',F12:'力のモーメント',
 M1:'F＝ma',M2:'落下・投げ上げ',M3:'つり上げ',M4:'エレベーター',M5:'摩擦のある面',M6:'斜めに引く',M7:'なめらかな斜面',M8:'あらい斜面',M9:'押しあう2物体',M10:'糸でつなぐ2物体',M11:'上下の2物体',M12:'机と滑車',M13:'アトウッド',M14:'斜面と滑車',M15:'重ねた2物体',M16:'動滑車',M17:'等加速度の公式',M18:'終端速度',M19:'慣性力',F13:'作用・反作用',F14:'摩擦のグラフ',M20:'ばねと運動',M21:'v-tグラフ',E1:'仕事 W＝Fx',E2:'斜めの力の仕事',E3:'重力・摩擦の仕事',E4:'仕事の原理',E5:'仕事率',E6:'運動エネルギー',E7:'エネルギーの原理',E8:'摩擦で止まる',E9:'位置エネルギー',E10:'弾性エネルギー',E11:'落下・投げ上げ',E12:'斜面・曲面',E13:'振り子',E14:'ばねと物体',E15:'摩擦があるとき',F15:'静止させる力の範囲',F16:'まとめて考える',F17:'壁と棒と糸',F18:'重心の位置',F19:'穴のあいた板',F20:'はしご',F21:'倒れる条件',M22:'板の上の相対運動',M23:'2つの滑車',M24:'動く斜面',M25:'摩擦係数の実験',P1:'運動量 p＝mv',P2:'力積と運動量',P3:'F-tグラフ',P4:'はね返りの力積',P5:'平面での力積',P6:'合体',P7:'分裂・人と船',P8:'床との反発係数',P9:'2物体の衝突',P10:'弾性衝突とK',P11:'平面上の衝突',P12:'床に斜めに衝突',P13:'弾道振り子',P14:'ばねを介した衝突',P15:'動く台の上の物体'};
 (function(){
   const main=$('#main'),nav=$('#nav');
