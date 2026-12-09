@@ -164,6 +164,11 @@
   .mdone:hover { background:#e2e7ee; }
   .mdone.on { background:#2e7d5e; color:#fff; }
   .m-soon { font-size:0.8rem; color:var(--muted); padding:4px 4px 18px; }
+  .sci-guide { font-size:0.88rem; color:#555; margin:-6px 0 14px; }
+  .spanel { background:#fff; border:2px solid #d8eadf; border-radius:14px; padding:16px; margin-bottom:20px; }
+  .spanel-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
+  .spanel-title { font-family:'Noto Serif JP',serif; font-size:1.05rem; font-weight:700; color:var(--navy); border-left:4px solid var(--orange); padding-left:10px; }
+  .spanel-desc { font-size:0.8rem; color:#666; }
 </style>
 </head>
 <body>
@@ -638,72 +643,27 @@
   </div>
 
   <div class="section-title" id="sec-sci" style="font-size:1rem;margin-bottom:16px;">理科</div>
-  <div class="cards-grid" style="margin-bottom:32px;">
-    <a class="subject-card s3" href="https://realizefield.github.io/kounin-seibutu/" target="_blank">
+  <p class="sci-guide">5つの科目に分かれています。どこから始めてもOK。迷ったら「⭐ 基礎レベル」の教材からどうぞ。</p>
+  <div class="spanel">
+    <div class="spanel-head"><span class="spanel-title">🌏 地学基礎</span><span class="spanel-desc">地球・宇宙のしくみ。暗記中心で始めやすい科目です。</span></div>
+    <div class="cards-grid">
+    <a class="subject-card s3" href="https://realizefield.github.io/chigaku-kiso/" target="_blank">
       <div class="card-top">
-        <div class="card-emoji">🔬</div>
+        <div class="card-emoji">🪐</div>
         <div class="card-info">
           <div class="card-category">理科</div>
-          <div class="card-name">生物基礎</div>
+          <div class="card-name">地学基礎　宇宙・太陽系</div>
           <div class="card-level">⭐　基礎レベル</div>
         </div>
       </div>
-      <div class="card-desc">細胞・遺伝・生態など生物基礎の重要単元をわかりやすく解説。看護系にも対応。</div>
+      <div class="card-desc">太陽系・太陽・銀河と恒星・宇宙の誕生を4つの講で学習。穴埋めチャレンジ、覚えよう、練習問題、ミニテストで高認試験・共通テストの基礎をしっかり固められます。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
-
-    <a class="subject-card s3" href="https://realizefield.github.io/kagaku/index.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">🧪</div>
-        <div class="card-info">
-          <div class="card-category">理科</div>
-          <div class="card-name">化学基礎</div>
-          <div class="card-level">⭐　基礎レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">高校「化学基礎」の物質の構成を体系的に学習。原子・分子・イオン・化学結合から酸化還元（酸化数・半反応式・酸化剤と還元剤）まで、共通テストや高認試験の頻出ポイントを基礎からマスター。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s3" href="https://realizefield.github.io/r-kagaku-riron/" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">🌡️</div>
-        <div class="card-info">
-          <div class="card-category">理科</div>
-          <div class="card-name">化学（理論化学）</div>
-          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
-        </div>
-      </div>
-      <div class="card-desc">高校化学の「理論化学」を5単元で学習。熱運動と気体の圧力・三態と状態変化・状態図・蒸気圧と沸騰から入試の計算問題まで、図と暗記法、4択クイズ、フラッシュカードで効率よくマスター。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s3" href="https://realizefield.github.io/h-kagaku-muki/" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">⚗️</div>
-        <div class="card-info">
-          <div class="card-category">理科</div>
-          <div class="card-name">化学（無機化学）</div>
-          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
-        </div>
-      </div>
-      <div class="card-desc">高校化学の「無機化学」を7単元＋発展編で体系的に学習。大学入学共通テストレベルに対応し、金属・非金属・気体の性質から沈殿の系統分析まで、小テスト・練習問題・確認問題で効率よくマスター。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
-    <a class="subject-card s3" href="https://realizefield.github.io/y-kagaku-muki/" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">🧬</div>
-        <div class="card-info">
-          <div class="card-category">理科</div>
-          <div class="card-name">化学（有機化学）</div>
-          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
-        </div>
-      </div>
-      <div class="card-desc">高校化学の「有機化学」を29単元で学習。官能基・脂肪族・芳香族、糖類・アミノ酸・タンパク質・核酸から合成高分子（繊維・樹脂・ゴム）まで、図と暗記法、4択クイズ、フラッシュカードで効率よくマスター。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-
+    </div>
+  </div>
+  <div class="spanel">
+    <div class="spanel-head"><span class="spanel-title">🚀 物理</span><span class="spanel-desc">物の動き・力・波・音。図や動くアニメで確かめながら学べます。</span></div>
+    <div class="cards-grid">
     <a class="subject-card s3" href="https://realizefield.github.io/gamba_seito/butsuri-buttai-undou.html" target="_blank">
       <div class="card-top">
         <div class="card-emoji">🚃</div>
@@ -846,8 +806,86 @@
       <div class="card-desc">音の速さとこだま、音の干渉・クインケ管、うなり f＝|f₁－f₂|、弦の固有振動、閉管・開管の気柱と開口端補正、ドップラー効果（反射板・斜め）まで全16パターン。動く図と4択・ヒントで基礎から学べます。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
-
+    </div>
   </div>
+  <div class="spanel">
+    <div class="spanel-head"><span class="spanel-title">🧪 化学基礎</span><span class="spanel-desc">原子・イオン・化学反応のきほん。化学を学ぶ最初の一歩です。</span></div>
+    <div class="cards-grid">
+    <a class="subject-card s3" href="https://realizefield.github.io/kagaku/index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🧪</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">化学基礎</div>
+          <div class="card-level">⭐　基礎レベル</div>
+        </div>
+      </div>
+      <div class="card-desc">高校「化学基礎」の物質の構成を体系的に学習。原子・分子・イオン・化学結合から酸化還元（酸化数・半反応式・酸化剤と還元剤）まで、共通テストや高認試験の頻出ポイントを基礎からマスター。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+    </div>
+  </div>
+  <div class="spanel">
+    <div class="spanel-head"><span class="spanel-title">⚗️ 化学</span><span class="spanel-desc">化学基礎の次に。理論・無機・有機の3分野で入試に対応。</span></div>
+    <div class="cards-grid">
+    <a class="subject-card s3" href="https://realizefield.github.io/r-kagaku-riron/" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🌡️</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">化学（理論化学）</div>
+          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
+        </div>
+      </div>
+      <div class="card-desc">高校化学の「理論化学」を5単元で学習。熱運動と気体の圧力・三態と状態変化・状態図・蒸気圧と沸騰から入試の計算問題まで、図と暗記法、4択クイズ、フラッシュカードで効率よくマスター。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s3" href="https://realizefield.github.io/h-kagaku-muki/" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">⚗️</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">化学（無機化学）</div>
+          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
+        </div>
+      </div>
+      <div class="card-desc">高校化学の「無機化学」を7単元＋発展編で体系的に学習。大学入学共通テストレベルに対応し、金属・非金属・気体の性質から沈殿の系統分析まで、小テスト・練習問題・確認問題で効率よくマスター。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+
+    <a class="subject-card s3" href="https://realizefield.github.io/y-kagaku-muki/" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🧬</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">化学（有機化学）</div>
+          <div class="card-level">⭐⭐⭐　共通テスト対応</div>
+        </div>
+      </div>
+      <div class="card-desc">高校化学の「有機化学」を29単元で学習。官能基・脂肪族・芳香族、糖類・アミノ酸・タンパク質・核酸から合成高分子（繊維・樹脂・ゴム）まで、図と暗記法、4択クイズ、フラッシュカードで効率よくマスター。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+    </div>
+  </div>
+  <div class="spanel">
+    <div class="spanel-head"><span class="spanel-title">🔬 生物基礎</span><span class="spanel-desc">細胞・遺伝・からだのしくみ。看護系をめざす人にもおすすめ。</span></div>
+    <div class="cards-grid">
+    <a class="subject-card s3" href="https://realizefield.github.io/kounin-seibutu/" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">🔬</div>
+        <div class="card-info">
+          <div class="card-category">理科</div>
+          <div class="card-name">生物基礎</div>
+          <div class="card-level">⭐　基礎レベル</div>
+        </div>
+      </div>
+      <div class="card-desc">細胞・遺伝・生態など生物基礎の重要単元をわかりやすく解説。看護系にも対応。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+    </div>
+  </div>
+  <div style="margin-bottom:32px;"></div>
 
   <div class="section-title" id="sec-soc" style="font-size:1rem;margin-bottom:16px;">社会</div>
   <div class="cards-grid" style="margin-bottom:32px;">
