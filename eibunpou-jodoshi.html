@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>助動詞マスター</title>
+<meta name="claude:search" content="英文法の助動詞を学ぶ学習アプリです。チェック表で14単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試レベルの類題約100問に挑戦できます。1問ごとに正解・不正解と解説が表示され、間違えた問題だけの復習テストや、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>助動詞マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"can / be able to",k:"能力・許可・可能性、can't「はずがない」",d:["<mark>can</mark>は「〜できる（能力）」「〜してもよい（許可）」「〜することがある（可能性）」の3つの意味があります。","<mark>can't</mark>は「〜のはずがない」という強い否定の推量です。疑問文の Can 〜? は「いったい〜だろうか」。","<mark>can ＝ be able to</mark>。未来は<mark>will be able to</mark>を使います（will can とは言えません）。","過去に「（実際に）1回うまくできた」は<mark>was able to</mark>で表します。"],x:[["She can speak three languages.","彼女は3か国語を話せます。"],["That can't be true.","そんなことが本当のはずがありません。"]],m:[["She will ( ) drive next year.",["be able to","can","could","able"],"助動詞は2つ重ねられないので、will の後は be able to を使います。","彼女は来年運転できるようになるでしょう。"],["That ( ) be true. He was in Osaka then.",["can't","must","may well","should"],"「本当のはずがない」は can't で表します。","それが本当のはずがない。彼はそのとき大阪にいた。"],["“Can I use your pen?” の can の意味は？",["許可（〜してもよい）","能力（〜できる）","推量（〜にちがいない）","義務（〜しなければならない）"],"Can I 〜? は「〜してもいいですか」と許可を求める表現です。","あなたのペンを使ってもいいですか。"],["We couldn't see Mt. Fuji from here. ＝ We weren't ( ) see Mt. Fuji from here.",["able to","can","could","possible to"],"could ＝ was [were] able to。否定は weren't able to です。","ここからは富士山が見えなかった。"]]},
+{t:"may / might",k:"許可「してもよい」・推量「かもしれない」・祈願",d:["<mark>may</mark>は「〜してもよい（許可）」と「〜かもしれない（推量）」の2つが基本です。","<mark>might</mark>は may より少し自信のない「ひょっとすると〜かもしれない」です。","May I 〜? には Sure. / Of course. などで答えます。はっきり禁止するときは No, you must not. です。","<mark>May＋S＋原形！</mark>で「Sが〜しますように」（祈願）。"],x:[["You may go home now.","もう帰ってもいいですよ。"],["May you have a happy Christmas!","よいクリスマスを（お迎えになりますように）。"]],m:[["He may be at home now. の may の意味は？",["〜かもしれない","〜してもよい","〜しなければならない","〜にちがいない"],"「今家にいるかもしれない」という推量の may です。","彼は今家にいるかもしれない。"],["“May I come in?” “( )”",["Sure.","Yes, you must.","No, you need.","Yes, I may."],"許可を求められて「どうぞ」と答えるときは Sure. / Of course. が自然です。","「入ってもいいですか」「どうぞ」"],["It ( ) rain later, but I'm not sure.",["might","must","has to","would rather"],"「自信がない（not sure）」ので、弱い推量の might が合います。","あとで雨が降るかもしれないが、よくわからない。"],["( ) you live long!",["May","Can","Must","Will"],"May＋S＋原形！で「Sが〜しますように」という祈願です。","長生きされますように。"]]},
+{t:"must / have to",k:"義務・推量「ちがいない」、must not と don't have to",d:["<mark>must</mark>は「〜しなければならない（義務）」と「〜にちがいない（推量）」です。","<mark>must ＝ have to</mark>（主語が三人称単数なら has to）。","<mark>must not</mark>「〜してはいけない（禁止）」＝ Don't 〜.　<mark>don't have to</mark>「〜しなくてよい（不要）」。意味がまったく違うので要注意です。","must には過去形がないので、過去は<mark>had to</mark>、未来は<mark>will have to</mark>を使います。"],x:[["You must not swim here.","ここで泳いではいけません。"],["You don't have to hurry.","急がなくていいですよ。"]],m:[["You ( ) touch this. It's dangerous.",["must not","don't have to","need","had to"],"危ないので「触ってはいけない」。禁止は must not です。","これに触ってはいけません。危ないです。"],["She must be tired. の意味は？",["疲れているにちがいない","疲れていなければならない","疲れているかもしれない","疲れているはずがない"],"be動詞と使う must は、たいてい「〜にちがいない」という推量です。","彼女は疲れているにちがいない。"],["I ( ) work late last night.",["had to","must","have to","must have"],"last night（過去）なので had to。must に過去形はありません。","昨夜は遅くまで働かなければならなかった。"],["Don't swim in this river. ＝ You ( ) swim in this river.",["mustn't","don't have to","needn't","won't"],"Don't 〜.（〜するな）は mustn't で書きかえられます。","この川で泳いではいけません。"],["久美はこの本を読む必要はない。 Kumi ( ) read this book.",["doesn't have to","mustn't","has to","can't"],"「〜する必要はない」は don't [doesn't] have to です。","久美はこの本を読む必要はない。"]]},
+{t:"should / ought to / had better",k:"「すべきだ」「はずだ」、had better は強めの忠告",d:["<mark>should ＝ ought to</mark>。「〜すべきだ」「当然〜するはずだ」を表します。","ought to の否定は<mark>ought not to</mark>の語順です。","<mark>had better＋原形</mark>「〜したほうがいい（それが身のためだ）」という強めの忠告です。否定は<mark>had better not＋原形</mark>。","<mark>Why should 〜?</mark>「いったいどうして〜なのか」"],x:[["You should see a doctor.","医者に診てもらうべきです。"],["You'd better not sit up late.","夜ふかしはしないほうがいいですよ。"]],m:[["You ( ) better take an umbrella.",["had","would","should","have"],"「〜したほうがいい」は had better です。","傘を持っていったほうがいい。"],["You ought ( ) tell lies.",["not to","to not","don't","never"],"ought to の否定は ought not to の語順です。","うそをつくべきではない。"],["He left an hour ago. He ( ) arrive soon.",["should","must not","need not","had better"],"1時間前に出たので「もうすぐ着くはずだ」。当然の推量の should です。","彼は1時間前に出た。もうすぐ着くはずだ。"],["人前でたばこを吸わないほうがよい。 You ( ) smoke in public.",["had better not","had not better","not had better","had better no"],"had better の否定は had better not＋原形です。","人前でたばこを吸わないほうがよい。"]]},
+{t:"will / would / shall",k:"意志・推量・習性、would often・would not",d:["<mark>will</mark>は未来・意志のほか、「〜だろう（推量）」「〜するものだ（習性）」も表します。その場の思いつきは will、前から決まっている予定は be going to です。","<mark>would (often)＋動作</mark>は「よく〜したものだ（過去の不規則な習慣）」です。","<mark>will not / would not</mark>は「どうしても〜しようとしない（拒絶）」。物（ドアなど）にも使えます。","<mark>Shall I 〜?</mark>「〜しましょうか」、<mark>Will you / Would you 〜?</mark>「〜してくれませんか」。"],x:[["Accidents will happen.","事故は起こるものです。"],["The door won't open.","ドアがどうしても開きません。"]],m:[["Will you open the door? の意味は？",["依頼（〜してくれませんか）","推量（〜だろう）","習性（〜するものだ）","義務（〜しなければならない）"],"Will you 〜? は相手にお願いする表現です。","ドアを開けてくれませんか。"],["He ( ) not listen to me, no matter what I said.",["would","should","must","may"],"「何を言っても聞こうとしなかった」。拒絶の would not です。","私が何を言っても、彼は聞こうとしなかった。"],["My grandfather ( ) often take me fishing.",["would","should","must","need"],"would often で「よく〜したものだ」という過去の習慣です。","祖父はよく私を釣りに連れていってくれたものだ。"],["溺れる者はわらをもつかむ。 A drowning man ( ) catch at a straw.",["will","must","may","should"],"習性・傾向の will「〜するものだ」です。","溺れる者はわらをもつかむ。"]]},
+{t:"used to / be used to ~ing",k:"「以前は〜した」と「〜に慣れている」の区別",d:["<mark>used to＋原形</mark>「以前は（いつも）〜した／以前は〜だった（今はちがう）」。状態にも動作にも使えます。","would は動作だけ。状態（be, live, have など）には使えないので、<mark>There used to be 〜</mark>「以前〜があった」のように used to を選びます。","<mark>be used to ~ing</mark>＝<mark>be accustomed to ~ing</mark>「〜に慣れている」。to の後は名詞か動名詞です。","<mark>be used to＋原形</mark>は「〜するために使われる」（use の受け身）です。"],x:[["There used to be a church on the hill.","その丘には以前教会があった。"],["I'm used to sitting up late.","私は夜ふかしには慣れている。"]],m:[["There ( ) be a park here.",["used to","would","is used to","was used to"],"「以前は〜があった」という状態は used to。would は状態には使えません。","以前ここに公園があった。"],["I'm used to ( ) early.",["getting up","get up","got up","be got up"],"be used to の to は前置詞なので、後ろは動名詞です。","私は早起きに慣れている。"],["This knife is used ( ) bread.",["to cut","to cutting","cutting","for cut"],"「パンを切るために使われる」。use の受け身＋to不定詞です。","このナイフはパンを切るのに使われる。"],["彼は人前での演説に慣れている。 He is ( ) speaking in public.",["accustomed to","accustom to","used","use to"],"be accustomed to ~ing ＝ be used to ~ing「〜に慣れている」。","彼は人前での演説に慣れている。"]]},
+{t:"need / dare",k:"助動詞 need not、How dare you 〜!",d:["<mark>need</mark>は肯定文では動詞（need to 〜）、否定文・疑問文では助動詞としても使えます。<mark>need not＋原形</mark>＝「〜する必要はない」。三単現の s はつきません。","<mark>You need not 〜 ＝ You don't need to 〜</mark>。助動詞 need に過去形はないので、過去は didn't need to を使います。","<mark>Must I 〜?</mark> に「その必要はない」と答えるときは <mark>No, you needn't.</mark> / No, you don't have to. です。","<mark>dare</mark>「あえて〜する」。<mark>How dare you 〜!</mark>「よくもまあ〜できるね」。"],x:[["You need not leave in a hurry.","急いで出発する必要はありません。"],["How dare you tell such a lie to me?","よくもまあ、そんなうそを私につけるものだ。"]],m:[["You ( ) not come tomorrow.",["need","needs","needed","needing"],"助動詞の need は原形のまま。need not＋原形です。","明日は来る必要はありません。"],["“Must I go?” “No, you ( ).”",["needn't","mustn't","can't","shouldn't"],"「行かなくていい」は needn't。mustn't だと「行ってはいけない」になります。","「行かなければなりませんか」「いいえ、その必要はありません」"],["How ( ) you say such a thing!",["dare","need","must","shall"],"How dare you 〜! で「よくもまあ〜できるね」です。","よくもまあ、そんなことが言えるね！"],["あなたは早起きする必要はない。 You don't ( ) get up early.",["need to","need","must","dare"],"一般動詞の need は need to＋原形。don't need to ＝ needn't です。","あなたは早起きする必要はない。"]]},
+{t:"助動詞＋have p.p.（過去の推量）",k:"must have / may have / can't have",d:["過去のことを「今」推量するときは<mark>助動詞＋have＋過去分詞</mark>を使います。","<mark>must have p.p.</mark>「〜したにちがいない」","<mark>may [might] have p.p.</mark>「〜したかもしれない」","<mark>can't [cannot / couldn't] have p.p.</mark>「〜したはずがない」。must not have p.p.（〜しなかったにちがいない）とは意味が違います。"],x:[["It must have been true.","それは本当だったにちがいない。"],["He cannot have made such a mistake.","彼がそんなミスをしたはずがない。"]],m:[["It must have rained. の意味は？",["雨が降ったにちがいない","雨が降るべきだった","雨が降ったはずがない","雨が降ったかもしれない"],"must have p.p. は過去への強い推量です。","雨が降ったにちがいない。"],["He ( ) have seen me. I was hiding.",["can't","must","should","ought to"],"隠れていたので「見たはずがない」。can't have p.p. です。","彼が私を見たはずがない。私は隠れていた。"],["She may ( ) the bus.",["have missed","missed","miss","missing"],"may の後は原形。過去の推量なので have missed です。","彼女はバスに乗り遅れたのかもしれない。"],["彼女は若い時は美人だったに違いない。 She ( ) a beauty in her day.",["must have been","must be","may be","can't have been"],"過去のことへの「〜だったにちがいない」は must have been です。","彼女は若い頃は美人だったにちがいない。"]]},
+{t:"助動詞＋have p.p.（後悔・非難）",k:"should have / ought to have / need not have",d:["<mark>should [ought to] have p.p.</mark>「〜すべきだったのに（実際はしなかった）」。後悔や非難を表します。「当然〜したはずだ」という推量にもなります。","<mark>should not [ought not to] have p.p.</mark>「〜すべきではなかったのに（実際はした）」","<mark>need not have p.p.</mark>「〜する必要はなかったのに（実際はした）」","<mark>didn't need to＋原形</mark>は「する必要がなかった」。<mark>could have p.p.</mark>は「〜できたのに」。"],x:[["You should have studied English harder.","もっと英語をしっかり勉強すべきだったのに。"],["You need not have got up early this morning.","今朝は早起きする必要はなかったのに。"]],m:[["I should have studied. の気持ちは？",["後悔","推量","許可","能力"],"「勉強すべきだったのに（しなかった）」という後悔です。","勉強すべきだった。"],["You ( ) have bought it. I already have one.",["needn't","mustn't","may","must"],"もう持っているので「買う必要はなかったのに」。need not have p.p. です。","それを買う必要はなかったのに。私はもう1つ持っている。"],["You ought to ( ) me.",["have told","told","telling","be told"],"ought to have p.p. で「言ってくれればよかったのに」。","私に言ってくれればよかったのに。"],["彼女は3時間前に家を出た。今頃はもう着いているはずだ。 She ( ) arrived there by now.",["should have","must not have","need not have","cannot have"],"should have p.p. には「当然〜したはずだ」という推量の意味もあります。","彼女は3時間前に家を出た。今頃はもうそこに着いているはずだ。"]]},
+{t:"may well / may as well / might as well",k:"入試の超頻出。形が似ているので区別が大切",d:["<mark>may well＋原形</mark>①「〜するのももっともだ」②「たぶん〜だろう」。①は <mark>have good reason to</mark> / It is natural that 〜 should で書きかえられます。","<mark>may [might] as well＋原形</mark>「〜したほうがよい（〜してもいいだろう）」。had better よりていねいでひかえめです。","<mark>might as well A as B</mark>「BするくらいならAするほうがましだ／BするのはAするようなものだ」"],x:[["You may well get angry with him.","あなたが彼に怒るのももっともです。"],["You might as well throw your money into the sea as lend it to him.","彼にお金を貸すくらいなら、海に投げ捨てたほうがましだ。"]],m:[["You may well be angry. の意味は？",["怒るのももっともだ","怒ったほうがよい","怒るはずがない","怒るべきだ"],"may well は「〜するのももっともだ」です。","あなたが怒るのももっともだ。"],["It's late and there's nothing to do. We ( ) go home.",["may as well","cannot help","used to","need not have"],"ほかにすることがないので「帰ったほうがいい」。may as well です。","遅いし、することもない。家に帰ったほうがいい。"],["I might as well stay home ( ) go to such a boring party.",["as","than","but","for"],"might as well A as B の形です。than ではなく as を使います。","あんな退屈なパーティーに行くくらいなら、家にいたほうがましだ。"],["彼が彼女に怒るのはもっともだ。 He has good ( ) to get angry with her.",["reason","idea","time","luck"],"have good reason to ＝ may well（〜するのももっともだ）。","彼が彼女に怒るのはもっともだ。"]]},
+{t:"cannot ... too / cannot help ~ing",k:"「いくら〜してもしすぎない」「〜せずにはいられない」",d:["<mark>cannot ... too 〜</mark>「いくら〜してもしすぎることはない」。cannot ... enough も同じ意味です。","<mark>cannot help ~ing</mark>「〜せずにはいられない」（この help は「避ける」の意味）。","同じ意味で <mark>cannot but＋原形</mark>、<mark>cannot help but＋原形</mark>もあります。後ろの形（〜ing か原形か）がよく問われます。"],x:[["You cannot be too careful in choosing your friends.","友人を選ぶときは、いくら注意してもしすぎることはない。"],["I cannot help laughing at his joke.","彼の冗談に笑わずにはいられない。"]],m:[["You cannot be too careful. の意味は？",["どんなに注意してもしすぎることはない","注意しすぎてはいけない","注意することができない","あまり注意しなくてよい"],"cannot ... too は「いくら〜してもしすぎない」です。","いくら注意してもしすぎることはない。"],["I couldn't help ( ).",["laughing","laugh","to laugh","laughed"],"cannot help の後は動名詞（〜ing）です。","笑わずにはいられなかった。"],["I could not but ( ) him.",["admire","admiring","to admire","admired"],"cannot but の後は動詞の原形です。","彼に感心せずにはいられなかった。"],["私はその冗談に笑わずにはおれなかった。 I couldn't ( ) laughing at the joke.",["help","but","able","have"],"後ろが laughing（〜ing）なので help。but なら laugh（原形）になります。","私はその冗談に笑わずにはいられなかった。"]]},
+{t:"would rather / would like",k:"「むしろ〜したい」、Would you mind ~ing?",d:["<mark>would rather A (than B)</mark>「（Bするより）むしろAしたい」。A・Bは動詞の原形です。否定は<mark>would rather not＋原形</mark>。","<mark>would like to＋原形</mark>「〜したいのですが」（want to よりひかえめ）。<mark>would like A to 〜</mark>「Aに〜してほしい」。","<mark>Would you mind ~ing?</mark>「〜していただけませんか」。OKするときは Not at all. / Of course not. と答えます。<mark>Could you 〜?</mark>もていねいな依頼です。"],x:[["I would rather stay home than go out.","外に出るより、むしろ家にいたい。"],["I would like to go to London someday.","いつかロンドンに行きたいなあ。"]],m:[["I'd rather ( ) out today.",["not go","don't go","not to go","no go"],"would rather の否定は would rather not＋原形です。","今日はむしろ出かけたくない。"],["“Would you mind closing the door?” 「いいですよ」と答えるなら？",["Not at all.","Yes, I would.","Yes, I mind.","No, I would."],"mind は「いやだと思う」なので、OK は Not at all.（全然いやではない）です。","「ドアを閉めていただけませんか」「いいですよ」"],["I'd like ( ) you something.",["to ask","asking","ask","asked"],"would like の後は to不定詞です。","ちょっとお聞きしたいことがあるのですが。"],["私は家にいるより釣りに行きたい。 I would rather go fishing ( ) stay at home.",["than","to","as","from"],"would rather A than B。than がセットです。","私は家にいるより釣りに行きたい。"]]},
+{t:"that節の should",k:"提案・要求の that S (should) 原形、感情の should",d:["<mark>suggest / propose / insist / demand / recommend / advise</mark>（提案・要求）や <mark>It is necessary [important / essential] that</mark> の後の that節は <mark>S (should)＋原形</mark>。should が省略されても動詞は原形です。","<mark>It is strange [natural / a pity] that S should 〜</mark> の should は「〜するなんて」という感情・判断を表します。","insist が「〜だと（事実を）主張する」の意味なら普通の時制です。"],x:[["I suggest that you should stay at this hotel.","このホテルに泊まることをお勧めします。"],["It is natural that he should get angry.","彼が怒るのは当然だ。"]],m:[["He suggested that we ( ) a break.",["take","took","takes","taking"],"提案の that節なので、should が省略された原形 take です。","彼は休憩しようと提案した。"],["It is necessary that she ( ) here.",["be","is","was","will be"],"necessary that の後は (should) 原形なので be です。","彼女がここにいることが必要だ。"],["It is strange that he ( ) be absent.",["should","must","would rather","may well"],"「欠席するなんて不思議だ」。感情・判断の should です。","彼が欠席するなんて不思議だ。"],["どうして彼女はそんなことを言うんだろう。 Why ( ) she say so?",["should","must","will","may"],"Why should 〜? で「いったいどうして〜なのか」。","どうして彼女はそんなことを言うのだろうか。"]]},
+{t:"目的・譲歩の助動詞",k:"so that S can / lest S should / Try as you may",d:["<mark>so that S can [will]＋原形</mark>「Sが〜できるように」＝ so as to / in order to 〜。","<mark>lest S (should)＋原形</mark> ＝ <mark>for fear that S should</mark>「〜しないように」。否定は so as not to / in order not to 〜。lest に否定の意味が入っているので not は付けません。","<mark>動詞＋as S may</mark>、<mark>However 〜 S may</mark>、<mark>Whatever S may</mark>「どんなに〜しても」（譲歩）"],x:[["I must study harder so that I will pass the exam.","試験に合格するように、もっと一生懸命勉強しなければならない。"],["You should study hard lest you should fail the exam.","試験に落ちないように一生懸命勉強すべきです。"]],m:[["Study hard so that you ( ) pass the exam.",["can","must","need","had"],"so that S can で「〜できるように」です。","試験に合格できるように一生懸命勉強しなさい。"],["Be careful lest you ( ) fall.",["should","would","will","can"],"lest S (should) 原形 の形です。","転ばないように気をつけなさい。"],["However hard you ( ) try, you can't do it in a day.",["may","must","need","had"],"However 〜 S may で「どんなに〜しても」という譲歩です。","どんなにがんばっても、1日ではできない。"],["試験に失敗しないように一生懸命勉強すべきだ。 You should study hard so as ( ) fail the exam.",["not to","to not","not","don't"],"「〜しないように」は so as not to＋原形。not の位置に注意。","試験に失敗しないように一生懸命勉強すべきだ。"]]}
+];
+const F=[
+{f:[["can ＋原形","〜できる／〜してもよい"],["can't ＋原形","〜のはずがない"],["Can 〜?","いったい〜だろうか"],["will be able to","〜できるようになるだろう"],["was able to","（実際に）〜できた"]],n:"will can ×　→　will be able to ○"},
+{f:[["may ＋原形","〜してもよい／〜かもしれない"],["might ＋原形","ひょっとすると〜かもしれない"],["May ＋S＋原形！","Sが〜しますように"]],n:"禁止の答えは No, you must not."},
+{f:[["must ＝ have to","〜しなければならない"],["must ＋be","〜にちがいない"],["must not ＝ Don't 〜","〜してはいけない（禁止）"],["don't have to ＝ need not","〜しなくてよい（不要）"],["had to ／ will have to","過去／未来の「〜しなければならない」"]],n:"must not（禁止）と don't have to（不要）はまったく別の意味"},
+{f:[["should ＝ ought to","〜すべきだ／〜するはずだ"],["ought not to","〜すべきでない"],["had better ＋原形","〜したほうがいい"],["had better not ＋原形","〜しないほうがいい"],["Why should 〜?","いったいなぜ〜なのか"]],n:"not の位置：ought not to／had better not"},
+{f:[["will ＋原形","〜だろう／〜するものだ（習性）"],["would (often) ＋動作","よく〜したものだ"],["won't／wouldn't","どうしても〜しない（拒絶）"],["Shall I 〜?","〜しましょうか"],["will do","間に合う・役に立つ"]],n:"拒絶の won't はドアや車など「物」にも使える"},
+{f:[["used to ＋原形","以前は〜した／以前は〜だった"],["There used to be 〜","以前〜があった"],["be used to 〜ing","〜に慣れている"],["＝ be accustomed to 〜ing","〜に慣れている"],["be used to ＋原形","〜するために使われる"]],n:"状態（be・live など）は used to のみ。would は使えない"},
+{f:[["need not ＋原形","〜する必要はない"],["＝ don't need to ＋原形","〜する必要はない"],["Must I 〜? → No, you needn't.","いいえ、その必要はありません"],["dare not ＋原形","あえて〜しない"],["How dare you 〜!","よくも〜できるね"]],n:"Must I 〜? に No, you mustn't. と答えると「禁止」になる"},
+{f:[["must have p.p.","〜したにちがいない"],["may [might] have p.p.","〜したかもしれない"],["can't [couldn't] have p.p.","〜したはずがない"]],n:"「〜したはずがない」は can't have p.p.（must not have ×）"},
+{f:[["should [ought to] have p.p.","〜すべきだったのに（しなかった）"],["should not have p.p.","〜すべきでなかったのに（した）"],["need not have p.p.","〜する必要はなかったのに（した）"],["could have p.p.","〜できたのに（しなかった）"]],n:"どれも「実際は逆だった」という後悔・非難"},
+{f:[["may well ＋原形","〜するのももっともだ／たぶん〜だろう"],["＝ have good reason to ＋原形","〜するのももっともだ"],["may [might] as well ＋原形","〜したほうがよい"],["might as well A as B","BするくらいならAするほうがまし"]],n:"well の前に as があるかないかで意味が変わる"},
+{f:[["cannot ＋原形＋too 〜","いくら〜してもしすぎない"],["cannot help 〜ing","〜せずにはいられない"],["＝ cannot but ＋原形","〜せずにはいられない"],["＝ cannot help but ＋原形","〜せずにはいられない"]],n:"help の後は 〜ing、but の後は原形"},
+{f:[["would rather A than B","BするよりむしろAしたい"],["would rather not ＋原形","むしろ〜したくない"],["would like to ＋原形","〜したいのですが"],["would like A to ＋原形","Aに〜してほしい"],["Would you mind 〜ing?","〜していただけませんか"]],n:"Would you mind 〜? に「いいですよ」は Not at all."},
+{f:[["suggest／insist／demand／recommend that S (should) ＋原形","Sが〜するよう提案・要求する"],["It is necessary [important] that S (should) ＋原形","Sが〜することが必要［重要］だ"],["It is natural [strange] that S should 〜","Sが〜するのは当然だ［〜するなんて不思議だ］"]],n:"should を省いても動詞は原形（3単現の s も過去形もなし）"},
+{f:[["so that S can [will] ＋原形","Sが〜できるように"],["lest S (should) ＋原形","〜しないように"],["so as not to ＋原形","〜しないように"],["動詞＋as S may","どんなに〜しても"],["Whatever S may 〜","Sが何を〜しようとも"]],n:"lest の後に not は付けない"}
+];
+const EXAM=[
+"「〜のはずがない」の can't、「will be able to」の形、「1回できた＝was able to」がよく問われます。",
+"「〜かもしれない」の may を文の意味から選ぶ問題と、May＋S＋原形！（祈願）の書きかえが出ます。",
+"must not（禁止）と don't have to（不要）を文の意味から選び分ける問題が、いちばんよく出ます。",
+"had better not の語順、ought not to の語順を問う問題が定番です。正誤問題でもねらわれます。",
+"would not（どうしても〜しなかった）や would often（よく〜したものだ）を、文の流れから選ぶ問題が出ます。",
+"used to と be used to 〜ing の区別、「状態」に would は使えないことがよく問われます。",
+"needn't と don't need to の形、How dare you＋原形！ の形がねらわれます。",
+"「地面がぬれている→降ったにちがいない」のように、前後の文の理由から must / may / can't have を選ぶ問題が多いです。",
+"should have p.p.（すべきだったのに）と need not have p.p.（必要なかったのに）の意味の区別がよく出ます。並べかえ問題も多いです。",
+"It is natural that 〜 should ＝ may well の書きかえ、might as well A as B の as がよく問われます。",
+"cannot be too careful の形と、help の後は 〜ing・but の後は原形、の区別が定番です。",
+"would rather A than B の than、否定 would rather not の語順、would like A to 〜 の並べかえが出ます。",
+"suggest / demand / recommend の後の that節で「原形」を選ぶ問題が非常によく出ます。過去の文でも原形です。",
+"lest の後に not を付けないこと、so as not to の not の位置、Try as you may の形がねらわれます。"
+];
+const SRC={NS:"Next Stage",SC:"Scramble",KS:"基礎問題集"};
+const R=[
+["桃山学院大","NS","“Have you seen Jim?” “No, but he ( ) be at his desk.”",["may","ought","must not","can't"],"may","may は「〜かもしれない」という推量。「見ていないけど、席にいるかもしれない」という流れです。","「ジムを見ましたか」「いいえ、でも彼は自分の席にいるかもしれません」"],
+["亜細亜大","NS","(a) He wished me success. (b) “( ) you succeed!” he said to me.",["May","Wanting","Had","Wished"],"may","May＋S＋原形！で「Sが〜しますように」という祈願の文になります。","「あなたがうまくいきますように！」と彼は私に言った。"],
+["東北工大","NS","He ( ) be over thirty; he must still be in his twenties.",["can't","may","must","oughtn't"],"can","後半に「まだ20代にちがいない」とあるので、「30歳を超えているはずがない」の can't です。","彼は30歳を超えているはずがない。まだ20代にちがいない。"],
+["京都産業大","NS","The boy solved the problem faster than anybody else. He ( ) be very intelligent.",["must","had better","ought","can't"],"must","誰よりも速く解いた→「とても頭がよいにちがいない」。推量の must です。","その少年は、他の誰よりも速くその問題を解いた。彼はとても頭がよいにちがいない。"],
+["聖学院大","NS","Hurry! The meeting starts at seven. We ( ) be late.",["mustn't","needn't","don't have to","have to"],"must","「急いで！」とあるので「遅れてはいけない」。禁止の mustn't です。","急いで。会議は7時に始まります。遅れてはいけません。"],
+["京都産業大","NS","I couldn't go out with my friends last night because I ( ) finish my homework.",["had to","must","must have","might"],"must","last night（過去）の話なので had to。must には過去形がありません。","宿題を終わらせなければならなかったので、昨晩は友だちと外出できなかった。"],
+["東北学院大","NS","You ( ) go to university today because all the lectures are cancelled.",["don't have to","may","ought to","should"],"must","講義が全部中止→「大学に行く必要はない」。don't have to は「〜する必要はない」です。","すべての講義が中止になったので、今日は大学に行く必要はない。"],
+["明海大（4択に改題）","NS","その応募者の人となりを知るには、30分間面と向かって話すだけでよい。 In order to know the applicant, we have ( ) talk with her face to face for half an hour.",["only to","to only","only","to"],"must","have only to＋原形で「〜しさえすればよい」。have to の間に only が入ります。","その応募者の人となりを知るには、30分間面と向かって話すだけでよい。"],
+["京都学園大","NS","You ( ) leave your heavy clothing here as it is warmer there.",["should","don't have to","has to","won't"],"sh","「向こうはもっと暖かいので（as）」厚手の服は置いていく「べきだ」。should です。has to は主語 you に合いません。","そこはもっと暖かいので、厚手の服はここに置いていくべきです。"],
+["四天王寺大","NS","彼はそんな失礼なことを彼女に言うべきではない。 He [ ] such a rude thing to her.","O","sh","ought to の否定は ought not to＋原形の語順です。","彼はそんな失礼なことを彼女に言うべきではない。",["ought","not","to","say"]],
+["龍谷大","NS","We ( ) call him “Sir.”",["needn't","don't need","not need","need not to"],"need","助動詞の need なら needn't＋原形、一般動詞なら don't need to＋原形。この2つ以外の形はありません。","彼を「サー（卿）」と呼ぶ必要はありません。"],
+["名城大（4択に改題）","NS","彼を不必要に傷つけるような提案を、私たちはあえてする気はない。 We ( ) not suggest something that would unnecessarily hurt him.",["dare","need","must","would"],"need","「あえて〜しない」は dare not＋原形。否定文の dare は助動詞として使えます。","彼を不必要に傷つけるような提案を、私たちはあえてする気はない。"],
+["北海学園大","NS","How dare you ( ) to me like that!",["speak","speaking","to speak","spoken"],"need","How dare you＋原形！で「よくも〜できるね」。dare は助動詞なので後ろは原形です。","よくも私にあんなふうに言えるね！"],
+["横浜商大","NS","If you ( ) introduce me to Mr. White, I'll be much obliged.",["will","shall","are","to"],"will","主語の意志を表す will は if 節の中でも使えます。「もし紹介してくださるおつもりなら」。","もし私をホワイトさんに紹介してくださるおつもりであれば、たいへんありがたいのですが。"],
+["西南学院大","NS","She ( ) not give up smoking, although I told her to many times.",["would","must","need","should"],"wo","何度言っても「どうしてもやめようとしなかった」。過去の拒絶の would not です。","私は彼女に何回も喫煙をやめるように言ったのだけれど、彼女はやめようとはしなかった。"],
+["東京家政大","NS","“Why don't you come along with me?” “I ( ) rather stay here.”",["would","will","could","must"],"wr","would rather＋原形で「むしろ〜したい」。","「私と一緒に行かない？」「ここにいる方がいい」"],
+["立命館大（4択に改題）","NS","できれば、この宿題は明日に持ち越したくない。 I would ( ) not leave this assignment till tomorrow.",["rather","better","like","prefer"],"wr","would rather not＋原形で「むしろ〜したくない」。not の位置に注意しましょう。","できれば、この宿題は明日に持ち越したくない。"],
+["学習院大","NS","“I tripped on the stairs and fell. I've hurt my ankle badly.” “You ( ) go and see a doctor right away.”",["had better","are better","do better","would better"],"hb","had better＋原形で「〜したほうがいい」。had を忘れないように。","「階段でつまずいて転んだんだ。くるぶしをひどく痛めてしまったよ」「すぐに医者に診てもらった方がいいわ」"],
+["京都産業大","NS","We ( ) bother Father now. He seems to be very busy.",["had better not","don't have better","had no better","had not better"],"hb","had better の否定は had better not＋原形。正誤問題でもよくねらわれます。","今はお父さんに面倒をかけない方がいいね。とても忙しそうだから。"],
+["立命館大","NS","The street is all wet; it ( ) during the night.",["must have rained","should rain","cannot have rained","may rain"],"mhp","通りがすっかりぬれている→「夜のうちに雨が降ったにちがいない」。過去への推量は must have p.p. です。","通りがすっかりぬれている。夜のうちに雨が降ったにちがいない。"],
+["京都橘大","NS","The thief ( ) through this window. It's much too small.",["can't have escaped","must have escaped","mustn't escape","should have escaped"],"chp","窓が小さすぎる→「この窓から逃げたはずがない」。can't have p.p. です。","泥棒はこの窓から逃げたはずがない。この窓はあまりに小さすぎます。"],
+["千葉工大","NS","I ( ) the movie, but I don't remember whether I have.",["may have seen","should not have seen","need not have seen","cannot have seen"],"myhp","見たかどうか覚えていない→「見たかもしれない」。may have p.p. です。","私はその映画を見たかもしれないけれど、見たかどうか覚えていない。"],
+["國學院大","NS","Tom ( ) there yesterday, but we didn't see him.",["might have been","should be","may not have been","must be"],"myhp","yesterday の話で「いたかもしれないが会わなかった」。might have p.p. も「〜したかもしれない」です。","トムは昨日そこにいたかもしれませんが、私たちは彼には会いませんでした。"],
+["明治大","NS","Why did you try to fix the computer by yourself? You ( ) for help before you gave up.",["should have asked","should ask","would ask","would have asked"],"shp","「助けを求めればよかったのに（実際は求めなかった）」。should have p.p. です。","どうして一人でコンピュータを修理しようとしたの？ あきらめてしまう前に助けを求めればよかったのに。"],
+["東邦大","NS","I ( ) an e-mail from Jane in the morning but it hasn't come yet.",["ought to have received","could have received","must have received","may have received"],"shp","ought to have p.p. には「当然〜したはずだ」という意味もあります。「受け取るはずだったが、まだ来ない」。","午前中にジェーンからメールを受け取るはずだったのだが、まだ届いていない。"],
+["京都橘大","NS","I hurt my back. I ( ) that heavy box up two flights of stairs.",["should not have carried","should be carrying","should carry","should have carried"],"shp","背中を痛めた→「運ぶべきではなかったのに（実際は運んだ）」。should not have p.p. です。","私は背中を痛めてしまった。あの重い箱を持って2階分の階段を上がるべきではなかった。"],
+["明海大","NS","あんな寒い夜に彼女を待たせておくべきではなかった。 You [ ] her waiting on such a cold night.","O","shp","ought not to have p.p.「〜すべきではなかったのに」。not は ought のすぐ後ろです。","あんな寒い夜に彼女を待たせておくべきではなかった。",["ought","not","to","have","kept"]],
+["明治大（4択に改題）","NS","(a) There was no need to buy me an expensive birthday present, but you did. (b) You ( ) me an expensive birthday present.",["needn't have bought","didn't need to buy","mustn't have bought","shouldn't buy"],"nhp","「必要なかったのに、実際には買った」ので needn't have p.p. です。","あなたは私に高価な誕生日のプレゼントを買う必要はなかったのに。"],
+["神田外大","NS","You ( ) be too careful in your choice of friends.",["can't","aren't","don't","ought not to"],"ctoo","cannot [can't] ... too 〜「いくら〜してもしすぎることはない」。","友だちを選ぶ際には、いくら注意してもしすぎることはない。"],
+["亜細亜大","NS","I know it's not important, but I can't help ( ) about it.",["thinking","but to think","think","but thinking"],"chelp","can't help ~ing「〜せずにはいられない」。can't help but think なら原形です。","それが重要ではないのはわかっていますが、私はそれについて考えずにはいられません。"],
+["関西大（1語不要）","NS","彼女は出て行かざるをえなかった。 She [ ] leave.","O","chelp","cannot but＋原形「〜せざるをえない」。過去なので could not but。should は不要です。","彼女は出て行かざるをえなかった。",["could","not","but"],["should"]],
+["北海学園大（4択に改題）","NS","(a) It is only natural that he should complain about the treatment. (b) He ( ) complain about the treatment.",["may well","may as well","had better","would rather"],"mw","It is natural that 〜 should ＝ may well「〜するのももっともだ」の書きかえは超頻出です。","彼がその扱いに対して不平を言うのももっともだ。"],
+["中央大","NS","やって来そうなわずかな客のために店を開けておくよりは、閉めてしまう方がましだ。 We might as [ ] for the few customers we are likely to get.","O","maw","might as well A as B「BするくらいならAする方がましだ」。A＝close the shop、B＝keep it open です。","やって来そうなわずかな客のために店を開けておくよりは、閉めてしまう方がましだ。",["well","close","the","shop","as","keep","it","open"]],
+["玉川大","NS","“Oh, we just missed the bus! Shall we wait half an hour for the next one?” “It's so nice today. We [ ].”","O","maw","might as well＋原形「〜する方がいいだろう」。had better よりやわらかい言い方です。","「ああ、バスに乗りそこねた！次のバスまで30分待つ？」「今日はとても天気がいいわ。歩く方がいいわ」",["might","as","well","walk"]],
+["札幌学院大","SC","She ( ) be wrong but I don't think she is.",["may","cannot","shall","must"],"may","「間違っているかもしれないが、そうは思わない」。可能性の may です。","彼女は間違っているかもしれないが、私は彼女が間違っているとは思わない。"],
+["芝浦工大","SC","“May I go out now?” “Yes, you may, but you ( ) come back before dark.”",["must","may","would","can"],"must","「でも暗くなる前に帰ってきなさい」。義務の must です。","「今、出かけてもいい？」「ええ、いいわよ。でも暗くならないうちに帰ってきなさいよ」"],
+["愛知工大","SC","You ( ) be a good athlete to have run a mile in such a short time.",["must","won't","shall","cannot"],"must","あんな短時間で1マイル走った→「優れた選手にちがいない」。推量の must です。","あんな短時間で1マイル走ったなんて、君は優れた運動選手にちがいない。"],
+["慶應大","SC","The car broke down, and we ( ) a taxi.",["had to get","must have gotten","had got to get","must get"],"must","過去の文脈なので had to。must have gotten は「拾ったにちがいない」で意味が合いません。","車が故障したので、私たちはタクシーを拾わなければならなかった。"],
+["青山学院大","SC","When we were children, we ( ) go swimming in the river every summer.",["would","often","never","will"],"wo","would＋原形「（よく）〜したものだ」という過去の習慣です。","子供のころは、毎年夏に川へ泳ぎに行ったものだ。"],
+["九州国際大","SC","He was a very stubborn person and ( ) not listen to me.",["would","could","should","might"],"wo","前に was があるので過去形の助動詞。「どうしても聞こうとしなかった」という拒絶の would not です。","彼はとてもがんこな人で、私の言うことをどうしても聞こうとしなかった。"],
+["立正大","SC","Linda doesn't dance much now, but I know she ( ) a lot.",["used to","was used to","would","would have"],"ut","「今はあまり踊らないが、以前はよく踊っていた」。現在と対比する used to です（後ろの dance が省略）。","リンダは今ではあまり踊らないが、以前はよく踊っていたことを私は知っている。"],
+["センター試験","SC","Wood ( ) be used as the main fuel, but nowadays fossil fuels ( ) widely.",["used to - are used","used to - have been used","was used to - are used","was used to - have been used"],"ut","前半は「以前は〜だった」の used to。後半は nowadays（今では）なので現在形の are used です。","木はかつて主な燃料として使われていたが、今では化石燃料が広く使われている。"],
+["成城大","SC","田舎に住んでいた頃は、早起きには慣れていた。 While I was living in the country, I ( ) early in the morning.",["was used to getting up","used to getting up","was used to get up","used to have got up"],"ut","be used to ~ing「〜に慣れている」。過去なので was used to getting up です。","田舎に住んでいた頃は、早起きには慣れていた。"],
+["西南学院大","SC","You ( ) have seen Tom in Kyoto yesterday. He is still in England.",["cannot","must","may","shouldn't"],"chp","まだイングランドにいる→「昨日京都で会ったはずがない」。cannot have p.p. です。","君は昨日京都でトムに会ったはずはない。彼はまだイングランドにいる。"],
+["摂南大","SC","You ( ) checked your schedule before accepting an offer for dinner.",["should have","had better","would be","could"],"shp","「確認すべきだったのに（しなかった）」。should have p.p. です。","夕食の申し出を受ける前に、スケジュールを確認すべきだったのに。"],
+["近畿大","SC","私が2日前に投函した手紙は、今頃母のところに届いているはずだ。 The letter I mailed two days ago [ ] this time.","O","shp","ought to have p.p. は「当然〜したはずだ」。by this time「今頃は」とセットでよく使います。","私が2日前に投函した手紙は、今頃母のところに届いているはずだ。",["ought","to","have","reached","my mother","by"]],
+["佛教大","SC","こんなに高いアプリを買うんじゃなかった。 I [ ] an expensive application.","O","shp","should not have p.p.「〜すべきではなかったのに」。such an expensive の語順にも注意。","こんなに高いアプリを買うんじゃなかった。",["should","not","have","bought","such"]],
+["神奈川大（1語不要）","SC","あんなやつに金を支払わなくてもよかったのに。 [ ].","O","nhp","need not have p.p.「〜する必要はなかったのに（実際はした）」。didn't need は不要です。","あんなやつに金を支払わなくてもよかったのに。",["You","need","not","have","paid","him"],["didn't need"]],
+["九州国際大","SC","山に登るときは、どんなに注意してもしすぎることはない。 You [ ] a mountain.","O","ctoo","cannot be too careful「いくら注意してもしすぎることはない」の形での出題がほとんどです。","山に登るときは、どんなに注意してもしすぎることはない。",["cannot","be","too","careful","in","climbing"]],
+["成城大","SC","He couldn't help ( ) during the concert.",["falling asleep","fall sleeping","fell asleep","to fall asleep"],"chelp","can't help ~ing なので動名詞 falling asleep（寝入ること）です。","彼はコンサートの途中で眠らずにはいられなかった。"],
+["東京理科大","SC","その試合を生で見られなかったら、テレビで見るとするか。 If we can't see the game live, we ( ) as ( ) watch it on TV.",["might - well","could - least","much - once","may - all"],"maw","might [may] as well＋原形「（気は進まないが）〜するほうがよいだろう」。","その試合を生で見られなかったら、テレビで見るとするか。"],
+["武庫川女子大","SC","You ( ) throw your money into the sea as lend it to such a person.",["might as well","may well","will do well to","will do better to"],"maw","後ろに as lend とあるので might as well A as B「BするのはAするようなものだ」。","あんなやつにお金を貸すのは、海に捨てるようなものだ。"],
+["青山学院大","SC","Travelers ( ) their reservations early if they want to fly during the holiday seasons.",["had better make","had better to make","had to make better","had better made"],"hb","had better は2語で1つの助動詞。後ろは原形 make です。","休暇シーズンに飛行機を利用したいなら、旅行者は早めに予約するほうがよい。"],
+["法政大","SC","You ( ) go jogging after dark in this neighborhood.",["had better not","had not better","not had better","had not better to"],"hb","had better の否定は had better not＋原形。ought not to との not の位置の違いに注意。","この辺りは、暗くなってからのジョギングはやめたほうがいいよ。"],
+["日本大","SC","もしできれば2人だけでお話をしたいのですが。 If you don't mind, I [ ].","O","wl","would like to＋原形「〜したいのですが」。in private は「内密に」です。","もしできれば、2人だけでお話をしたいのですが。",["would","like","to","speak to","you","in","private"]],
+["高知大","SC","私は息子に私から独立してもらいたい。 [ ].","O","wl","would like A to＋原形「Aに〜してほしい」。be independent of 〜「〜から独立している」。","私は息子に私から独立してもらいたい。",["I","would","like","my","son","to","be","independent","of","me"]],
+["センター試験","SC","Most young people would rather spend money than ( ) it in the bank.",["put","having put","to put","putting"],"wr","would rather A than B の A・B はどちらも動詞の原形。than の後も原形 put です。","ほとんどの若者はお金を銀行に預けるよりも使いたいと思っている。"],
+["法政大","SC","I would rather ( ) in London much longer than a week.",["stay","to stay","stayed","staying"],"wr","would rather＋原形。ここの than は longer than a week（1週間より長く）の than です。","私はむしろ1週間よりずっと長くロンドンに滞在したい。"],
+["関東学院大","SC","本当に必要でなければ私は手術を受けたくない。 I [ ] it is absolutely necessary.","O","wr","would rather not＋原形「むしろ〜したくない」。had better not と同じく not の位置に注意。","本当に必要でなければ、私は手術を受けたくない。",["would","rather","not","have","the operation","unless"]],
+["中京大","KS","He looks quite young. He ( ) be over 50.",["cannot","may","must"],"can","とても若く見える→「50歳を過ぎているはずがない」。cannot です。","彼はかなり若く見える。彼が50歳を過ぎているはずはない。"],
+["東京電機大","KS","Somehow I made Sam angry at the meeting. Since then, he ( ) talk to me.",["won't","couldn't","shouldn't"],"wo","won't で「どうしても〜しようとしない」という拒絶を表します。","どうやら私は会議でサムを怒らせてしまった。それ以来、彼はどうしても私と話そうとしない。"],
+["東京工科大","KS","You ( ) worry about it.",["must not","not must","don't must"],"must","助動詞の否定は助動詞のすぐ後に not。must not（〜してはならない）です。","あなたはそれについて心配してはならない。"],
+["日本工大","KS","We don't have to move this bookshelf. ＝ We ( ) move this bookshelf.",["need not","need not to","don't need"],"need","don't have to ＝ need not＋原形。don't need なら to が必要です。","私たちはこの本棚を動かす必要はない。"],
+["上智大","KS","Kate lost her purse yesterday. She ( ) it on the train.",["must have dropped","must drop"],"mhp","昨日のことを推量しているので must have dropped（落としたにちがいない）です。","ケートは昨日財布をなくした。彼女はそれを電車で落としたにちがいない。"],
+["大阪電通大","KS","車を運転するときには、いくら注意してもしすぎることはない。 We [ ] a car.","O","ctoo","cannot＋動詞＋too＋形容詞で「〜してもしすぎることはない」。","車を運転するときには、いくら注意してもしすぎることはない。",["cannot","be","too","careful","when","driving"]],
+["日本工大","KS","“Who ( ) it be?” “It must be Mary.”",["can","must"],"can","疑問文の can で「いったい誰だろう」という強い疑問を表します。","「いったい誰だろう」「メアリーにちがいない」"],
+["東京電機大","KS","Please fill out the form. A pencil ( ).",["will do","can write","should show","may use"],"will","will do で「間に合う・役に立つ」。「鉛筆で（書いても）かまいません」。","用紙に記入してください。鉛筆でけっこうです。"],
+["足利工大","KS","I ( ) swim in the river when I was a boy.",["would often","would like to"],"wo","when I was a boy とあるので過去の習慣 would often「よく〜したものだ」。","少年のころ、私はよくその川で泳いだものだ。"],
+["東海学園大","KS","When we were boys, we ( ) skating on the lake every winter.",["used to go","were going to"],"ut","every winter の習慣なので used to go「以前はよく〜したものだ」。","子どものころ、私たちは毎年冬になると湖へスケートに行ったものだ。"],
+["日本大","KS","There was something wrong with my car this morning. It ( ) not start.",["would","should","must","need"],"wo","would not で「どうしても〜しなかった」。車のような物にも使えます。","今朝、車の調子が悪かった。どうしてもエンジンがかからなかった。"],
+["姫路工大","KS","彼女は友達とテニスをするより、むしろ本を読みたがっている。 She would [ ] with her friends.","O","wr","would rather A than B「BするよりむしろAしたい」。","彼女は友達とテニスをするより、むしろ本を読みたがっている。",["rather","read","a book","than","play","tennis"]],
+["聖学院大","KS","The concert starts at seven. We ( ) be late.",["mustn't","needn't","don't have to"],"must","「遅れてはいけない」は禁止の mustn't。needn't / don't have to は「〜する必要はない」です。","コンサートは7時に始まる。遅れてはいけない。"],
+["神奈川工科大","KS","( ) I bring you some tea?",["Shall","Do","Will"],"will","Shall I 〜? で「〜しましょうか」という申し出です。","お茶をお持ちしましょうか。"],
+["城西大","KS","Mr. Brown works very hard. He ( ) relax more.",["should","would","shall"],"sh","should「〜すべきだ」。働きすぎなので「もっとくつろぐべきだ」。","ブラウンさんはとても熱心に働く。彼はもっとくつろぐべきだ。"],
+["神戸学院大","KS","政治家たるもの、自らの行動に責任を負うべきである。 Politicians [ ] their actions.","O","sh","ought to＋原形「〜すべきだ」。assume responsibility for 〜「〜に責任を負う」。","政治家たるもの、自らの行動に責任を負うべきである。",["ought","to","assume","responsibility","for"]],
+["大正大","KS","I proposed that we ( ) go back home immediately.",["should","would","could"],"sug","propose（提案する）の that節は should＋原形。この should は訳しません。","私たちがすぐに帰宅することを私は提案した。"],
+["広島文教女大短大","KS","I recommended that Tom ( ) immediately.",["start","started","starts"],"sug","recommend の that節は (should)＋原形。should を省略しても動詞は原形のままです。","私はトムがすぐに出発するよう勧めた。"],
+["和光大","KS","It is natural that he ( ) say so.",["should","may","might","shall"],"emo","It is natural that 〜 should「〜するのは当然だ」。感情・判断の should です。","彼がそう言うのは当然だ。"],
+["浜松大","KS","彼はうそをついたのだから、アンが怒るのももっともなことだ。 He told a lie, so Ann ( ) get angry with him.",["may well","may as well","might as well"],"mw","「〜するのももっともだ」は may well。may as well は「〜したほうがよい」です。","彼はうそをついたのだから、アンが怒るのももっともなことだ。"],
+["四天王寺国際仏教大","KS","賭け事にお金を使うぐらいなら捨ててしまう方がましだ。 You [ ] away as spend it on gambling.","O","maw","may [might] as well A as B「BするくらいならAした方がましだ」。","賭け事にお金を使うぐらいなら、捨ててしまう方がましだ。",["might","as","well","throw","your","money"]],
+["徳島文理大","KS","You ( ) show up at the meeting now.",["had better not","had not better"],"hb","had better の否定は had better not です。had not better ではありません。","今、会議に顔を出さないほうがいい。"],
+["九州産業大","KS","Bob was absent from school last week. He ( ) sick.",["must have been","mustn't be","would not be","won't be"],"mhp","先週欠席した→「病気だったにちがいない」。過去への推量 must have been です。","ボブは先週学校を休んだ。彼は病気だったにちがいない。"],
+["防衛大","KS","I ( ) the book, but I hardly remember it.",["may have read","cannot have read","will have read"],"myhp","ほとんど覚えていない→「読んだかもしれない」。may have p.p. です。","その本を読んだかもしれないが、ほとんど覚えていない。"],
+["日本工大","KS","It is impossible that she was absent from school. ＝ She ( ) absent from school.",["cannot have been","must not have been"],"chp","It is impossible that 〜（過去）＝「〜したはずがない」＝ cannot have p.p.。","彼女が学校を休んだはずがない。"],
+["拓殖大","KS","You ought to ( ) your hands before eating dinner last night.",["have washed","wash","washed","had washed"],"shp","last night の話なので ought to have p.p.「〜すべきだったのに」。","昨夜、夕食を食べる前に手を洗うべきだったのに。"],
+["センター試験","KS","“I didn't go to class yesterday because my car broke down.” “You ( ) mine. I wasn't using it.”",["could have borrowed","could borrow"],"cdhp","could have p.p. で「〜できたのに（実際はしなかった）」。","「車が故障したので昨日は授業に行かなかったんだ」「私の車を借りられたのに。使っていなかったから」"],
+["城西大","KS","( ) you open the window, please?",["Could","Shall","Should"],"wl","Could you 〜? はていねいな依頼「〜していただけますか」です。","窓を開けていただけますか。"],
+["大東文化大","KS","次の文の would と同じ用法を含むものは？ After he had finished his work, he would read and study by the fireside.",["Sometimes the boys would play a joke on the teacher.","He promised that he would treat Jack as his own son.","Would you like some tea now?"],"wo","問題文の would は「〜したものだ」という過去の習慣。同じなのは「少年たちはときどき先生にいたずらをしたものだ」です。","仕事を終えた後、彼は暖炉のそばで本を読んだり勉強したりしたものだ。"],
+["芝浦工大","KS","You ( ) light a match. The room is full of gas.",["must not","have to","need not","don't have to"],"must","部屋がガスでいっぱい→「マッチをつけてはならない」。禁止の must not です。","マッチをつけてはいけない。部屋がガスでいっぱいだ。"],
+["会津大短大","KS","I need three pencil cases. Any color will ( ).",["do","be","come","go"],"will","will do で「間に合う・十分だ」。「何色でもいいです」。","筆箱が3つ必要です。色は何色でもかまいません。"],
+["杏林大","KS","There ( ) be an old building in front of my house.",["used to","ought","would"],"ut","There used to be 〜「以前は〜があった」。状態なので would は使えません。","以前は私の家の前に古い建物があった。"],
+["東京経大","KS","The team manager demanded that each player ( ) more fighting spirit.",["show","shows","showed","to show"],"sug","demand（要求する）の that節は (should)＋原形。過去の文でも原形 show です。","チームの監督は、各選手にもっと闘志を見せるよう要求した。"],
+["名城大","KS","I suggested to Mr. Brown ( ) here on Saturday night.",["that he stay","to stay"],"sug","suggest は to不定詞をとりません。that he (should) stay の形にします。","私はブラウンさんに土曜の夜はここに泊まるよう提案した。"],
+["摂南大","KS","The consultant recommended that more support staff ( ) hired.",["be","are","were"],"sug","recommend の that節なので (should) be hired。受け身でも be は原形です。","コンサルタントは、もっと多くのサポートスタッフを雇うよう勧めた。"],
+["東洋大","KS","It is necessary that you ( ) there instead of me.",["go","will go","to go","can go"],"sug","It is necessary that 〜 は (should)＋原形。should を省略した go です。","あなたが私の代わりにそこへ行くことが必要だ。"],
+["帝京大","KS","I may as well resign my post as I apologize. ＝ I'd ( ) resign my post than I apologize.",["rather","more","further"],"wr","may as well A as B ≒ would rather A than B「BするくらいならAしたい」。","謝るくらいなら辞職したほうがましだ。"],
+["東海学園大","KS","I think they ( ) consulted a doctor earlier.",["should have","would","would be","should"],"shp","後ろが consulted（過去分詞）なので should have p.p.「もっと早く医者に診てもらうべきだったのに」。","彼らはもっと早く医者に診てもらうべきだったと思う。"],
+["日本工大","KS","彼は今、出かけたばかりだから、そんなに遠くへは行っているはずがない。 He left just now, so he ( ) so far.",["cannot have gone","would not have gone","won't have been"],"chp","「〜したはずがない」は cannot have p.p. です。","彼は今出かけたばかりだから、そんなに遠くへは行っているはずがない。"],
+["東京理科大（1語不要）","KS","言論の自由はどんなにあっても構わない、という意見もある。 According to one view, [ ].","O","ctoo","cannot ... too much「いくら多くてもしすぎない」。there cannot be too much 〜 の形。care は不要です。","ある意見によれば、言論の自由はどれだけあってもありすぎることはない。",["there","cannot","be","too","much","freedom","of","speech"],["care"]],
+["鹿児島大（4択に改題）","KS","子供の頃、よくこのあたりを歩き回ったものだ。 When I was a child, I ( ) often walk around here.",["would","should","used","could"],"wo","would often＋原形「よく〜したものだ」。","子供の頃、よくこのあたりを歩き回ったものだ。"],
+["駿河台大（4択に改題）","KS","この地方には、かつてはたくさんの熊がいたものです。 There ( ) to be a large number of bears in this district.",["used","would","ought","had"],"ut","There used to be 〜「以前は〜がいた［あった］」。","この地方には、かつてはたくさんの熊がいたものです。"],
+["静岡県大短大部（4択に改題）","KS","It is possible that she told a lie. ＝ She may ( ) told a lie.",["have","has","had","be"],"myhp","It is possible that 〜（過去）＝ may have p.p.「〜したかもしれない」。","彼女はうそをついたのかもしれない。"]
+];
+const O=[
+["You ( ) well be proud of your daughter. She won first prize.", ["may", "can", "must", "shall"], "mw", "may well＋原形は「〜するのももっともだ」。娘が1等賞なら、誇りに思うのも当然という文脈です。", "あなたが娘さんを誇りに思うのももっともです。彼女は1等賞をとったのですから。"],
+["It ( ) rain this afternoon, so take an umbrella.", ["may well", "may as well", "cannot but", "had better"], "mw", "may well には「たぶん〜だろう（可能性が高い）」という意味もあります。だから傘を持っていって、とつながります。", "今日の午後はたぶん雨が降るでしょうから、傘を持っていきなさい。"],
+["He may well ( ) angry after what you said to him.", ["get", "gets", "getting", "to get"], "mw", "may well も助動詞の仲間なので、後ろは動詞の原形です。", "あなたが彼に言ったことを考えれば、彼が怒るのももっともです。"],
+["It is natural that she should complain. ＝ She ( ) complain.", ["may well", "may as well", "need not", "would rather"], "mw", "It is natural that 〜 should（〜するのは当然だ）は may well（〜するのももっともだ）で書きかえられます。", "彼女が不満を言うのももっともだ。"],
+["あなたがそう考えるのももっともだ。 You may ( ) think so.", ["well", "as well", "better", "rather"], "mw", "「〜するのももっともだ」は may well です。may as well（〜したほうがよい）と区別しましょう。", "あなたがそう考えるのももっともだ。"],
+["Considering how hard he worked, he ( ) pass the exam.", ["may well", "might as well", "cannot help", "used to"], "mw", "あれだけ努力したのだから「たぶん合格するだろう」。可能性が高いことを表す may well です。", "彼の努力ぶりを考えると、たぶん試験に合格するでしょう。"],
+["There is nothing to do here. We ( ) go home.", ["may as well", "may well", "cannot but", "would often"], "maw", "may as well＋原形は「〜したほうがよい（〜してもいいだろう）」。ほかにすることがないので帰ったほうがいい、という流れです。", "ここではすることが何もない。家に帰ったほうがいい。"],
+["You might as well throw your money away ( ) lend it to him.", ["as", "than", "to", "but"], "maw", "might as well A as B は「BするのはAするのと同じだ」。彼にお金を貸すのは捨てるのと同じ、という意味です。than にしないよう注意。", "彼にお金を貸すのは、お金を捨てるようなものだ。"],
+["The bus has gone. We might as well ( ) the next one.", ["wait for", "waiting for", "to wait for", "waited for"], "maw", "might as well の後は動詞の原形です。「次のバスを待ったほうがいい」。", "バスは行ってしまった。次のバスを待ったほうがいい。"],
+["You might as well talk to a wall ( ) talk to him.", ["as", "than", "so", "that"], "maw", "might as well A as B「Bするのは A するのと同じ」。彼に話すのは壁に話すのと同じ（聞いてくれない）という意味です。", "彼に話すのは壁に話すようなものだ。"],
+["We have an hour before the movie starts. We ( ) have something to eat.", ["may as well", "cannot help", "used to", "need not have"], "maw", "時間があるので「何か食べておいたほうがいい」。may as well＋原形です。", "映画が始まるまで1時間ある。何か食べておいたほうがいい。"],
+["あんな男と結婚するくらいなら死んだほうがましだ。 I might as well die ( ) marry such a man.", ["as", "than", "rather", "before"], "maw", "might as well A as B「BするくらいならAするほうがましだ」。would rather A than B と混同しやすいので、as を必ずセットで覚えましょう。", "あんな男と結婚するくらいなら死んだほうがましだ。"],
+["The ground is wet. It ( ) rained last night.", ["must have", "should have", "cannot have", "need not have"], "mhp", "地面がぬれているので「昨夜雨が降ったにちがいない」。過去への強い推量は must have p.p. です。", "地面がぬれている。昨夜雨が降ったにちがいない。"],
+["She looks very tired. She must ( ) up late last night.", ["have stayed", "stay", "be staying", "stayed"], "mhp", "last night のことを今推量しているので must have stayed（〜したにちがいない）です。", "彼女はとても疲れているようだ。昨夜遅くまで起きていたにちがいない。"],
+["I can't find my key. I ( ) left it on the train.", ["must have", "ought to have", "need not have", "would rather"], "mhp", "鍵が見つからない→「電車に置き忘れたにちがいない」。ought to have p.p. は「〜すべきだったのに」で合いません。", "鍵が見つからない。電車に置き忘れたにちがいない。"],
+["He knows everything about the plan. Someone ( ) told him.", ["must have", "can't have", "need not have", "should not have"], "mhp", "計画を全部知っている→「誰かが話したにちがいない」。", "彼はその計画についてすべて知っている。誰かが彼に話したにちがいない。"],
+["I am sure that he was ill. ＝ He ( ) been ill.", ["must have", "may have", "should have", "can't have"], "mhp", "I am sure that 〜（過去）は「〜したにちがいない」なので must have p.p. です。may have は確信が弱すぎます。", "彼は病気だったにちがいない。"],
+["You must have ( ) surprised to hear the news.", ["been", "be", "being", "to be"], "mhp", "must have の後は過去分詞。be の過去分詞 been を選びます。", "その知らせを聞いて驚いたにちがいありません。"],
+["She ( ) said such a thing. She is always kind.", ["cannot have", "must have", "should have", "need not have"], "chp", "いつも優しい彼女が「そんなことを言ったはずがない」。cannot have p.p. です。", "彼女がそんなことを言ったはずがない。彼女はいつも優しい。"],
+["It is impossible that he wrote this letter. ＝ He ( ) written this letter.", ["can't have", "must have", "need not have", "would have"], "chp", "It is impossible that 〜（過去）は「〜したはずがない」＝ can't have p.p. です。", "彼がこの手紙を書いたはずがない。"],
+["Tom ( ) been at the party last night. He was in hospital.", ["couldn't have", "must have", "should have", "might as well"], "chp", "入院していたのだから「パーティーにいたはずがない」。couldn't have p.p. も can't have p.p. と同じ意味です。", "トムが昨夜パーティーにいたはずがない。彼は入院していた。"],
+["You can't ( ) him at the station yesterday. He was with me all day.", ["have seen", "see", "seen", "be seeing"], "chp", "yesterday のことなので can't have seen「見たはずがない」です。", "昨日あなたが駅で彼を見たはずがない。彼は一日中私と一緒にいた。"],
+["あの正直な男がうそをついたはずがない。 That honest man ( ) told a lie.", ["cannot have", "must not have", "need not have", "ought not to have"], "chp", "「〜したはずがない」は cannot have p.p.。must not have p.p. は「〜しなかったにちがいない」で意味が違います。", "あの正直な男がうそをついたはずがない。"],
+["I failed the test. I ( ) studied harder.", ["should have", "must have", "cannot have", "need not have"], "shp", "不合格だった→「もっと勉強すべきだったのに（しなかった）」。後悔の should have p.p. です。", "テストに落ちた。もっと一生懸命勉強すべきだった。"],
+["You should have ( ) me earlier. I could have helped you.", ["told", "tell", "telling", "to tell"], "shp", "should have の後は過去分詞 told。「もっと早く言ってくれればよかったのに」。", "もっと早く言ってくれればよかったのに。手伝えたのに。"],
+["You ought ( ) seen the movie. It was wonderful.", ["to have", "have", "to", "having"], "shp", "ought to have p.p. は should have p.p. と同じで「〜すべきだったのに」。to を忘れないようにしましょう。", "あの映画を見ればよかったのに。すばらしかったよ。"],
+["He should not ( ) so much last night. Now he has a headache.", ["have drunk", "drink", "drunk", "be drinking"], "shp", "should not have p.p.「〜すべきではなかったのに（実際はした）」。飲みすぎて頭痛、という流れです。", "彼は昨夜あんなに飲むべきではなかった。今、頭痛がしている。"],
+["The meeting started at ten. You ( ) been here by then, but you came late.", ["should have", "must have", "may have", "cannot have"], "shp", "遅れて来たので「10時までに来ているべきだったのに」。非難の should have p.p. です。", "会議は10時に始まった。それまでにここに来ているべきだったのに、あなたは遅れて来た。"],
+["It was a mistake that you didn't apologize. ＝ You ( ) apologized.", ["should have", "need not have", "must have", "may well have"], "shp", "「謝らなかったのはまちがい」＝「謝るべきだったのに」なので should have p.p. です。", "あなたは謝るべきだったのに。"],
+["You ( ) come so early. The meeting has been put off.", ["need not have", "must have", "cannot have", "should have"], "nhp", "会議が延期された→「そんなに早く来る必要はなかったのに（実際には来た）」。need not have p.p. です。", "そんなに早く来る必要はなかったのに。会議は延期されたよ。"],
+["I needn't ( ) a taxi. The station was very close.", ["have taken", "take", "taken", "to take"], "nhp", "needn't have p.p.「〜する必要はなかったのに」。駅が近かったのにタクシーに乗ってしまった、という意味です。", "タクシーに乗る必要はなかったのに。駅はすぐ近くだった。"],
+["We had plenty of time, so we ( ) hurry, and we walked slowly.", ["didn't need to", "needn't have", "must not", "ought not to"], "nhp", "実際に急がなかった（ゆっくり歩いた）ので didn't need to です。needn't have hurried は「急いだけれど必要なかった」になります。", "時間はたっぷりあったので、急ぐ必要はなく、ゆっくり歩いた。"],
+["You need not have ( ) the dishes. We have a dishwasher.", ["washed", "wash", "washing", "to wash"], "nhp", "need not have の後は過去分詞。「食器洗い機があるから洗う必要はなかったのに」。", "皿を洗う必要はなかったのに。食器洗い機があるんだよ。"],
+["He is late. He ( ) missed the train.", ["may have", "should have", "need not have", "would rather"], "myhp", "遅れている→「電車に乗り遅れたかもしれない」。may have p.p. です。", "彼は遅れている。電車に乗り遅れたのかもしれない。"],
+["I might have ( ) my wallet at home.", ["left", "leave", "leaving", "to leave"], "myhp", "might have p.p.「〜したかもしれない」。have の後は過去分詞 left です。", "財布を家に置いてきたかもしれない。"],
+["She may have been ill. ＝ It is possible that she ( ) ill.", ["was", "is", "will be", "be"], "myhp", "may have p.p. は過去への推量なので、It is possible that の中は過去形 was になります。", "彼女は病気だったのかもしれない。"],
+["I couldn't help ( ) when I saw his face.", ["laughing", "laugh", "to laugh", "laughed"], "chelp", "cannot help ~ing「〜せずにはいられない」。help の後は動名詞です。", "彼の顔を見たとき、笑わずにはいられなかった。"],
+["I could not but ( ) at the joke.", ["laugh", "laughing", "to laugh", "laughed"], "chelp", "cannot but の後は動詞の原形です。cannot help ~ing との形のちがいがよく問われます。", "その冗談に笑わずにはいられなかった。"],
+["When I heard the sad story, I couldn't help ( ).", ["crying", "cry", "to cry", "cried"], "chelp", "悲しい話を聞いて「泣かずにはいられなかった」。help の後は ~ing です。", "その悲しい話を聞いたとき、泣かずにはいられなかった。"],
+["I couldn't help falling in love with her. ＝ I couldn't ( ) fall in love with her.", ["but", "help", "only", "without"], "chelp", "cannot help ~ing ＝ cannot but＋原形 の書きかえです。", "彼女を好きにならずにはいられなかった。"],
+["She cannot help ( ) about her son.", ["worrying", "worry", "to worry", "worried"], "chelp", "「息子のことを心配せずにはいられない」。cannot help ~ing です。", "彼女は息子のことを心配せずにはいられない。"],
+["We couldn't help but ( ) his kindness.", ["admire", "admiring", "to admire", "admired"], "chelp", "cannot help but の後は原形です（主にアメリカ英語）。but があれば原形、と覚えましょう。", "私たちは彼の親切さに感心せずにはいられなかった。"],
+["You cannot be ( ) careful when you drive a car.", ["too", "very", "so", "more"], "ctoo", "cannot ... too 〜「いくら〜してもしすぎることはない」。運転はどんなに注意してもしすぎない、という意味です。", "車を運転するときは、いくら注意してもしすぎることはない。"],
+["We cannot praise him too ( ).", ["much", "many", "more", "most"], "ctoo", "cannot ... too much「いくらほめてもほめすぎることはない」。", "彼をいくらほめてもほめすぎることはない。"],
+["健康にはいくら気をつけても気をつけすぎることはない。 You can't ( ) too careful about your health.", ["be", "being", "been", "to be"], "ctoo", "can't の後は原形なので be。can't be too careful の形で覚えましょう。", "健康にはいくら気をつけても気をつけすぎることはない。"],
+["I cannot thank you ( ) for your kindness.", ["enough", "too", "so", "very"], "ctoo", "cannot ... enough も「いくら〜しても足りない」で、cannot ... too と同じ意味になります。", "ご親切には感謝してもしきれません。"],
+["It is impossible to overestimate the importance of sleep. ＝ We cannot ( ) the importance of sleep too much.", ["emphasize", "emphasizing", "emphasized", "to emphasize"], "ctoo", "「睡眠の大切さはいくら強調してもしすぎることはない」。cannot の後は原形です。", "睡眠の大切さはいくら強調してもしすぎることはない。"],
+["I would rather stay home ( ) go out tonight.", ["than", "to", "as", "but"], "wr", "would rather A than B「BするよりむしろAしたい」。than がセットです。", "今夜は出かけるよりむしろ家にいたい。"],
+["I'd rather ( ) anything about it.", ["not say", "say not", "not to say", "don't say"], "wr", "would rather の否定は would rather not＋原形の語順です。", "そのことについてはむしろ何も言いたくない。"],
+["I would rather you ( ) smoke here.", ["didn't", "don't", "won't", "not"], "wr", "would rather S＋過去形（仮定法）で「Sにはむしろ〜してほしい」。ここではタバコを吸わないでほしい、という意味です。", "ここではタバコを吸わないでいただきたいのですが。"],
+["He would rather die ( ) give up his dream.", ["than", "as", "for", "to"], "wr", "would rather A than B。「夢をあきらめるくらいなら死んだほうがいい」。", "彼は夢をあきらめるくらいなら死んだほうがましだと思っている。"],
+["I would sooner ( ) than borrow money from him.", ["starve", "starving", "to starve", "starved"], "wr", "would sooner A than B も would rather と同じ意味。A・B は原形です。", "彼からお金を借りるくらいなら、むしろ飢えたほうがましだ。"],
+["You had better ( ) a doctor at once.", ["see", "seeing", "to see", "seen"], "hb", "had better＋原形「〜したほうがいい」。to は付きません。", "すぐに医者に診てもらったほうがいい。"],
+["You'd better ( ) late again.", ["not be", "be not", "not to be", "don't be"], "hb", "had better の否定は had better not＋原形。not の位置がよく問われます。", "二度と遅刻しないほうがいいよ。"],
+["It's getting dark. We ( ) go home now.", ["had better", "are used to", "would often", "might have"], "hb", "暗くなってきたので「家に帰ったほうがいい」。had better＋原形です。", "暗くなってきた。もう家に帰ったほうがいい。"],
+["You had better not ( ) him about it.", ["tell", "telling", "to tell", "told"], "hb", "had better not の後も原形です。", "そのことは彼に言わないほうがいい。"],
+["There ( ) be a big tree in front of the station.", ["used to", "is used to", "would", "was used to"], "ut", "「以前は大きな木があった」という過去の状態なので used to。would は状態には使えません。", "以前は駅の前に大きな木があった。"],
+["I'm used to ( ) up early.", ["getting", "get", "got", "be getting"], "ut", "be used to ~ing「〜に慣れている」。この to は前置詞なので後ろは動名詞です。", "私は早起きに慣れている。"],
+["My father used to ( ) a lot, but he quit.", ["smoke", "smoking", "smoked", "be smoking"], "ut", "used to＋原形「以前はよく〜した（今はしない）」。", "父は以前はたくさんタバコを吸っていたが、やめた。"],
+["She is not used to ( ) in public.", ["speaking", "speak", "spoke", "be speaking"], "ut", "「人前で話すことに慣れていない」。be used to ~ing の否定です。", "彼女は人前で話すことに慣れていない。"],
+["He soon got used to ( ) in Tokyo.", ["living", "live", "lived", "be lived"], "ut", "get used to ~ing「〜に慣れる」。be の代わりに get を使うと「慣れる」という変化を表します。", "彼はすぐに東京での生活に慣れた。"],
+["I ( ) to like vegetables, but now I love them.", ["didn't use", "wasn't used", "am not used", "would not"], "ut", "used to の否定は didn't use to（または used not to）です。", "以前は野菜が好きではなかったが、今は大好きだ。"],
+["Wood is used ( ) paper.", ["to make", "to making", "for make", "making"], "ut", "「木は紙を作るために使われる」。use の受け身＋to不定詞です。be used to ~ing（慣れている）と見分けましょう。", "木は紙を作るのに使われる。"],
+["When I was a child, I ( ) often go fishing with my grandfather.", ["would", "should", "must", "need"], "wo", "would often＋原形で「よく〜したものだ」という過去の習慣です。", "子どものころ、よく祖父と釣りに行ったものだ。"],
+["The door ( ) open. It must be locked.", ["wouldn't", "shouldn't", "mustn't", "needn't"], "wo", "would not は「どうしても〜しようとしなかった（拒絶）」。ドアのような物にも使えます。", "ドアがどうしても開かなかった。鍵がかかっているにちがいない。"],
+["No matter how often I warned him, he ( ) listen to my advice.", ["would not", "need not", "must not", "had better not"], "wo", "何度注意しても「どうしても聞こうとしなかった」。拒絶の would not です。", "どれだけ注意しても、彼は私の忠告をどうしても聞こうとしなかった。"],
+["On Sundays my father would sit by the fire and ( ) books.", ["read", "reading", "reads", "to read"], "wo", "would sit and read で「座って本を読んだものだ」。and の後も would に続く原形です。", "日曜日になると、父は暖炉のそばに座って本を読んだものだ。"],
+["The doctor suggested that he ( ) smoking.", ["stop", "stops", "stopped", "will stop"], "sug", "suggest（提案する）の that節は S (should)＋原形。should が省略されても動詞は原形のままです。", "医者は彼にタバコをやめるよう提案した。"],
+["It is necessary that every student ( ) the rules.", ["follow", "follows", "followed", "will follow"], "sug", "It is necessary that 〜 も (should)＋原形。主語が三人称単数でも s は付きません。", "すべての生徒が規則に従うことが必要だ。"],
+["She insisted that I ( ) stay for dinner.", ["should", "would", "might", "could"], "sug", "insist（〜するよう強く求める）の that節は should＋原形です。", "彼女は私に夕食を食べていくよう強く勧めた。"],
+["The teacher demanded that the boy ( ) the truth.", ["tell", "tells", "told", "telling"], "sug", "demand（要求する）の that節は (should)＋原形。過去の文でも told にはなりません。", "先生はその少年に本当のことを話すよう要求した。"],
+["It is important that he ( ) present at the meeting.", ["be", "is", "was", "will be"], "sug", "It is important that 〜 の後は (should)＋原形なので be です。", "彼がその会議に出席することが重要だ。"],
+["My mother recommended that I ( ) not go out alone at night.", ["should", "would", "might", "could"], "sug", "recommend（勧める）の that節は should＋原形。否定は should not です。", "母は私に夜一人で外出しないよう勧めた。"],
+["He insisted that he ( ) innocent.", ["was", "be", "should be", "were"], "sug", "ここでの insist は「（事実として）〜だと主張する」なので、普通の時制の was です。提案・要求の意味のときだけ (should) 原形になります。", "彼は自分は無実だと主張した。"],
+["It is strange that he ( ) say such a thing.", ["should", "would", "must", "can"], "emo", "It is strange that 〜 should は「〜するなんて不思議だ」。感情・判断を表す should です。", "彼がそんなことを言うなんて不思議だ。"],
+["It is natural that you ( ) angry.", ["should be", "would be", "must be", "will be"], "emo", "It is natural that 〜 should「〜するのは当然だ」。may well でも言いかえられます。", "あなたが怒るのは当然だ。"],
+["I'm surprised that she ( ) have failed the exam.", ["should", "must", "would", "could"], "emo", "感情の should に have p.p. が付くと「〜したなんて」と過去のことを表します。", "彼女が試験に落ちたなんて驚きだ。"],
+["You ( ) park here. It's against the rules.", ["must not", "don't have to", "need", "may well"], "must", "規則違反なので「駐車してはいけない」。禁止の must not です。", "ここに駐車してはいけません。規則違反です。"],
+["Tomorrow is Sunday, so you ( ) get up early.", ["don't have to", "must not", "cannot", "had better not"], "must", "日曜日なので「早起きしなくてよい」。不要の don't have to です。must not（禁止）とまちがえないように。", "明日は日曜日だから、早起きしなくていいよ。"],
+["I ( ) go to the hospital yesterday.", ["had to", "must", "have to", "must have"], "must", "yesterday（過去）なので had to。must には過去形がありません。", "私は昨日病院に行かなければならなかった。"],
+["He ( ) be over sixty. His hair is all white.", ["must", "mustn't", "needn't", "had better"], "must", "髪が真っ白→「60歳を超えているにちがいない」。推量の must です。", "彼は60歳を超えているにちがいない。髪が真っ白だ。"],
+["You will ( ) wait for a while.", ["have to", "must", "must to", "had to"], "must", "will の後に must は置けないので、未来の義務は will have to です。", "しばらく待たなければならないでしょう。"],
+["You will ( ) swim soon.", ["be able to", "can", "could", "able to"], "can", "助動詞は重ねられないので、will の後は be able to です。", "あなたはすぐに泳げるようになるでしょう。"],
+["After many tries, he ( ) pass the exam.", ["was able to", "could", "can", "is able to"], "can", "過去に「（苦労して）1回できた」は was able to。could は「（いつでも）できる能力があった」の意味になりやすいので不自然です。", "何度も挑戦した後、彼は試験に合格することができた。"],
+["( ) the rumor be true?", ["Can", "Must", "Should", "Need"], "can", "疑問文の Can 〜? は「いったい〜だろうか」という強い疑い。否定 can't は「〜のはずがない」です。", "そのうわさはいったい本当だろうか。"],
+["You ( ) not worry about it.", ["need", "needs", "needed to", "are needing"], "need", "助動詞の need は否定文で need not＋原形。三単現の s は付きません。", "そのことは心配する必要はありません。"],
+["“Must I come tomorrow?” “No, you ( ).”", ["needn't", "mustn't", "can't", "shouldn't"], "need", "Must I 〜? に No で答えるときは needn't（または don't have to）。mustn't だと「来てはいけない」になってしまいます。", "「明日来なければなりませんか」「いいえ、その必要はありません」"],
+["He need ( ) there.", ["not go", "not to go", "not going", "don't go"], "need", "助動詞 need の否定は need not＋原形。to は付きません。", "彼はそこへ行く必要はない。"],
+["You ought ( ) speak like that to your parents.", ["not to", "to not", "don't to", "no to"], "sh", "ought to の否定は ought not to の語順です。", "両親にそんな口のきき方をすべきではない。"],
+["He left an hour ago, so he ( ) be home by now.", ["should", "must not", "need", "would rather"], "sh", "1時間前に出たので「もう家に着いているはずだ」。当然の推量の should です。", "彼は1時間前に出たので、もう家に着いているはずだ。"],
+["Why ( ) I apologize? I did nothing wrong.", ["should", "may well", "used to", "had"], "sh", "Why should I 〜? は「いったいなぜ〜しなければならないのか」という反発の気持ちを表します。", "なぜ私が謝らなければならないのか。何も悪いことはしていない。"],
+["Speak louder so that everyone ( ) hear you.", ["can", "may well", "must", "had better"], "st", "so that S can「Sが〜できるように」。目的を表します。", "みんなに聞こえるように、もっと大きな声で話しなさい。"],
+["He worked hard ( ) that he might succeed.", ["so", "such", "as", "in"], "st", "so that S may [might]「Sが〜できるように」。古い言い方ですが入試ではよく出ます。", "彼は成功できるように一生懸命働いた。"],
+["Hurry up lest you ( ) be late.", ["should", "would", "will", "can"], "st", "lest S (should)＋原形で「〜しないように」。", "遅れないように急ぎなさい。"],
+["She wrote it down ( ) she should forget it.", ["lest", "unless", "so that", "until"], "st", "「忘れないように書きとめた」。lest は否定の意味を含むので、後ろに not は付けません。so that なら would not forget の形になります。", "彼女は忘れないようにそれを書きとめた。"],
+["Would you mind ( ) the window?", ["opening", "open", "to open", "opened"], "wl", "mind の後は動名詞。Would you mind ~ing?「〜していただけませんか」です。", "窓を開けていただけませんか。"],
+["“Would you mind my opening the window?” “( )” （どうぞ）", ["Not at all.", "Yes, please.", "Yes, I would like to.", "No, I would."], "wl", "mind は「いやだと思う」なので、「どうぞ」は Not at all.（全然いやではありません）。Yes と答えると「いやです」になります。", "「窓を開けてもかまいませんか」「どうぞ」"],
+["I would like ( ) you to my parents.", ["to introduce", "introducing", "introduce", "introduced"], "wl", "would like to＋原形「〜したいのですが」。want to のていねいな形です。", "あなたを私の両親に紹介したいのですが。"],
+["( ) as you may, you won't be able to finish it in a day.", ["Try", "Trying", "Tried", "To try"], "con", "原形＋as S may で「どんなに〜しても」。Try as you may ＝ However hard you may try です。", "どんなにがんばっても、1日でそれを終えることはできないでしょう。"],
+["Whatever you ( ) say, I won't change my mind.", ["may", "must", "need", "would rather"], "con", "Whatever S may 〜「Sが何を〜しようとも」。譲歩の may です。", "あなたが何と言おうと、私は考えを変えません。"],
+["Boys ( ) be boys.", ["will", "would", "shall", "must"], "will", "will には「〜するものだ」という習性・傾向の意味があります。「男の子はやっぱり男の子（いたずらするものだ）」。", "男の子はやっぱり男の子だ（いたずらするものだ）。"],
+["“Someone is at the door.” “That ( ) be the mailman.”", ["will", "would rather", "need", "used to"], "will", "will は「〜だろう」という現在の推量にも使えます。", "「誰か玄関に来ているよ」「郵便配達の人だろう」"]
+];
+const P={mw:["may well（〜するのももっともだ）",9],maw:["may [might] as well / might as well A as B",9],mhp:["must have p.p.（〜したにちがいない）",7],chp:["can't have p.p.（〜したはずがない）",7],myhp:["may [might] have p.p.（〜したかもしれない）",7],shp:["should [ought to] have p.p.（〜すべきだったのに）",8],nhp:["need not have p.p.（〜する必要はなかったのに）",8],cdhp:["could have p.p.（〜できたのに）",8],chelp:["cannot help ~ing / cannot but 原形",10],ctoo:["cannot ... too（いくら〜してもしすぎない）",10],wr:["would rather (not) A than B",11],wl:["would like (A) to / Would you mind / Could you",11],hb:["had better (not) 原形",3],sh:["should / ought (not) to",3],ut:["used to / be used to ~ing",5],wo:["would（過去の習慣）・would not（拒絶）",4],will:["will / shall（意志・申し出・will do）",4],sug:["提案・要求の that S (should) 原形",12],emo:["感情・判断の should（〜するなんて）",12],must:["must / have to / must not / have only to",2],can:["can / can't（はずがない）",0],may:["may / might（推量・許可・祈願）",1],need:["need / dare（助動詞）",6],st:["so that S can / lest S should",13],con:["譲歩の may（Try as you may）",13]};
+const D={proud:["誇りに思って（be proud of 〜）","プラウド"],daughter:["娘","ドーター"],prize:["賞","プライズ"],umbrella:["傘","アンブレラ"],angry:["怒って","アングリィ"],natural:["当然の・自然な","ナチュラル"],complain:["不満を言う","コンプレイン"],considering:["〜を考えると","コンスィダリング"],exam:["試験","イグザム"],throw:["投げる（throw away 捨てる）","スロウ"],lend:["貸す","レンド"],wall:["壁","ウォール"],marry:["〜と結婚する","マリィ"],ground:["地面","グラウンド"],wet:["ぬれた","ウェット"],tired:["疲れた","タイアド"],plan:["計画","プラン"],ill:["病気の","イル"],surprised:["驚いた","サプライズド"],impossible:["不可能な","インポッスィブル"],hospital:["病院","ハスピタル"],honest:["正直な","オネスト"],lie:["うそ（tell a lie うそをつく）","ライ"],fail:["失敗する・（試験に）落ちる","フェイル"],wonderful:["すばらしい","ワンダフル"],headache:["頭痛","ヘデイク"],meeting:["会議","ミーティング"],mistake:["まちがい","ミステイク"],apologize:["謝る","アポロジャイズ"],plenty:["たくさん（plenty of 〜）","プレンティ"],hurry:["急ぐ（in a hurry 急いで）","ハーリィ"],dish:["皿（the dishes 食器）","ディッシュ"],dishwasher:["食器洗い機","ディッシュウォッシャー"],wallet:["財布","ワレット"],possible:["ありうる・可能な","ポッスィブル"],joke:["冗談","ジョウク"],worry:["心配する","ワーリィ"],admire:["感心する・称賛する","アドマイア"],kindness:["親切","カインドネス"],careful:["注意深い","ケアフル"],praise:["ほめる","プレイズ"],health:["健康","ヘルス"],overestimate:["過大評価する","オウヴァエスティメイト"],importance:["重要性","インポータンス"],emphasize:["強調する","エンファサイズ"],dream:["夢","ドリーム"],starve:["飢える","スターヴ"],borrow:["借りる","バロウ"],quit:["やめる","クウィット"],public:["公共の（in public 人前で）","パブリック"],vegetable:["野菜","ヴェジタブル"],wood:["木材","ウッド"],locked:["鍵がかかった","ロックト"],warn:["注意する・警告する","ウォーン"],advice:["忠告・アドバイス","アドヴァイス"],suggest:["提案する","サジェスト"],necessary:["必要な","ネササリィ"],rule:["規則","ルール"],insist:["強く主張する・言い張る","インスィスト"],demand:["要求する","ディマンド"],truth:["真実（to tell the truth 実を言うと）","トゥルース"],important:["重要な","インポータント"],present:["出席している","プレズント"],recommend:["勧める","レコメンド"],innocent:["無実の","イノセント"],strange:["奇妙な・不思議な","ストレインジ"],against:["〜に反して","アゲンスト"],rumor:["うわさ","ルーマー"],succeed:["成功する","サクスィード"],success:["成功","サクセス"],forget:["忘れる","フォゲット"],introduce:["紹介する","イントロデュース"],mailman:["郵便配達人","メイルマン"],mind:["いやだと思う・気にする","マインド"],dangerous:["危険な","デインジャラス"],absent:["欠席している（be absent from 〜）","アブセント"],boring:["退屈な","ボーリング"],accident:["事故","アクスィデント"],hide:["隠れる","ハイド"],miss:["乗り遅れる・逃す","ミス"],leave:["置き忘れる・去る・残す","リーヴ"],fall:["転ぶ・落ちる（fall asleep 寝入る）","フォール"],drink:["（酒を）飲む","ドリンク"],intelligent:["頭のよい","インテリジェント"],lecture:["講義","レクチャー"],cancel:["中止する","キャンセル"],applicant:["応募者","アプリカント"],clothing:["衣類","クロウズィング"],rude:["失礼な","ルード"],unnecessarily:["不必要に","アンネササリリィ"],hurt:["傷つける・痛める","ハート"],obliged:["ありがたく思う（be much obliged）","オブライジド"],assignment:["宿題・課題","アサインメント"],trip:["つまずく","トリップ"],ankle:["足首・くるぶし","アンクル"],bother:["面倒をかける・邪魔する","バザー"],thief:["泥棒","スィーフ"],escape:["逃げる","イスケイプ"],fix:["修理する","フィックス"],receive:["受け取る","リスィーヴ"],carry:["運ぶ","キャリィ"],flight:["（階段の）ひと続き・飛行","フライト"],treatment:["扱い・治療","トリートメント"],customer:["客","カスタマー"],athlete:["運動選手","アスリート"],stubborn:["がんこな","スタボン"],fuel:["燃料","フューエル"],fossil:["化石（fossil fuel 化石燃料）","フォッスィル"],widely:["広く","ワイドリィ"],nowadays:["今日では","ナウアデイズ"],schedule:["予定","スケジュール"],accept:["受け入れる","アクセプト"],offer:["申し出","オファー"],reach:["〜に着く・届く","リーチ"],application:["アプリ・申し込み","アプリケイション"],climb:["登る","クライム"],asleep:["眠って","アスリープ"],reservation:["予約","レザヴェイション"],neighborhood:["近所・地域","ネイバーフッド"],private:["個人的な（in private 内密に）","プライヴェット"],independent:["独立した（be independent of 〜）","インディペンデント"],operation:["手術","オペレイション"],absolutely:["絶対に・まったく","アブソルートリィ"],purse:["財布","パース"],drop:["落とす","ドロップ"],bookshelf:["本棚","ブックシェルフ"],form:["用紙","フォーム"],relax:["くつろぐ","リラックス"],politician:["政治家","ポリティシャン"],assume:["（責任を）負う","アスューム"],responsibility:["責任","リスポンスィビリティ"],propose:["提案する","プロポウズ"],immediately:["すぐに","イミーディエトリィ"],gambling:["賭け事","ギャンブリング"],match:["マッチ","マッチ"],consultant:["コンサルタント・相談役","コンサルタント"],staff:["職員・スタッフ","スタッフ"],hire:["雇う","ハイア"],resign:["辞職する","リザイン"],consult:["（医者に）診てもらう・相談する","コンサルト"],freedom:["自由","フリーダム"],speech:["言論・演説","スピーチ"],district:["地方・地区","ディストリクト"],fireside:["暖炉のそば","ファイアサイド"],promise:["約束する","プロミス"],treat:["扱う","トリート"],stairs:["階段","ステアズ"],essential:["必要不可欠な","イセンシャル"],accustomed:["慣れて（be accustomed to 〜）","アカスタムド"],assume2:["",""],drowning:["溺れている","ドラウニング"],straw:["わら","ストロー"],church:["教会","チャーチ"],reason:["理由（have good reason to）","リーズン"],fear:["恐れ（for fear that）","フィア"],beauty:["美人","ビューティ"],dentist:["歯医者","デンティスト"],museum:["博物館","ミューズィアム"],languages:["言語","ラングウィジズ"],language:["言語","ラングウィジ"]};
+delete D.assume2;delete D.languages;
+const IRR={won:"win",drunk:"drink",left:"leave",fell:"fall",hid:"hide",hurt:"hurt",stairs:"stairs",clothing:"clothing",mailed:"mail",flights:"flight"};
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,"")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],src:SRC[r[1]],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="jodoshi-master-v2";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>助動詞 文法チェック表</h2><p class="lead">入試問題に入る前に、14の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="助動詞の文法まとめ"><div class="mhead"><h2>助動詞の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","助動詞の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}<span class="tag" style="margin-left:8px;font-weight:400">出典：${esc(it.src)}</span></div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名と出典は、先生の問題集に掲載されている出題大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">先生の問題集（Next Stage・Scramble・基礎問題集）に載っている大学入試問題です。1問ごとに正解・和訳・解説が出ます。may well や cannot help ~ing など大切な表現は、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">先生の問題集に載っている大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>

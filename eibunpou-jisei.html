@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>時制マスター</title>
+<meta name="claude:search" content="英文法の時制（現在形・進行形・完了形・未来の表し方・時制の一致など）を学ぶ学習アプリです。チェック表で15単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試問題98問とオリジナル演習96問に挑戦できます。1問ごとに正解・不正解と和訳・解説が表示され、間違えた問題だけの復習テスト、単語帳、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>時制マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"現在形",k:"今の習慣・変わらない真理・時刻表の予定",d:["現在形は「今この瞬間」ではなく、<mark>いつもくり返すこと（習慣）</mark>を表します。usually / every day / sometimes などと一緒によく使います。","<mark>変わらない真理・事実</mark>（水は100度で沸騰する、地球は太陽のまわりを回る）も現在形です。","<mark>時刻表・カレンダーで決まっている未来</mark>（電車の発車、学校の始まり）も現在形で表せます。","「ちょうど今〜している」は現在形ではなく、現在進行形（am / is / are ＋〜ing）です。"],x:[["I usually leave home at around eight o'clock.","私はたいてい8時ごろ家を出ます。"],["Water boils at 100 degrees.","水は100度で沸騰します。"]],m:[["Glen and Wilma usually ( ) their washing on weekends.",["do","are doing","did","have done"],"usually（たいてい）があるので、今の習慣を表す現在形 do です。","グレンとウィルマはたいてい週末に洗濯をします。"],["Water ( ) at 100 degrees.",["boils","is boiling","boiled","will boil"],"「水は100度で沸騰する」は変わらない真理なので現在形です。","水は100度で沸騰します。"],["Our flight ( ) at 11:45 tomorrow.",["leaves","left","has left","had left"],"時刻表で決まっている未来は現在形で表せます。","私たちの飛行機はあす11時45分に出発します。"],["Everybody knows that light ( ) faster than sound.",["travels","travel","traveled","is traveling"],"「光は音より速い」は真理。主語 light は3人称単数なので travels です。","光が音より速く進むことはだれでも知っています。"]]},
+{t:"過去形",k:"過去の動作・状態・習慣。過去の語句といっしょに使う",d:["過去形は<mark>過去のある時に起きたこと・過去の状態</mark>を表します。","yesterday / last 〜 / 〜 ago / just now / When 〜? のような<mark>過去をはっきり示す語句</mark>があれば過去形です。","「子どものころ〜していた」のような<mark>過去の習慣</mark>も過去形で表せます。","just now（ついさっき）は過去形と使います。just（ちょうど）は現在完了と使います。"],x:[["Tom went to San Francisco last month.","トムは先月サンフランシスコに行きました。"],["When I was a child, we lived in Singapore.","子どものころ、私たちはシンガポールに住んでいました。"]],m:[["He ( ) home just now.",["came","has come","comes","had come"],"just now（ついさっき）は過去形と使う語句です。","彼はついさっき帰ってきました。"],["My father sometimes ( ) me with my homework when I was a student.",["helped","helps","has helped","is helping"],"when I was a student（学生だったころ）は過去なので、過去の習慣を表す過去形です。","私が学生だったころ、父はときどき宿題を手伝ってくれました。"],["A few years ago he ( ) an old friend of mine in Kyoto.",["saw","has seen","has been seeing","sees"],"a few years ago は過去の語句なので、現在完了は使えません。","数年前、彼は京都で私の旧友に会いました。"],["“What did you do last night?” “I watched TV and ( ) my homework.”",["did","have done","do","would do"],"last night の話で、watched と同じく過去形 did を使います。","「昨夜は何をしたの」「テレビを見て宿題をしました」"]]},
+{t:"進行形（現在・過去・未来）",k:"be＋〜ing「〜しているところ」。近い未来の予定も表す",d:["<mark>am / is / are ＋〜ing</mark>は「（今）〜しているところだ」。at the moment / now / Listen! などが目印です。","<mark>was / were ＋〜ing</mark>は「（過去のその時）〜していた」。when 〜（過去形）と一緒によく出ます。","<mark>will be ＋〜ing</mark>は「（未来のその時）〜しているだろう」。this time tomorrow / at this time next year が目印です。","現在進行形は<mark>近い未来の個人的な予定</mark>（I'm leaving tomorrow.）も表します。"],x:[["I am having lunch at the moment.","私はちょうど今、昼食を食べているところです。"],["I was washing my hair when the phone started ringing.","電話が鳴り始めたとき、私は髪を洗っていました。"]],m:[["When Tom came home, Mary ( ) a book in the living room.",["was reading","is reading","reads","has read"],"トムが帰宅した過去の時点で「読んでいた」ので過去進行形です。","トムが帰宅したとき、メアリーは居間で本を読んでいました。"],["This time tomorrow I ( ) on the train to Osaka.",["will be sitting","am sitting","was sitting","have sat"],"this time tomorrow（あすの今ごろ）の進行中の動作は未来進行形です。","あすの今ごろ、私は大阪行きの電車に乗っているでしょう。"],["They ( ) at Narita tomorrow.",["are arriving","arrived","have arrived","had arrived"],"tomorrow の個人的な予定は現在進行形で表せます。","彼らはあす成田に着く予定です。"],["All my friends ( ) hard for the exams at the moment.",["are studying","study","have studied","studied"],"at the moment（ちょうど今）は現在進行形の目印です。","私の友だちはみんな、ちょうど今試験に向けて一生けんめい勉強しています。"]]},
+{t:"進行形にしない動詞",k:"状態の動詞（know, belong, have…）・知覚（hear, see）",d:["<mark>状態を表す動詞</mark>は、ふつう進行形にしません。know（知っている）、belong to（所属している）、have（持っている）、own（所有する）、resemble（似ている）、contain（含む）など。","<mark>自然に感じる知覚</mark>の hear（聞こえる）、see（見える）も進行形にしません。","「ずっと知っている」は have been knowing ではなく<mark>have known</mark>（現在完了）です。","have が「食べる」の意味（have lunch）なら動作なので進行形にできます。"],x:[["Listen! I hear a funny noise outside.","聞いて！外で変な音が聞こえます。"],["My brother belongs to his company's basketball team.","兄は会社のバスケットボール部に所属しています。"]],m:[["My brother ( ) his company's basketball team.",["belongs to","is belonging to","is belonging","belongs"],"belong to は状態の動詞なので進行形にしません。to を忘れないように。","兄は会社のバスケットボール部に所属しています。"],["Listen! I ( ) a funny noise outside.",["hear","am hearing","was hearing","had heard"],"hear（聞こえる）は自然に感じる知覚なので進行形にしません。","聞いて！外で変な音が聞こえます。"],["We ( ) each other since we entered this college.",["have known","are knowing","have been knowing","knew"],"know は進行形にしない動詞。since があるので現在完了 have known です。","この大学に入って以来、私たちは知り合いです。"],["( ) a computer?",["Do you have","Are you having","Are you owning","Have you having"],"「持っている」の have は状態の動詞なので進行形にしません。","あなたはコンピューターを持っていますか。"]]},
+{t:"未来の表し方",k:"will / be going to / be about to / Shall I 〜?",d:["<mark>will</mark>は「〜だろう（予測）」と、その場で決めた「〜するつもり」の両方を表します。","<mark>be going to</mark>は前もって決めていた予定・計画です。","<mark>be about to＋原形</mark>＝<mark>be on the point of＋〜ing</mark>で「まさに〜しようとしている」。過去進行形 was just going も「〜しようとしていた」です。","Will you 〜?（〜してくれませんか）、Shall I 〜?（〜しましょうか）、Shall we 〜?（〜しませんか）。The door won't open.（どうしても開かない）も覚えましょう。"],x:[["We are going to go camping next Sunday.","私たちは今度の日曜日にキャンプに行く予定です。"],["The sun is about to set in the west.","太陽がまさに西に沈もうとしています。"]],m:[["The train was on the point of ( ).",["starting","start","started","to start"],"be on the point of の of は前置詞なので、後ろは〜ing です。","列車はまさに出発しようとしていた。"],["I am about ( ) on the bus.",["to get","getting","get","got"],"be about to＋原形で「まさに〜しようとしている」。","私はちょうど今バスに乗るところです。"],["( ) I open the window? ― Yes, please.",["Shall","Will","Do","Am"],"「〜しましょうか」と相手の意向をたずねるのは Shall I 〜? です。","窓を開けましょうか。―はい、お願いします。"],["Last year I gave him a book, but at the party next week I ( ) him a CD.",["am going to give","gave","have given","had given"],"next week の、すでに決めている予定なので be going to です。","昨年は彼に本をあげましたが、来週のパーティーではCDをあげるつもりです。"]]},
+{t:"現在完了①　完了・結果",k:"have p.p.「〜してしまった」。been to / gone to",d:["現在完了は<mark>have [has]＋過去分詞</mark>。過去のできごとが<mark>今とつながっている</mark>ことを表します。","完了用法は「（ちょうど／もう）〜してしまった」。<mark>just / already</mark>（肯定文）、<mark>yet</mark>（否定文「まだ」・疑問文「もう」）が目印です。","<mark>have gone to</mark>＝「行ってしまって、今ここにいない」。","<mark>have been to</mark>＝「行ったことがある（経験）」「行ってきたところだ（完了）」。"],x:[["They have just moved to Dallas.","彼らはつい最近ダラスに引っ越したところです。"],["Mary is absent today. She has gone to Hokkaido.","メアリーは今日休みです。北海道に行ってしまったのです。"]],m:[["I haven't finished the work ( ).",["yet","already","just","ever"],"否定文の「まだ〜ない」は not 〜 yet。yet は文の最後に置きます。","私はまだその仕事を終えていません。"],["Mary is absent today. She ( ) to Hokkaido.",["has gone","has been","comes","has arrived"],"今日いない＝「行ってしまってもういない」なので has gone to です。","メアリーは今日休みです。北海道に行ってしまったのです。"],["I have just ( ) to the airport to see my friends off.",["been","gone","went","going"],"今ここにいて「行ってきたところだ」なので have been to です。","空港まで友だちを見送りに行ってきたところです。"],["We ( ) our way.",["have lost","lose","had lost","are losing"],"道に迷った結果、今も迷っている状態なので現在完了（結果）です。","私たちは道に迷ってしまいました。"]]},
+{t:"現在完了②　経験・継続",k:"ever / never / 〜 times、for（期間）/ since（起点）",d:["経験用法は「〜したことがある」。<mark>ever（今までに）/ never（一度も〜ない）/ once（1回）/ twice（2回）/ 〜 times / before</mark>が目印です。","継続用法は「ずっと〜している」。<mark>for＋期間</mark>（for ten years）、<mark>since＋過去の起点</mark>（since 1990 / since I was a child）。","<mark>How long</mark>（どのくらいの間）は継続、<mark>How many times / How often</mark>（何回）は経験をたずねます。","often / sometimes は have と過去分詞の間に置きます（have often been）。"],x:[["Have you ever been to China? ― Yes, only once.","中国に行ったことがありますか。―はい、1度だけ。"],["I have lived in Kumamoto for ten years.","私は10年間ずっと熊本に住んでいます。"]],m:[["I have lived in Sapporo ( ) 1991.",["since","for","from","during"],"1991年は過去の起点なので since です。","私は1991年からずっと札幌に住んでいます。"],["We have studied English ( ) six years.",["for","since","ago","before"],"six years は期間なので for です。","私たちは6年間ずっと英語を勉強しています。"],["I ( ) to New York.",["have often been","have been often","often have been","had been often"],"often は have と過去分詞の間に置きます。","私はニューヨークにたびたび行ったことがあります。"],["( ) have you been in Tokyo? ― For three years.",["How long","How often","How many times","When"],"For three years（3年間）と期間で答えているので How long です。","東京にはどのくらいいますか。―3年間です。"]]},
+{t:"現在完了といっしょに使えない語句",k:"When 〜? / 〜 ago / yesterday / just now は過去形",d:["現在完了は「今」とつながる形なので、<mark>過去の一点をはっきり示す語句</mark>とは一緒に使えません。","使えない語句：<mark>When 〜? / 〜 ago / yesterday / last 〜 / just now / in 1990</mark> など。","これらがあれば<mark>過去形</mark>にします。×When have you seen him? → ○When did you see him?","so far（今までのところ）、these days は現在完了と相性がよい語句です。"],x:[["When did you see him last?","最後に彼に会ったのはいつですか。"],["So far Mr. Eliot has written five novels.","今までのところ、エリオット氏は小説を5冊書いています。"]],m:[["When ( ) to England?",["did he get","has he got","has he gotten","had he got"],"When 〜? は現在完了と一緒に使えないので過去形です。","彼はいつイギリスに着きましたか。"],["I ( ) him two years ago.",["met","have met","have been meeting","had met"],"two years ago は過去の語句なので過去形です。","私は2年前に彼に会いました。"],["So far Mr. Eliot ( ) five novels.",["has written","writes","is writing","will write"],"so far（今までのところ）は現在完了と一緒に使います。","今までのところ、エリオット氏は5冊の小説を書いています。"],["“Do you know what Junko is doing?” “Well, she ( ) a book when I saw her a while ago.”",["was reading","has been reading","is reading","has read"],"when I saw her a while ago は過去の一点なので過去進行形です。","「ジュンコが何をしているか知っていますか」「ちょっと前に見たときは本を読んでいましたよ」"]]},
+{t:"過去完了（大過去）",k:"had p.p.「（過去のその時までに）〜していた」",d:["過去完了は<mark>had＋過去分詞</mark>。<mark>過去のある時点より前</mark>のことを表します。","「私が駅に着いたとき、列車はもう出ていた」のように、過去の2つのできごとの<mark>古いほう</mark>が had p.p. です（大過去）。","<mark>had been＋〜ing</mark>（過去完了進行形）は「（過去のその時まで）ずっと〜し続けていた」。","No sooner had S p.p. than 〜（〜するとすぐに…）も過去完了を使う表現です。"],x:[["When we arrived at the hotel, the wedding had already started.","私たちがホテルに着いたとき、結婚式はもう始まっていました。"],["I lost the watch which my sister had given me.","姉がくれた時計をなくしてしまいました。"]],m:[["When we arrived at the hotel, the wedding ( ) already.",["had started","has started","starts","is starting"],"ホテルに着いた（過去）より前に始まっていたので過去完了です。","私たちがホテルに着いたとき、結婚式はもう始まっていました。"],["I lost the cap that I ( ) the day before.",["had bought","have bought","buy","am buying"],"なくした（過去）よりさらに前に買ったので大過去 had bought です。","私は前の日に買った帽子をなくしました。"],["We ( ) for nearly thirty minutes when the train arrived.",["had been waiting","have been waiting","have waited","will have waited"],"列車が着いた過去の時点まで待ち続けていたので過去完了進行形です。","列車が着いたとき、私たちは30分近く待ち続けていました。"],["No sooner ( ) the news than she fainted.",["had she heard","she had heard","has she heard","did she heard"],"No sooner の後は had＋S＋p.p. の語順（倒置）になります。","彼女はそのニュースを聞くとすぐに気を失った。"]]},
+{t:"完了進行形・未来完了",k:"have been 〜ing／will have p.p.",d:["<mark>have [has] been＋〜ing</mark>（現在完了進行形）は「（今まで）ずっと〜し続けている」。動作が続いているときに使います。","<mark>will have＋過去分詞</mark>（未来完了）は「（未来のその時までに）〜してしまっているだろう／〜したことになる」。","目印は<mark>by next week / by the end of this year / next Sunday / by the time 〜</mark>などの未来の時点です。","「〜し続けていることになる」は<mark>will have been＋〜ing</mark>です。"],x:[["It has been raining for a week.","1週間ずっと雨が降り続いています。"],["By next week you will have received the package.","来週までには小包を受け取っているでしょう。"]],m:[["By next week you ( ) the package.",["will have received","have received","received","receiving"],"by next week（来週までには）なので未来完了です。","来週までには小包を受け取っているでしょう。"],["We ( ) for him for two hours.",["have been waiting","are waiting","were waiting","wait"],"今まで2時間ずっと待ち続けているので現在完了進行形です。","私たちは2時間ずっと彼を待ち続けています。"],["Next Sunday he ( ) in Kobe for three years.",["will have stayed","has stayed","stays","will stay"],"Next Sunday（未来の時点）で「3年間住んだことになる」ので未来完了です。","今度の日曜日で、彼は神戸に3年間住んだことになります。"],["By the end of the month he ( ) here for twenty years.",["will have been teaching","will teach","has been teaching","will be teaching"],"未来の時点まで「ずっと教え続けていることになる」は will have been 〜ing です。","今月末で、彼はここで20年間教えていることになります。"]]},
+{t:"時・条件の副詞節（未来でも現在形）",k:"when / if / until / before / as soon as の中は will を使わない",d:["<mark>時・条件を表す副詞節</mark>の中では、未来のことでも<mark>現在形</mark>で表します。","目印の接続詞：<mark>when（〜するとき）/ if（もし〜なら）/ until・till（〜まで）/ before / after / as soon as（〜するとすぐ）/ by the time（〜するまでに）/ unless（〜しない限り）</mark>。","未来完了の内容は<mark>現在完了</mark>で表します（as soon as we have read them）。","主節（もう一方の文）は will を使ってかまいません。If it rains tomorrow, I will stay home."],x:[["If it is fine tomorrow, I will go out.","もし明日晴れたら、出かけます。"],["I will wait here until she comes.","彼女が来るまで、ここで待っています。"]],m:[["I won't go out if it ( ) tomorrow.",["rains","will rain","rained","rain"],"if（もし〜なら）の副詞節なので、未来のことでも現在形です。","もし明日雨が降ったら、外出しません。"],["Let's have lunch as soon as he ( ).",["comes","will come","came","come"],"as soon as の副詞節の中は、未来でも現在形です。","彼が来たらすぐに昼食にしましょう。"],["You had better go home before it ( ) dark.",["gets","will get","got","doesn't get"],"before の副詞節の中は現在形です。","暗くなる前に家に帰ったほうがいいですよ。"],["When ( ) a thousand English words, will I be able to read an English newspaper?",["I have learned","I will have learned","I am learning","I will learn"],"副詞節の中では、未来完了の内容は現在完了で表します。","英単語を1000語覚えたら、英字新聞が読めるでしょうか。"]]},
+{t:"名詞節の if / when（will を使う）",k:"「〜かどうか」の if、「いつ〜か」の when は未来なら will",d:["<mark>I don't know when he will come.</mark> の when 節は know の目的語（名詞節）です。名詞節なら<mark>未来は will</mark>で表します。","<mark>if＝「〜かどうか」</mark>（＝whether）のときも名詞節なので、未来は will です。I wonder if it will rain tomorrow.","見分け方：<mark>know / wonder / tell / be not sure の後ろ</mark>にあれば名詞節。主節を修飾して「〜するとき／もし〜なら」なら副詞節です。","that 節（Her letter says that she will come.）も名詞節なので will を使えます。"],x:[["I don't know when he will come.","彼がいつ来るのか、私は知りません。"],["I wonder if he will come back.","彼は戻ってくるだろうか。"]],m:[["I have no idea when he ( ) next time.",["will come","comes","coming","has come"],"when 節は「いつ〜か」の名詞節なので、未来は will です。","彼が今度いつ来るのか、まったくわかりません。"],["I don't know if he ( ) back next spring.",["will come","comes","came","had come"],"if は「〜かどうか」の名詞節なので、未来は will です。","彼が来年の春に戻ってくるかどうか、私にはわかりません。"],["I will tell him to call you when he ( ) from his trip.",["returns","will return","returned","has been returning"],"こちらの when は「〜するとき」の副詞節なので現在形です。","彼が旅行から戻ったら、あなたに電話するよう伝えます。"],["Her letter says that she ( ) next Thursday.",["will come","comes","came","will have come"],"that 節は says の目的語（名詞節）なので will を使います。","彼女の手紙には、来週の木曜日に来ると書いてあります。"]]},
+{t:"時制の一致とその例外",k:"主節が過去→従属節も過去。真理・習慣・歴史は例外",d:["主節の動詞が過去になると、that 節などの中も<mark>1つ過去にずらします</mark>（is→was、will→would、can→could、has p.p.→had p.p.）。","例外①<mark>変わらない真理・ことわざ</mark>は現在形のまま：He said that the earth goes around the sun.","例外②<mark>今も続く習慣</mark>は現在形のまま：She said that she usually gets up at six.","例外③<mark>歴史上のできごと</mark>はいつも過去形：He said that Columbus discovered America in 1492.（had discovered にしない）"],x:[["I thought he was angry.","私は彼が怒っていると思いました。"],["We learned that the earth goes around the sun.","私たちは地球が太陽のまわりを回っていると習いました。"]],m:[["She said that she ( ) live in Kyoto some day.",["would","will","can","shall"],"主節が said（過去）なので、will を would にずらします。","彼女はいつか京都に住むつもりだと言いました。"],["He said that the earth ( ) around the sun.",["goes","went","had gone","would go"],"「地球が太陽のまわりを回る」は真理なので、時制の一致を受けず現在形です。","彼は地球は太陽のまわりを回っていると言いました。"],["The teacher said that Mozart ( ) born in 1756.",["was","had been","is","has been"],"歴史上のできごとはいつも過去形です。","先生はモーツァルトは1756年に生まれたと言いました。"],["I knew that he ( ) the book.",["had read","has read","reads","will read"],"主節が knew（過去）なので、has read を had read にずらします。","彼がその本を読んでしまったことを、私は知っていました。"]]},
+{t:"「〜してから…になる」の言いかえ",k:"It is [has been] 〜 since… ／ 〜 have passed since… ／ has been dead",d:["「AしてからB年になる」は4通りに言えます。<mark>It is [has been] B years since S＋過去形</mark>。","<mark>B years have passed since S＋過去形</mark>（年月が主語）。","<mark>S died B years ago.</mark>（過去形＋ago）","<mark>S has been dead for B years.</mark> dead は形容詞「死んでいる」。died（動詞）や dying（死にかけている）と区別します。"],x:[["It is five years since I came to this town.","私がこの町に来て5年になります。"],["My grandfather has been dead for five years.","祖父が亡くなって5年になります。"]],m:[["( ) since I came to this town.",["It is five years","It has five years","There are five years","It has passed five years"],"「〜してから5年になる」は It is five years since 〜 です。","私がこの町に来て5年になります。"],["He has been ( ) for nearly 100 years.",["dead","died","dying","to die"],"has been の後には形容詞 dead（死んでいる）を置きます。","彼が亡くなって100年近くになります。"],["Ten years have ( ) since my mother died.",["passed","past","spent","been"],"年月を主語にするときは have passed since 〜 です。","母が亡くなってから10年がたちました。"],["It has been three years since I ( ) Tom last.",["saw","see","have seen","had seen"],"since の後は「最後に会った」過去の一点なので過去形です。","最後にトムに会ってから3年になります。"]]},
+{t:"まぎらわしい動詞 lie / lay / rise / raise",k:"自動詞 lie-lay-lain、他動詞 lay-laid-laid、rise-rose-risen、raise-raised",d:["<mark>lie（横たわる）</mark>は自動詞：lie - lay - lain - lying。","<mark>lay（〜を置く・横たえる）</mark>は他動詞：lay - laid - laid - laying。lie の過去形 lay と同じつづりなので注意します。","<mark>rise（上がる・昇る・起きる）</mark>は自動詞：rise - rose - risen。","<mark>raise（〜を上げる）</mark>は他動詞：raise - raised - raised。後ろに目的語（〜を）があるかどうかで見分けます。"],x:[["The dog jumped onto the sofa and lay there for five minutes.","犬はソファーに跳び乗り、5分間そこに横たわっていました。"],["When he met the lady, he raised his hat.","その女性に会ったとき、彼は帽子を上げてあいさつしました。"]],m:[["The dog jumped onto the sofa and ( ) motionless for five minutes.",["lay","laid","lain","lie"],"「横たわった」は自動詞 lie の過去形 lay です。jumped と同じ過去形にします。","犬はソファーに跳び乗り、5分間じっと横たわっていました。"],["I ( ) the papers on the table yesterday.",["laid","lay","lied","lain"],"目的語 the papers があるので他動詞 lay（置く）。過去形は laid です。","昨日、私はテーブルの上に書類を置きました。"],["The sun had ( ) in the sky.",["risen","rose","raised","rise"],"had の後は過去分詞。自動詞 rise の過去分詞は risen です。","太陽は空に昇っていました。"],["When he met the lady, he ( ) his hat.",["raised","rose","risen","rise"],"目的語 his hat があるので他動詞 raise。過去形は raised です。","その女性に会ったとき、彼は帽子を上げてあいさつしました。"]]}
+];
+const F=[
+{f:[["現在形（習慣）","いつも〜する（usually / every day）"],["現在形（真理）","水は100度で沸騰する など"],["現在形（時刻表）","決まっている未来の予定"]],n:"「ちょうど今〜している」は現在形ではなく進行形"},
+{f:[["過去形","（過去に）〜した／〜だった"],["過去の語句","yesterday / 〜 ago / last 〜 / just now"],["過去形（習慣）","（あのころ）よく〜した"]],n:"just now ＝過去形、just ＝現在完了"},
+{f:[["am / is / are ＋〜ing","（今）〜しているところ"],["was / were ＋〜ing","（過去のその時）〜していた"],["will be ＋〜ing","（未来のその時）〜しているだろう"],["現在進行形＋未来の語","近い未来の予定（I'm leaving tomorrow.）"]],n:"目印：at the moment / Listen! / this time tomorrow"},
+{f:[["know / belong to / have / own","状態 → 進行形にしない"],["resemble / contain","状態 → 進行形にしない"],["hear / see","知覚 → 進行形にしない"]],n:"「ずっと知っている」は have known（have been knowing ×）"},
+{f:[["will ＋原形","〜だろう／（その場で決めて）〜するつもり"],["be going to ＋原形","（前から決めている）〜する予定"],["be about to ＋原形","まさに〜しようとしている"],["be on the point of ＋〜ing","まさに〜しようとしている"],["Shall I 〜? ／ Shall we 〜?","〜しましょうか／〜しませんか"]],n:"on the point of の後は〜ing、about to の後は原形"},
+{f:[["have [has] ＋過去分詞","（ちょうど／もう）〜してしまった"],["just / already","肯定文で「ちょうど／すでに」"],["not 〜 yet ／ 〜 yet?","まだ〜ない／もう〜したか"],["have gone to","行ってしまって今いない"],["have been to","行ったことがある／行ってきたところ"]],n:"have gone to（いない）と have been to（経験・行ってきた）を区別"},
+{f:[["have p.p.（経験）","〜したことがある（ever / never / once / twice）"],["have p.p.（継続）","ずっと〜している"],["for ＋期間","for ten years（10年間）"],["since ＋過去の起点","since 1990（1990年から）"],["How long 〜? ／ How many times 〜?","どのくらいの間／何回"]],n:"often は have と過去分詞の間：have often been"},
+{f:[["When 〜? ＋現在完了","× → When did 〜?"],["〜 ago / yesterday ＋現在完了","× → 過去形"],["just now ＋現在完了","× → 過去形"],["so far / these days","現在完了と一緒に使える"]],n:"過去の一点を示す語句があれば過去形"},
+{f:[["had ＋過去分詞","（過去のその時までに）〜していた"],["大過去","過去の2つのできごとのうち古いほう"],["had been ＋〜ing","（過去のその時まで）ずっと〜し続けていた"],["No sooner had S p.p. than 〜","〜するとすぐに…した"]],n:"「〜したとき、もう…していた」の「もう…」が had p.p."},
+{f:[["have been ＋〜ing","（今まで）ずっと〜し続けている"],["will have ＋過去分詞","（未来のその時までに）〜しているだろう"],["will have been ＋〜ing","（未来のその時まで）ずっと〜し続けていることになる"]],n:"目印：by next week / by the end of 〜 / next Sunday"},
+{f:[["when / if ＋現在形","〜するとき／もし〜なら（未来でも現在形）"],["until / before / after ＋現在形","〜まで／〜の前／〜の後"],["as soon as / by the time ＋現在形","〜するとすぐ／〜するまでに"],["副詞節の中の未来完了","→ 現在完了で表す"]],n:"副詞節の中は will ×。主節は will ○"},
+{f:[["know / wonder ＋ when S will 〜","いつ〜するのか（名詞節）"],["if [whether] S will 〜","〜するかどうか（名詞節）"],["say that S will 〜","〜すると言う（名詞節）"]],n:"動詞の目的語になっていたら名詞節 → will ○"},
+{f:[["主節が過去 → is は","was"],["will / can は","would / could"],["has p.p.／過去形 は","had p.p."],["真理・ことわざ・今も続く習慣","現在形のまま"],["歴史上のできごと","過去形のまま"]],n:"Columbus discovered America in 1492. は had discovered にしない"},
+{f:[["It is [has been] 〜 since S 過去形","Sしてから〜になる"],["〜 have passed since S 過去形","Sしてから〜がたつ"],["S died 〜 ago","〜前に亡くなった"],["S has been dead for 〜","亡くなって〜になる"]],n:"has been dead ○／has been died ×"},
+{f:[["lie - lay - lain（自動詞）","横たわる"],["lay - laid - laid（他動詞）","〜を置く・横たえる"],["rise - rose - risen（自動詞）","上がる・昇る・起きる"],["raise - raised - raised（他動詞）","〜を上げる"]],n:"後ろに「〜を」（目的語）があれば lay / raise"}
+];
+const EXAM=[
+"usually / every day や、真理（水が沸騰する・光の速さ）を手がかりに現在形を選ぶ問題がよく出ます。",
+"just now / 〜 ago / last night があるのに現在完了を選ばせるひっかけが定番です。",
+"at the moment・when 〜（過去）・this time tomorrow から、現在・過去・未来の進行形を選び分けます。",
+"belong to / know / hear を進行形にした選択肢がひっかけとしてよく出ます。",
+"be about to＋原形と be on the point of＋〜ing の形、Shall I / Will you の使い分けが問われます。",
+"have gone to（もういない）と have been to（行ってきた）の区別が、会話文でよく出ます。",
+"for と since の選び分け、How long と How many times の区別がねらわれます。",
+"正誤問題で「When have you seen him?」の誤りを見つけさせる問題がよく出ます。",
+"「〜したときには、もう…していた」の大過去（had p.p.）を選ぶ問題がいちばん多いです。",
+"by next week / next Sunday など未来の時点から未来完了を選ぶ問題が出ます。",
+"時制の分野でいちばんよく出ます。when / if / until / as soon as の中に will を入れたひっかけに注意しましょう。",
+"副詞節の問題とセットで出ます。I don't know when 〜 / I wonder if 〜 の中は will が正解です。",
+"真理・習慣・歴史上のできごとが時制の一致を受けないことを問う問題が出ます。",
+"It is ten years since 〜 / have passed since / has been dead の書きかえ・並べかえが定番です。",
+"lay と laid、rise と raise の活用を、目的語の有無で選ばせる問題が出ます。"
+];
+const D={absent:["欠席して・留守の","アブセント"],airport:["空港","エアポート"],already:["すでに・もう","オールレディ"],angry:["怒って","アングリィ"],arrive:["到着する（arrive at 〜）","アライヴ"],assignment:["宿題・課題","アサインメント"],bank:["土手・岸（銀行の意味も）","バンク"],belong:["所属する（belong to 〜）","ビロング"],boil:["沸騰する","ボイル"],borrow:["借りる","ボロウ"],breakfast:["朝食","ブレックファスト"],call:["電話する・呼ぶ","コール"],camping:["キャンプ","キャンピング"],centigrade:["摂氏の","センティグレイド"],college:["大学","カレッジ"],company:["会社","カンパニー"],conference:["会議","カンファレンス"],contain:["含む","コンテイン"],country:["いなか・国","カントリー"],dark:["暗い","ダーク"],dead:["死んでいる（形容詞）","デッド"],death:["死（名詞）","デス"],degree:["（温度の）度","ディグリー"],die:["死ぬ（die-died-died）","ダイ"],different:["違った","ディファレント"],drift:["漂流する","ドリフト"],dying:["死にかけている（die の〜ing形）","ダイイング"],earth:["地球","アース"],earthquake:["地震","アースクウェイク"],east:["東","イースト"],ever:["今までに","エヴァー"],exam:["試験","イグザム"],faint:["気を失う","フェイント"],finish:["終える","フィニッシュ"],flight:["飛行機の便","フライト"],forget:["忘れる","フォゲット"],funny:["奇妙な・おかしな","ファニー"],generally:["たいてい・一般に","ジェネラリィ"],grandfather:["祖父","グランドファーザー"],grass:["芝生・草","グラス"],happen:["起こる","ハプン"],hear:["聞こえる","ヒア"],homework:["宿題","ホウムワーク"],idea:["考え（have no idea＝まったくわからない）","アイディア"],lady:["女性・ご婦人","レイディ"],lay:["置く・横たえる（lay-laid-laid）","レイ"],learn:["学ぶ・覚える","ラーン"],leave:["出発する・去る（leave-left-left）","リーヴ"],letter:["手紙","レター"],library:["図書館","ライブラリー"],lie:["横たわる（lie-lay-lain）","ライ"],light:["光","ライト"],lose:["なくす（lose-lost-lost）","ルーズ"],lying:["横たわっている（lie の〜ing形）","ライイング"],mail:["郵便物","メイル"],market:["市場","マーケット"],married:["結婚した（get married＝結婚する）","マリード"],message:["伝言","メッセージ"],moment:["瞬間（at the moment＝ちょうど今）","モウメント"],motionless:["動かずに・じっとして","モウションレス"],move:["引っ越す・動く","ムーヴ"],nearly:["ほとんど・〜近く","ニアリィ"],never:["一度も〜ない","ネヴァー"],newspaper:["新聞","ニューズペイパー"],noise:["物音・騒音","ノイズ"],novel:["小説","ノヴェル"],office:["会社・事務所","オフィス"],often:["しばしば","オーフン"],once:["1度・かつて","ワンス"],overseas:["海外の","オウヴァースィーズ"],own:["所有する","オウン"],package:["小包","パッケッジ"],paper:["書類・紙","ペイパー"],physics:["物理学","フィズィクス"],platform:["（駅の）ホーム","プラットフォーム"],point:["時点（on the point of〜ing＝まさに〜しようとして）","ポイント"],practice:["練習する","プラクティス"],present:["贈り物","プレゼント"],president:["大統領","プレズィデント"],previously:["以前に・前もって","プリーヴィアスリィ"],price:["物価・値段","プライス"],question:["質問","クエスチョン"],raise:["上げる（raise-raised-raised）","レイズ"],reach:["〜に着く","リーチ"],real:["本当の・本格的な","リアル"],receive:["受け取る","リスィーヴ"],resemble:["似ている","リゼンブル"],return:["戻る・返す","リターン"],rise:["昇る・上がる・起きる（rise-rose-risen）","ライズ"],salt:["塩","ソルト"],school:["学校","スクール"],sick:["病気の（sick in bed＝寝込んで）","スィック"],since:["〜以来","スィンス"],sister:["姉・妹","スィスター"],sky:["空","スカイ"],sofa:["ソファー","ソウファ"],sooner:["より早く（No sooner〜than…＝〜するとすぐ…）","スーナー"],sound:["音","サウンド"],station:["駅","ステイション"],steak:["ステーキ","ステイク"],straight:["まっすぐに","ストレイト"],swan:["白鳥","スワン"],table:["テーブル","テイブル"],teach:["教える","ティーチ"],temperature:["温度","テンパラチャー"],ticket:["切符","ティケット"],tomorrow:["明日","トゥマロウ"],town:["町","タウン"],trading:["貿易の（trading company＝商社）","トレイディング"],training:["トレーニング","トレイニング"],travel:["進む・旅行する","トラヴェル"],trip:["旅行","トリップ"],truly:["本当に","トゥルーリィ"],twice:["2度・2回","トワイス"],uncle:["おじ","アンクル"],unless:["〜しない限り","アンレス"],until:["〜まで（ずっと）","アンティル"],usually:["たいてい","ユージュアリィ"],vacation:["休暇","ヴェイケイション"],visit:["訪れる","ヴィズィット"],wait:["待つ","ウェイト"],wedding:["結婚式","ウェディング"],weekend:["週末","ウィーケンド"],welcome:["歓迎（welcome party＝歓迎会）","ウェルカム"],west:["西","ウェスト"],whether:["〜かどうか","ウェザー"],wife:["妻","ワイフ"],window:["窓","ウィンドウ"],wonder:["〜かしらと思う","ワンダー"],yet:["（否定文）まだ／（疑問文）もう","イェット"],yesterday:["昨日","イェスタディ"],young:["若い","ヤング"]};
+const IRR={left:"leave",lost:"lose",laid:"lay",lain:"lie",rose:"rise",risen:"rise",died:"die",lied:"lie",passed:"pass",lay:"lay",fainted:"faint",papers:"paper",tickets:"ticket",swans:"swan",novels:"novel",prices:"price",exams:"exam",degrees:"degree",weekends:"weekend",drifting:"drift",dying:"dying",lying:"lying",raises:"raise",rises:"rise"};
+const SRC={T:"時制100"};
+const R=[
+["明治大","T","On my way to school each day, I generally ( ) many dogs and cats.",["see","am seeing","were seeing","was seen"],"pres","generally（たいてい）＋each day で、今の習慣を表す現在形です。","毎日学校へ行く途中、私はたいていたくさんの犬や猫を見かけます。"],
+["上智大","T","Water ( ) at a temperature of 100 degrees centigrade.",["boils","is boiling","was boiling","used to boil"],"pres","「水は100度で沸騰する」は変わらない真理なので現在形です。","水は摂氏100度で沸騰します。"],
+["広島経済大","T","My father sometimes ( ) me with my homework when I was a student.",["helped","helps","has helped","is helping"],"past","when I was a student は過去。過去の習慣的な動作は過去形です。","私が学生だったころ、父はときどき宿題を手伝ってくれました。"],
+["玉川大","T","I have no idea when he ( ) next time.",["will come","comes","has come","coming"],"noun","when 節は「いつ〜するか」の名詞節（have no idea の内容）なので、未来は will で表します。","彼が今度いつ来るのか、まったくわかりません。"],
+["松山大","T","I ( ) lunch at the moment. Can you come back later?",["am having","had","have had","had had"],"prog","at the moment（ちょうど今）なので現在進行形です。この have は「食べる」の意味なので進行形にできます。","私はちょうど今、昼食をとっているところです。後でまた来てくれますか。"],
+["東北学院大","T","They ( ) at Narita tomorrow.",["are arriving","arrived","is going to arrive","will be arrived"],"prog","tomorrow の個人的な確定した予定は現在進行形で表せます。主語が They なので is going to は×です。","彼らは明日成田に着く予定です。"],
+["関東学院大","T","I ( ) my hair when the phone started ringing.",["was washing","wash","was washed","have been washing"],"prog","電話が鳴り始めた過去の時点で進行中の動作なので、過去進行形です。","電話が鳴り始めたとき、私は髪の毛を洗っていました。"],
+["獨協大","T","The president ( ) on TV tomorrow evening.",["will be appearing","will be appeared","has been appearing","could have appeared"],"prog","tomorrow evening（未来のある時点）で進行中の動作なので未来進行形です。","大統領は明日の夕方、テレビに出演しているでしょう。"],
+["桃山学院大","T","My brother ( ) his company's basketball team.",["belongs to","is belonging","is belonging to","belongs"],"stat","belong to「〜に所属している」は状態の動詞なので進行形にしません。to も必要です。","私の兄は会社のバスケットボールチームに所属しています。"],
+["高崎経済大","T","Listen! I ( ) a funny noise outside.",["hear","am hearing","have heard","was hearing"],"stat","hear など自然に感じる知覚の動詞は進行形にしません。","ねえ、聞いて！外で変な音が聞こえます。"],
+["センター","T","“Are John and Mary still living in New York?” “No, they ( ) to Dallas.”",["have just moved","are just moved","had just moved","will just move"],"comp","「つい最近引っ越したところ（今はダラスにいる）」なので現在完了の完了・結果です。","「ジョンとメアリーはまだニューヨークに住んでいるのですか」「いいえ、つい最近ダラスに引っ越したばかりです」"],
+["阪南大（4択に改題）","T","I know all about that film because I ( ) it twice.",["have seen","am seeing","have been seeing","will be seeing"],"exp","twice（2回）があるので現在完了の経験用法です。","その映画は2回見たことがあるので、私はなんでもわかっています。"],
+["慶應大","T","My wife and I ( ) each other since we were in high school.",["have known","got to know","have been knowing","know"],"stat","since があるので現在完了。know は進行形にしない動詞なので have known です。","妻と私は高校時代からお互いを知っています。"],
+["浜松大","T","3時間歩いているが、まだ町に着かない。 ( ) for three hours, but we cannot get to the town yet.",["We have been walking","We would walk","We walk","We are walking"],"fp","「今まで3時間ずっと歩き続けている」なので現在完了進行形です。","3時間歩いていますが、まだ町に着きません。"],
+["立命館大（4択に改題）","T","空港まで友だちを見送りに行ってきたところです。 I have just ( ) to the airport to see my friends off.",["been","gone","went","come"],"comp","have been to は「行ってきたところだ」。have gone to だと「行ってしまって今いない」になります。","空港まで友だちを見送りに行ってきたところです。"],
+["センター","T","A: ( )? B: Yes, only once.",["Have you ever been to China","Do you know where China is","When did you go to China","How do you like China"],"exp","Yes, only once.（はい、1度だけ）と答えているので、経験をたずねる Have you ever been to 〜? です。","A「中国に行ったことがありますか」B「はい、1度だけ」"],
+["浜松大","T","Tom ( ) to San Francisco to see a friend of his last month.",["went","goes","is going","has gone"],"noperf","last month（先月）は過去の語句なので過去形です。現在完了とは使えません。","トムは先月、友人に会うためにサンフランシスコに行きました。"],
+["拓殖大","T","He ( ) home just now. Didn't you know that?",["came","comes","has come","had come"],"noperf","just now（ついさっき）は過去形と一緒に使います。","彼はついさっき帰ってきたよ。知らなかったの？"],
+["センター","T","The train ( ) when I reached the platform, so I didn't have to wait in the cold.",["had already arrived","has already arrived","previously arrived","previously arrives"],"pp","私がホームに着いた過去の時点までに「もう到着していた」ので過去完了です。","私がホームに着いたとき列車はもう着いていたので、寒い中で待たなくてすみました。"],
+["南山大","T","Bob ( ) drifting in a small boat for two days before he was found.",["had been","has been","is","have been"],"pp","発見された過去の時点まで2日間ずっと漂流し続けていたので、過去完了進行形 had been 〜ing です。","ボブは発見されるまで2日間、小さなボートで漂流していました。"],
+["京都学園大","T","I lost the watch which my sister ( ) me for my birthday.",["had given","gives","has given","will give"],"pp","なくした（過去）よりさらに前にもらったので、大過去 had given です。","誕生日に姉からもらった時計をなくしてしまいました。"],
+["南山大","T","By next week you ( ) the package.",["will have received","receiving","received","have received"],"fp","by next week（来週までに）は未来の時点なので、未来完了 will have p.p. です。","来週までには小包を受け取っているでしょう。"],
+["共立女子大","T","Could you ask Mary to call me back when she ( ) home?",["comes","came","come","will come"],"adv","「〜するとき」の when 節は時の副詞節なので、未来のことでも現在形です。","メアリーが帰ったら、折り返し電話するよう伝えていただけませんか。"],
+["北海学園大","T","I will wait here until she ( ).",["comes","came","come","will come"],"adv","until（〜まで）の節は時の副詞節なので、未来のことでも現在形です。","彼女が来るまでここで待っています。"],
+["実践女子大","T","I won't go out if it ( ) tomorrow.",["rains","rain","rained","will rain"],"adv","if（もし〜なら）の節は条件の副詞節なので、未来のことでも現在形です。","明日雨が降ったら、外出しないつもりです。"],
+["センター","T","“Is Bill still using your car?” “Yes, I wonder when he ( ) it.”",["will return","has returned","returned","returns"],"noun","この when 節は wonder の目的語（名詞節）なので、未来のことは will で表します。","「ビルはまだあなたの車を使っているのですか」「ええ、いつ返してくれるのかと思っているんです」"],
+["流通経済大","T","I don't know if he ( ) back next spring.",["will come","comes","came","had come"],"noun","この if は「〜かどうか」で名詞節なので、未来のことは will で表します。","来年の春に彼が戻ってくるかどうか、私にはわかりません。"],
+["流通経済大","T","Some books will be forgotten as soon as we ( ) them.",["have read","will have read","will read","reading"],"adv","as soon as の節は時の副詞節。未来完了の内容は現在完了で表します。","読んだらすぐに忘れられてしまう本もあります。"],
+["近畿大","T","Glen and Wilma usually ( ) their washing on weekends.",["do","are done","have been doing","have done"],"pres","usually（たいてい）があるので、今の習慣を表す現在形です。","グレンとウィルマはたいてい週末に洗濯をします。"],
+["桃山学院大","T","“What did you do last night?” “I watched TV, practiced the piano, and ( ) my homework.”",["did","have done","would do","do"],"past","last night の話。watched, practiced と同じく過去形にそろえます。","「昨夜は何をしましたか」「テレビを見て、ピアノを練習して、宿題をしました」"],
+["大阪国際大","T","If you turn left and go straight, you ( ) the station on your right.",["will find","are found","found","have found"],"adv","if 節は現在形ですが、主節（もう一方）は未来のことなので will を使います。","左に曲がってまっすぐ行けば、右手に駅が見えるでしょう。"],
+["京都産業大","T","When Tom came home, Mary ( ) a book in the living room.",["was reading","has read","is reading","reads"],"prog","トムが帰宅した過去の時点で進行中の動作なので、過去進行形です。","トムが帰宅したとき、メアリーは居間で本を読んでいました。"],
+["名城大","T","I ( ) for a trading company in Tokyo at this time next year.",["will be working","have been working","have worked","was working"],"prog","at this time next year（来年の今ごろ）の進行中の動作なので、未来進行形です。","来年の今ごろ、私は東京の商社で働いているでしょう。"],
+["北陸大","T","We ( ) each other since we met in junior high school six years ago.",["have known","were known","were knowing","have been knowing"],"stat","since があるので現在完了。know は状態の動詞なので進行形にしません。","私たちは6年前に中学校で出会ってからの知り合いです。"],
+["東北学院大","T","Next Sunday he ( ) in Kobe for three years.",["will have stayed","has stayed","stays","will stay"],"fp","Next Sunday（未来の時点）で「3年間住んだことになる」ので、未来完了です。","今度の日曜日で、彼は神戸に3年間住んだことになります。"],
+["芝浦工大","T","When we arrived at the hotel, the wedding ( ) already.",["had started","started","starts","has started"],"pp","ホテルに着いた（過去）よりも前に始まっていたので、大過去 had started です。","私たちがホテルに着いたときには、結婚式はもう始まっていました。"],
+["大阪大谷大","T","When I went back to the town I ( ) eight years before, everything was different.",["had left","was leaving","have left","was left"],"pp","町に戻った（過去）よりさらに8年前に離れたので、大過去 had left です。","8年前に離れた町に戻ってきたとき、すべてが変わっていました。"],
+["北里大","T","Sandy ( ) in the library when I saw her two hours ago.",["was studying","has studied","has been studying","is studying"],"prog","two hours ago（過去の一点）に進行中だった動作なので、過去進行形です。","2時間前に見かけたとき、サンディは図書館で勉強していました。"],
+["流通経済大（4択に改題）","T","I haven't seen Tom for a long time. When ( ) him last?",["did you see","have you seen","had you seen","have you been seeing"],"noperf","元は正誤問題（When have you seen him last? の誤りを直す）。When 〜? は現在完了と一緒に使えないので、過去形 did you see にします。","私はトムに長い間会っていません。あなたが最後に彼に会ったのはいつですか。"],
+["上智大","T","Mary is absent today. She ( ) to Hokkaido.",["has gone","comes","has been","has arrived"],"comp","今日休んでいる＝「行ってしまってもういない」ので has gone to です。","メアリーは今日休んでいます。北海道に行ってしまったのです。"],
+["関東学院大","T","I ( ) for a present for my teacher since last week, but I can't find one.",["have been looking","had been looking","am looking","was looking"],"fp","since last week から今までずっと探し続けているので、現在完了進行形です。","先週から先生への贈り物を探しているのですが、まだ見つけられません。"],
+["獨協大","T","We ( ) for nearly thirty minutes when the train arrived.",["had been waiting","have been waiting","have waited","will have waited"],"pp","列車が到着した過去の時点まで待ち続けていたので、過去完了進行形です。","列車が到着したとき、私たちは30分近く待ち続けていました。"],
+["東北学院大","T","We ( ) each other since we entered this college.",["have known","are knowing","knew","would know"],"stat","know は進行形にしない動詞。since があるので現在完了 have known です。","この大学に入って以来、私たちは知り合いです。"],
+["拓殖大","T","I'll be at home watching TV until ( ).",["you come back","you be back","you will be back","you will have been back"],"adv","until の節は時の副詞節なので、未来のことでも現在形です。","あなたが戻ってくるまで、私は家でテレビを見ています。"],
+["東北学院大","T","When I ( ) a thousand English words, will I be able to read an English newspaper?",["have learned","am learning","will have learned","will learn"],"adv","時の副詞節の中では、未来完了の内容を現在完了で表します。","英単語を1000語覚えたら、英字新聞が読めるでしょうか。"],
+["中央大","T","Can you give me a call when you ( ) at the airport?",["arrive","arrived","will arrive","are arrived"],"adv","when の節は時の副詞節なので、未来のことでも現在形です。","空港に着いたら電話してもらえますか。"],
+["愛知大","T","Mr. Tanaka is out now, and I don't know when he ( ) in the office.",["will be back","is back","is being back","be back"],"noun","when 節は know の目的語（名詞節）なので、未来のことは will で表します。","田中さんはただ今外出中で、いつ会社に戻るか私にはわかりません。"],
+["東洋大","T","We will go to the open market tomorrow if the weather ( ) nice.",["is","will have been","were","had been"],"adv","if の節は条件の副詞節なので、未来のことでも現在形です。","もし天気がよければ、私たちは明日、青空市に行くつもりです。"],
+["日本大","T","She is not sure if he ( ) to today's welcome party for the overseas students.",["will come","comes","had come","would come"],"noun","この if は「〜かどうか」の名詞節なので、未来のことは will で表します。","今日の留学生歓迎会に彼が来るかどうか、彼女はよくわかっていません。"],
+["流通経済大（4択に改題）","T","Will you hand this message to her when she ( ) home?",["comes","will come","came","has been coming"],"adv","元は正誤問題（when she will come の誤りを直す）。when 以下は時の副詞節なので、未来のことでも現在形 comes です。","彼女が帰宅したら、このメッセージを渡してくれませんか。"],
+["京都産業大","T","Last year I gave him a book for his birthday, but at the party next week I ( ) him a CD.",["am going to give","give","have given","will have given"],"fut","next week のパーティーで、すでに決めている予定なので be going to です。","昨年は彼の誕生日に本をあげましたが、来週のパーティーではCDをあげるつもりです。"],
+["成蹊大","T","私たちが立ち去ろうとすると、ちょうどマシューがあいさつしてきた。 We were [ ] hello.","O","fut","be about to＋原形「まさに〜しようとしている」。when 以下が「そのとき〜した」です。","私たちが立ち去ろうとすると、ちょうどマシューがあいさつしてきました。",["about","to","leave","when","Matthew","said"]],
+["福井工大（4択に改題）","T","私の母が亡くなってから10年になります。 It ( ) ten years since my mother died.",["has been","has passed","was","have"],"since","It has been [It is] ten years since 〜 で「〜してから10年になる」。passed は年月を主語にしたときに使います。","私の母が亡くなってから10年になります。"],
+["福井工大（4択に改題）","T","私の母が亡くなってから10年になります。 My mother has been ( ) for ten years.",["dead","died","dying","death"],"since","has been の後には形容詞 dead（死んでいる）を置きます。","私の母が亡くなってから10年になります。"],
+["大学入試（出題校の記載なし）","T","本格的な休暇をとって3年になる。 It's [ ].","O","since","It's（＝It is）〜 years since S＋過去形「Sしてから〜年になる」の形です。","本格的な休暇をとってから3年になります。",["three","years","since","I","had","a","real","vacation"]],
+["学習院大（4択に改題）","T","I usually ( ) home at around eight o'clock.",["leave","am leaving","left","have left"],"pres","usually があるので、今の習慣を表す現在形です。","私はたいてい8時ごろ家を出ます。"],
+["学習院大（4択に改題）","T","When I was a child, we ( ) in Singapore.",["lived","had lived","have lived","are living"],"past","When I was a child（子どものころ）は過去なので過去形です。","子どものころ、私たちはシンガポールに住んでいました。"],
+["早稲田大（4択に改題）","T","Her letter says that she ( ) next Thursday.",["will come","will have come","came","had come"],"noun","that 以下は says の目的語（名詞節）なので、未来のことは will で表せます。","彼女の手紙には、来週の木曜日に来ると書かれています。"],
+["拓殖大（4択に改題）","T","All my friends ( ) hard for the exams at the moment.",["are studying","study","have studied","studied"],"prog","at the moment（ちょうど今）なので現在進行形です。","私の友達はみんな、ちょうど今試験に向けて一生けんめい勉強しています。"],
+["東海学園大（4択に改題）","T","We ( ) our way.",["have lost","forget","forgotten","are losing"],"comp","道に迷った結果、今も迷っているので現在完了（結果）です。lose one's way「道に迷う」。","私たちは道に迷ってしまいました。"],
+["東京工科大（4択に改題）","T","I ( ) to New York.",["have often been","have been often","often have been","had been often"],"exp","often や sometimes などの頻度の副詞は、have と過去分詞の間に置きます。","私はニューヨークにたびたび行ったことがあります。"],
+["城西大（4択に改題）","T","Fred got sick last weekend and ( ) in bed since that time.",["has been","was","had been","is"],"exp","since that time（そのとき以来）今まで続いているので、現在完了の継続用法です。","フレッドは先週末病気になり、それ以来ずっと寝込んでいます。"],
+["東海大（4択に改題）","T","I ( ) steak for lunch.",["usually eat","am usually eating","usually ate","have usually eaten"],"pres","今の習慣は現在形。usually は一般動詞の前に置きます。","私はたいてい昼食にステーキを食べます。"],
+["東京工芸大（4択に改題）","T","Everybody knows that light ( ) faster than sound.",["travels","travel","traveling","traveled"],"pres","「光は音より速い」は真理なので現在形。主語 light は3人称単数なので travels です。","光が音よりも速く進むことは誰もが知っています。"],
+["早稲田大（4択に改題）","T","( ) a computer?",["Do you have","Are you owning","Are you having","Have you having"],"stat","「持っている」の have / own は状態の動詞なので、ふつう進行形にしません。","あなたはコンピューターを持っていますか。"],
+["京都産業大（4択に改題）","T","“Whose things are these?” “They ( ) my parents.”",["belong to","are","are belonging to","belonged"],"stat","belong to は状態の動詞なので進行形にしません。They are my parents. だと「彼らは私の両親です」になってしまいます。","「これらは誰のものですか」「私の両親のものです」"],
+["明星大（4択に改題）","T","I will tell him to call you when he ( ) from his trip.",["returns","will return","returned","has been returning"],"adv","この when は「〜するとき」の副詞節なので、未来のことでも現在形です。","彼が旅行から戻ったら、あなたに電話するよう伝えます。"],
+["名古屋学院大","T","I don't know when Mrs. Thompson ( ) back.",["will come","come","to come","coming"],"noun","when 以下は know の目的語（名詞節）なので、未来のことは will で表します。","トンプソンさんがいつ戻ってくるのか、私は知りません。"],
+["日本工業大（4択に改題）","T","I will stay at home and study physics if it ( ) tomorrow.",["snows","will snow","snowed","is snowed"],"adv","if の節は条件の副詞節なので、未来のことでも現在形です。","もし明日雪が降ったら、私は家で物理を勉強します。"],
+["帝京大（4択に改題）","T","ちょうど私はそこに行こうと思っていたところだった。 I ( ) there.",["was just going","am just going","have just gone","had just gone"],"fut","過去進行形 was going は「（過去に）〜しようとしていた」という過去から見た近い未来を表します。","ちょうど私はそこに行こうと思っていたところでした。"],
+["東海学園大","T","明日の今ごろはブダペストへ向かう電車に乗っているだろう。 This time tomorrow [ ] on my way to Budapest.","O","prog","This time tomorrow（明日の今ごろ）の進行中の動作は、未来進行形 will be 〜ing です。","明日の今ごろは、ブダペストへ向かう電車に乗っているでしょう。",["I","will","be","sitting","in","the","train"]],
+["広島文京女子短大","T","私たちは2時間彼を待ち続けてきた。 We [ ] hours.","O","fp","今まで2時間ずっと待ち続けているので、現在完了進行形 have been waiting です。for は2回使います。","私たちは2時間ずっと彼を待ち続けています。",["have","been","waiting","for","him","for","two"]],
+["立命館大（4択に改題）","T","Tommy ( ) the assignment by the time his father gets home.",["will have finished","finished","had finished","has finished"],"fp","by the time his father gets home（父が帰るころまでに）は未来の時点なので、未来完了です。","トミーはお父さんが帰るころには宿題を終えているでしょう。"],
+["成城大","T","この年末で、私はここに10年住んだことになる。 I ( ) here for ten years by the end of this year.",["will have lived","am living","have lived","have been living"],"fp","by the end of this year（今年の終わりまでに）は未来の時点なので、未来完了です。","この年末で、私はここに10年住んだことになります。"],
+["浜松大（4択に改題）","T","I lost the cap that I ( ) the day before.",["had bought","bought","have bought","buy"],"pp","なくした（過去）よりさらに前に買ったので、大過去 had bought です。","私は前の日に買った帽子をなくしました。"],
+["大学入試（出題校の記載なし）","T","It's three years ( ) Jim.",["since I saw","that I don't see","I see","since I didn't see"],"since","It's 〜 years since S＋過去形（肯定）で「最後にSしてから〜年になる」です。","最後にジムに会ってから3年になります。"],
+["慶應大（4択に改題）","T","Wait here until I ( ) you.",["call","will call","am calling","called"],"adv","until の節は時の副詞節なので、will は使わず現在形です。","私が呼ぶまでここで待っていてください。"],
+["防衛大（4択に改題）","T","You had better go home before it ( ) dark.",["gets","got","will get","has got"],"adv","before の節は時の副詞節なので、will は使わず現在形です。","暗くなる前に家に帰ったほうがいいですよ。"],
+["東北学院大（4択に改題）","T","Buy your tickets as soon as you ( ) the station.",["reach","will reach","reach for","reached"],"adv","as soon as の節は時の副詞節なので現在形。reach は「〜に着く」で for は不要です。","駅に着いたらすぐに切符を買いなさい。"],
+["中央大（4択に改題）","T","I'll have read through this book by the time I ( ) you again.",["see","saw","will see","have seen"],"adv","by the time（〜するまでに）の節は時の副詞節なので現在形です。","あなたに再び会うまでには、この本を読み終えているでしょう。"],
+["國學院大","T","If you ( ) writing your letter now, I will mail it on my way to school.",["finish","will finish","finished","had finished"],"adv","if の節は条件の副詞節なので、will は使わず現在形です。","今手紙を書き終えるなら、学校へ行く途中でポストに入れてあげます。"],
+["文教大（4択に改題）","T","A few years ago he ( ) an old friend of mine in Kyoto.",["saw","has been seeing","has seen","sees"],"noperf","a few years ago（数年前）は過去の語句なので、現在完了は使えません。","数年前、彼は京都で私の旧友に会いました。"],
+["センター（4択に改題）","T","“Do you know what Junko is doing?” “Well, she ( ) a book when I saw her a while ago.”",["was reading","has been reading","is reading","has read"],"noperf","when I saw her a while ago（少し前に見たとき）は過去の一点なので、過去進行形です。","「ジュンコが何をしているか知っていますか」「ちょっと前に見たときは本を読んでいましたよ」"],
+["跡見学園女子大","T","So far Mr. Eliot ( ) five novels.",["has written","is writing","writes","will write"],"noperf","so far（今までのところ）は現在完了と一緒に使う語句です。","今までのところ、エリオット氏は5冊の小説を書いています。"],
+["青山学院大","T","I ( ) for very long when a phone call from a friend woke me up.",["hadn't been sleeping","didn't sleep","haven't slept","haven't been sleeping"],"pp","電話で起こされた過去の時点までの継続なので、過去完了進行形の否定です。","友人からの電話で起こされたとき、私はそれほど長く眠っていたわけではありませんでした。"],
+["日本女子大（4択に改題）","T","Most mail these days ( ) nothing that can truly be called a letter.",["contains","is containing","contain","has been containing"],"stat","contain（含む）は状態の動詞なので進行形にしません。主語 mail は単数扱いです。","最近の郵便物のほとんどには、本当に手紙と呼べるものが何も入っていません。"],
+["金蘭短大","T","Sometimes we ( ) there on the bank and I watch the swans on the river.",["lie","lay","laid","lying"],"lie","watch（現在形）と同じく今の習慣。「横たわる」は自動詞 lie です。","ときどき私たちは土手に寝ころんで、私は川の白鳥をながめます。"],
+["大阪電通大","T","The dog jumped onto the sofa and ( ) motionless for five minutes.",["lay","laid","lain","lie"],"lie","「横たわった」は自動詞 lie の過去形 lay。jumped と同じく過去形にします。","犬はソファーに跳び乗り、5分間じっと横たわっていました。"],
+["大正大（4択に改題）","T","I ( ) the papers on the table before the conference yesterday.",["laid","lay","lied","lain"],"lie","目的語 the papers があるので他動詞 lay（置く）。過去形は laid です。","昨日の会議の前に、私はテーブルの上に書類を置きました。"],
+["慶應大（4択に改題）","T","Yesterday the boy ( ) at five o'clock.",["rose","raised","risen","rised"],"lie","「起きた」は自動詞 rise の過去形 rose です。","昨日、その少年は5時に起きました。"],
+["慶應大（4択に改題）","T","The sun had ( ) in the sky.",["risen","rose","raised","rised"],"lie","had の後は過去分詞。自動詞 rise の過去分詞は risen です。","太陽は空に昇っていました。"],
+["慶應大（4択に改題）","T","When he met the lady, he ( ) his hat.",["raised","rose","risen","rise"],"lie","目的語 his hat があるので他動詞 raise。過去形は raised です。","その女性に会ったとき、彼は帽子を上げてあいさつしました。"],
+["金蘭短大","T","( ) since I came to this town.",["It is five years","It has five years","There are five years","It has passed five years"],"since","「〜してから5年になる」は It is five years since 〜 です。","私がこの町に来てから5年になります。"],
+["立命館大（4択に改題）","T","( ) she died.",["Three years have passed since","Three years passed from","It was three years that","It has passed three years since"],"since","年月を主語にして「〜してから3年がたった」は Three years have passed since 〜 です。","彼女が亡くなってから3年がたちました。"],
+["東京成徳大","T","He has been ( ) for nearly 100 years.",["dead","died","dying","to die"],"since","has been の後には形容詞 dead（死んでいる）を置きます。","彼が亡くなってから100年近くになります。"],
+["玉川大","T","この前の地震から10年たちました。 Ten [ ].","O","since","〜 years have passed since S＋過去形「Sしてから〜年がたつ」の形です。","この前の地震から10年がたちました。",["years","have","passed","since","the last","earthquake","happened"]],
+["札幌学院大","T","I have not seen him for two years. ＝ It [ ] last.","O","since","It is 〜 years since S last＋過去形「最後にSしてから〜年になる」の形です。","最後に彼に会ってから2年になります。",["is","two","years","since","I","saw","him"]],
+["拓殖大","T","日本を出てから20年以上にもなる。 [ ].","O","since","It's（＝It is）〜 years since S＋過去形。「20年以上」は more than twenty years です。","日本を出てから20年以上になります。",["It's","more","than","twenty","years","since","I","left","Japan"]]
+];
+const O=[
+["She ( ) to school by bus every day.",["goes","is going","went","has gone"],"pres","every day（毎日）があるので、今の習慣を表す現在形です。","彼女は毎日バスで学校に行きます。"],
+["The earth ( ) around the sun.",["goes","is going","went","has gone"],"pres","変わらない真理なので現在形です。","地球は太陽のまわりを回っています。"],
+["The next train ( ) at seven.",["leaves","left","has left","had left"],"pres","時刻表で決まっている予定は現在形で表せます。","次の電車は7時に出ます。"],
+["My father ( ) coffee every morning.",["drinks","is drinking","drank","has drunk"],"pres","every morning（毎朝）は習慣なので現在形です。","父は毎朝コーヒーを飲みます。"],
+["Our team ( ) spring training next week.",["starts","started","has started","had started"],"pres","予定表で決まっている未来は現在形で表せます。","私たちのチームは来週、春季トレーニングを始めます。"],
+["Two and three ( ) five.",["makes","made","had made","will have made"],"pres","2＋3＝5は変わらない事実なので現在形です。","2たす3は5です。"],
+["I ( ) her at the station yesterday.",["met","have met","meet","had met"],"past","yesterday（昨日）は過去の語句なので過去形です。","私は昨日、駅で彼女に会いました。"],
+["We ( ) to Kyoto on a school trip three years ago.",["went","have gone","have been","go"],"past","three years ago は過去の語句なので過去形です。","私たちは3年前、修学旅行で京都に行きました。"],
+["When I was young, I ( ) in the river every summer.",["swam","swim","have swum","am swimming"],"past","When I was young（若いころ）の習慣なので過去形です。","若いころ、私は毎年夏に川で泳ぎました。"],
+["She ( ) the room just now.",["left","has left","leaves","had left"],"past","just now（ついさっき）は過去形と使います。","彼女はついさっき部屋を出ました。"],
+["Did you know World War II ( ) in 1945?",["ended","had ended","has ended","ends"],"past","歴史上のできごとはいつも過去形で表します。","第二次世界大戦が1945年に終わったことを知っていましたか。"],
+["Look! The baby ( ).",["is sleeping","sleeps","slept","has slept"],"prog","Look!（見て）は「今まさに」の合図なので現在進行形です。","見て！赤ちゃんが眠っています。"],
+["What ( ) when I called you last night?",["were you doing","did you do","are you doing","have you done"],"prog","電話した過去の時点で「何をしていたか」なので過去進行形です。","昨夜電話したとき、何をしていたのですか。"],
+["My father ( ) back soon.",["is coming","came","has come","had come"],"prog","現在進行形は近い未来の予定も表します。","父はもうすぐ帰ってきます。"],
+["I ( ) for Tokyo tomorrow morning.",["am leaving","left","have left","was leaving"],"prog","tomorrow morning の個人的な予定は現在進行形で表せます。","私は明日の朝、東京へ出発します。"],
+["At ten tomorrow, we ( ) a math test.",["will be taking","are taken","took","have taken"],"prog","明日の10時（未来のその時）に進行中の動作は未来進行形です。","明日の10時、私たちは数学のテストを受けているでしょう。"],
+["It ( ) when I left home this morning.",["was raining","rains","has rained","is raining"],"prog","今朝家を出た過去の時点で降っていたので過去進行形です。","今朝家を出たとき、雨が降っていました。"],
+["She ( ) her mother very much.",["resembles","is resembling","resembled by","is resembled"],"stat","resemble（似ている）は状態の動詞なので進行形にしません。","彼女はお母さんにとても似ています。"],
+["This box ( ) old letters.",["contains","is containing","contain","is contained"],"stat","contain（含む）は状態の動詞なので進行形にしません。","この箱には古い手紙が入っています。"],
+["I ( ) the answer to that question.",["know","am knowing","have been knowing","was knowing"],"stat","know（知っている）は状態の動詞なので進行形にしません。","私はその質問の答えを知っています。"],
+["He ( ) a big house in the country.",["owns","is owning","has been owning","owning"],"stat","own（所有する）は状態の動詞なので進行形にしません。","彼はいなかに大きな家を持っています。"],
+["I ( ) Tom since we were children.",["have known","am knowing","have been knowing","know"],"stat","since があるので現在完了。know は進行形にしないので have known です。","子どものころからトムを知っています。"],
+["I can ( ) the sea from my window.",["see","seeing","be seeing","have been seeing"],"stat","see（見える）は自然な知覚の動詞なので進行形にしません。can の後は原形です。","窓から海が見えます。"],
+["We are going ( ) camping next Sunday.",["to go","go","going","went"],"fut","be going to＋原形で前から決めている予定を表します。","私たちは今度の日曜日にキャンプに行く予定です。"],
+["The sun is about ( ) in the west.",["to set","setting","set","sets"],"fut","be about to＋原形で「まさに〜しようとしている」です。","太陽がまさに西に沈もうとしています。"],
+["He was on the point of ( ).",["leaving","leave","to leave","left"],"fut","be on the point of の of は前置詞なので後ろは〜ing です。","彼はまさに出発しようとしていました。"],
+["( ) we go shopping? ― Yes, let's.",["Shall","Will","Do","Are"],"fut","「一緒に〜しませんか」は Shall we 〜? です。","買い物に行きませんか。―ええ、行きましょう。"],
+["( ) you pass me the salt? ― Sure. Here you are.",["Will","Shall","Are","Have"],"fut","「〜してくれませんか」と頼むのは Will you 〜? です。","塩を取ってくれませんか。―いいですよ。はいどうぞ。"],
+["The door ( ) open.",["won't","shan't","isn't","doesn't be"],"fut","won't で「どうしても〜しようとしない」（固執）を表します。","そのドアはどうしても開きません。"],
+["I was ( ) to go out when the phone rang.",["about","point","going on","just"],"fut","be about to＋原形「まさに〜しようとしている」。","出かけようとしていたときに電話が鳴りました。"],
+["I have ( ) finished my breakfast.",["just","yet","ever","ago"],"comp","肯定文の「ちょうど〜したところ」は just です。","私はちょうど朝食を食べ終えたところです。"],
+["Have you finished your homework ( )?",["yet","already","just","never"],"comp","疑問文の「もう〜したか」は yet を文の最後に置きます。","もう宿題を終えましたか。"],
+["She ( ) to London. She isn't here now.",["has gone","has been","went to","goes"],"comp","今ここにいない＝「行ってしまった」なので has gone to です。","彼女はロンドンに行ってしまいました。今ここにはいません。"],
+["I have ( ) finished the work.",["already","yet","ever","ago"],"comp","肯定文の「すでに〜してしまった」は already です。","私はすでにその仕事を終えました。"],
+["We have just ( ) at the station.",["arrived","arrive","arriving","to arrive"],"comp","have＋過去分詞で現在完了。arrive の過去分詞は arrived です。","私たちはちょうど駅に着いたところです。"],
+["“Where's Ken?” “He ( ) home. He left ten minutes ago.”",["has gone","has been","is going","had gone"],"comp","もうここにいない＝has gone（行ってしまった）です。","「ケンはどこ？」「家に帰ってしまったよ。10分前に出たんだ」"],
+["I have lived in Tokyo ( ) ten years.",["for","since","ago","from"],"exp","ten years は期間なので for です。","私は10年間ずっと東京に住んでいます。"],
+["She has been sick ( ) last Sunday.",["since","for","from","ago"],"exp","last Sunday は過去の起点なので since です。","彼女は先週の日曜日からずっと病気です。"],
+["I have ( ) seen such a big cat.",["never","ever","yet","already"],"exp","「一度も〜したことがない」は never です。","こんな大きな猫は見たことがありません。"],
+["( ) have you been to Hokkaido? ― Three times.",["How many times","How long","How much","When"],"exp","Three times（3回）と答えているので、回数をたずねる How many times です。","北海道には何回行ったことがありますか。―3回です。"],
+["I have been to Kyoto ( ).",["twice","two times ago","second","double"],"exp","「2回」は twice。「1回」は once です。","私は京都に2回行ったことがあります。"],
+["Have you ( ) been to Hawaii?",["ever","yet","already","just"],"exp","疑問文の「今までに〜したことがありますか」は ever です。","今までにハワイに行ったことがありますか。"],
+["I ( ) him yesterday.",["saw","have seen","have been seeing","see"],"noperf","yesterday は過去の語句なので、現在完了ではなく過去形です。","私は昨日彼に会いました。"],
+["When ( ) your homework?",["did you finish","have you finished","had you finished","do you finished"],"noperf","When 〜? は現在完了と一緒に使えないので過去形です。","あなたはいつ宿題を終えたのですか。"],
+["I ( ) this book last week.",["read","have read","have been reading","had been read"],"noperf","last week は過去の語句なので過去形 read（レッド）です。","私は先週この本を読みました。"],
+["They ( ) married in 2020.",["got","have got","have gotten","had got"],"noperf","in 2020 は過去の一点なので過去形です。","彼らは2020年に結婚しました。"],
+["When ( ) to Japan?",["did she come","has she come","has she came","had she come"],"noperf","When 〜? は過去形で表します。","彼女はいつ日本に来たのですか。"],
+["I ( ) a lot of English words so far.",["have learned","learned","learn","had learned"],"noperf","so far（今までのところ）は現在完了と一緒に使います。","今までのところ、私は英単語をたくさん覚えました。"],
+["When I arrived at the station, the train ( ) already.",["had left","has left","leaves","was leaving"],"pp","駅に着いた（過去）より前に出ていたので過去完了です。","私が駅に着いたとき、列車はもう出ていました。"],
+["He ( ) here before he moved to Tokyo.",["had lived","has lived","lives","is living"],"pp","東京に引っ越した（過去）より前のことなので過去完了です。","彼は東京に引っ越す前、ここに住んでいました。"],
+["I lost the CD that I ( ) from her.",["had borrowed","have borrowed","borrow","am borrowing"],"pp","なくした（過去）より前に借りたので大過去です。","私は彼女から借りたCDをなくしました。"],
+["When I phoned yesterday, John ( ) already.",["had left","has left","leaves","is leaving"],"pp","電話した（過去）より前に出かけていたので過去完了です。","昨日私が電話したとき、ジョンはもう出かけていました。"],
+["When the teacher came in, Tom ( ) yet.",["had not come","has not come","does not come","is not coming"],"pp","先生が入ってきた過去の時点で「まだ来ていなかった」ので過去完了です。","先生が教室に入ってきたとき、トムはまだ来ていませんでした。"],
+["I had never ( ) such a big dog before.",["seen","saw","see","seeing"],"pp","had＋過去分詞。see の過去分詞は seen です。","私はそれまでそんなに大きな犬を見たことがありませんでした。"],
+["When I visited her, she ( ) sick in bed for a week.",["had been","has been","was being","is"],"pp","訪ねた過去の時点まで1週間続いていたので過去完了です。","私が訪ねたとき、彼女は1週間寝込んでいました。"],
+["It ( ) since yesterday.",["has been raining","is raining","rains","was raining"],"fp","since yesterday から今までずっと降り続いているので現在完了進行形です。","昨日からずっと雨が降り続いています。"],
+["I ( ) this phone for three years.",["have been using","am using","use","was using"],"fp","3年間ずっと使い続けているので現在完了進行形です。","私はこの電話を3年間使い続けています。"],
+["I will have ( ) her for six years next week.",["known","knew","know","knowing"],"fp","will have＋過去分詞（未来完了）。know の過去分詞は known です。","来週で彼女と知り合って6年になります。"],
+["By tomorrow, it ( ) for five days.",["will have been raining","has been raining","is raining","was raining"],"fp","明日（未来の時点）まで降り続いていることになるので will have been 〜ing です。","明日で5日間ずっと雨が降り続いていることになります。"],
+["I ( ) to the U.K. three times if I go there again.",["will have been","have been","had been","am"],"fp","「もう一度行けば3回行ったことになる」は未来完了です。","今度イギリスに行けば、3回行ったことになります。"],
+["She ( ) the piano since this morning.",["has been playing","is playing","plays","had played"],"fp","since this morning から今までずっと弾き続けているので現在完了進行形です。","彼女は朝からずっとピアノを弾き続けています。"],
+["If it ( ) fine tomorrow, we will go camping.",["is","will be","was","has been"],"adv","if の副詞節の中は、未来のことでも現在形です。","明日晴れたら、私たちはキャンプに行きます。"],
+["Please tell me when she ( ).",["comes","will come","came","coming"],"adv","「彼女が来たら教えて」の when は副詞節なので現在形です。","彼女が来たら教えてください。"],
+["I will call you as soon as I ( ).",["know","will know","knew","known"],"adv","as soon as の副詞節の中は現在形です。","わかったらすぐにお電話します。"],
+["I'll go out unless it ( ).",["rains","will rain","rained","doesn't rain"],"adv","unless（〜しない限り）も条件の副詞節なので現在形です。unless に not の意味があるので doesn't は不要です。","雨が降らない限り、外出するつもりです。"],
+["After school ( ) over, I will play with my friends.",["is","will be","was","has been"],"adv","after の副詞節の中は現在形です。","学校が終わったら、友だちと遊ぶ予定です。"],
+["He will return your book when he ( ) it.",["has read","will read","will have read","had read"],"adv","副詞節の中で「読み終えたら」は現在完了で表せます。","彼は読み終えたら、あなたの本を返すでしょう。"],
+["They will have been playing in the park until it ( ) dark.",["gets","will get","got","will have got"],"adv","until の副詞節の中は現在形です。","彼らは暗くなるまで公園で遊び続けているでしょう。"],
+["I don't know when he ( ) home.",["will come","comes","came","has come"],"noun","when 節は know の目的語（名詞節）なので will を使います。","彼がいつ帰ってくるのか、私は知りません。"],
+["I wonder if it ( ) tomorrow.",["will rain","rains","rained","has rained"],"noun","if は「〜かどうか」の名詞節なので、未来は will です。","明日雨が降るかどうかなあ。"],
+["I don't know whether she ( ).",["will come","comes","came","coming"],"noun","whether（〜かどうか）の節は名詞節なので、未来は will です。","彼女が来るかどうか、私にはわかりません。"],
+["He won't tell me if he ( ) here tomorrow.",["will come","comes","came","coming"],"noun","if 節は tell の目的語（名詞節）なので will を使えます。","彼は明日ここに来るかどうか、私に言わないでしょう。"],
+["I'll give him your message when he ( ).",["comes","will come","came","coming"],"noun","こちらの when は「〜するとき」の副詞節なので現在形です（名詞節と区別しましょう）。","彼が来たら、あなたの伝言を伝えます。"],
+["Do you know when the next bus ( )?",["will come","come","coming","to come"],"noun","when 節は know の目的語（名詞節）なので、未来は will です。","次のバスがいつ来るか知っていますか。"],
+["I thought he ( ) angry.",["was","is","has been","will be"],"seq","主節が thought（過去）なので、従属節も was にずらします。","私は彼が怒っていると思いました。"],
+["She told me that she ( ) to go shopping.",["wanted","wants","has wanted","will want"],"seq","主節が told（過去）なので wanted にずらします。","彼女は買い物に行きたいと私に言いました。"],
+["I thought he ( ) come here on time.",["would","will","can","shall"],"seq","主節が過去なので will を would にずらします。","私は彼が時間どおりに来ると思っていました。"],
+["He said that he ( ) Kyoto.",["had visited","has visited","visits","will visit"],"seq","主節が過去なので has visited を had visited にずらします。","彼は京都を訪れたことがあると言いました。"],
+["She said that she usually ( ) up at six.",["gets","got","had got","will get"],"seq","今も続いている習慣なので、時制の一致を受けず現在形のままです。","彼女はたいてい6時に起きると言いました。"],
+["My father said time ( ) money.",["is","was","had been","would be"],"seq","ことわざは時制の一致を受けず現在形のままです。","父は時は金なりと言いました。"],
+["He ran as fast as he ( ).",["could","can","will","may"],"seq","主節が ran（過去）なので can を could にずらします。","彼はできるだけ速く走りました。"],
+["We have been friends ( ) five years.",["for","since","ago","from"],"since","「5年間ずっと友だち」は for five years です。","私たちは友だちになって5年になります。"],
+["Five years have ( ) since we became friends.",["passed","past","spent","taken"],"since","年月が主語のときは have passed since 〜 です。","私たちが友だちになってから5年がたちました。"],
+["It is five years ( ) he died.",["since","for","ago","from"],"since","It is 〜 years since S＋過去形で「Sしてから〜年になる」です。","彼が亡くなってから5年になります。"],
+["His uncle has been ( ) for five years.",["dead","died","death","dying"],"since","has been の後は形容詞 dead（死んでいる）です。","彼のおじさんが亡くなって5年になります。"],
+["They got married two years ( ).",["ago","since","before now","for"],"since","過去形＋〜 ago で「〜前に」です。","彼らは2年前に結婚しました。"],
+["It ( ) three years since we moved here.",["has been","has passed","have been","was being"],"since","It has been [It is] 〜 since で「〜してから…になる」です。","ここに引っ越してから3年になります。"],
+["He ( ) on the grass and looked at the sky.",["lay","laid","lied","lain"],"lie","「横たわった」は自動詞 lie の過去形 lay。looked と同じ過去形です。","彼は芝生に寝ころんで空を見上げました。"],
+["Please ( ) the book on the desk.",["lay","lie","laid","lain"],"lie","目的語 the book があるので他動詞 lay（置く）の原形です。","その本を机の上に置いてください。"],
+["The sun ( ) in the east.",["rises","raises","rose up to","is raised"],"lie","「昇る」は自動詞 rise。真理なので現在形 rises です。","太陽は東から昇ります。"],
+["If you have a question, ( ) your hand.",["raise","rise","rose","risen"],"lie","目的語 your hand があるので他動詞 raise（上げる）です。","質問があれば手を挙げてください。"],
+["The cat is ( ) on the sofa.",["lying","laying","lieing","laid"],"lie","「横たわっている」は自動詞 lie の〜ing 形 lying です（ie→y＋ing）。","猫はソファーの上で寝そべっています。"],
+["Prices have ( ) a lot this year.",["risen","raised","rose","rised"],"lie","「上がる」は自動詞 rise。have の後は過去分詞 risen です。","今年は物価がずいぶん上がりました。"]
+];
+const P={pres:["現在形（習慣・真理・時刻表）",0],past:["過去形（過去の語句・過去の習慣）",1],prog:["進行形（現在・過去・未来、近い未来の予定）",2],stat:["進行形にしない動詞（know / belong / hear）",3],fut:["未来の表し方（be going to / be about to）",4],comp:["現在完了の完了・結果（have gone / have been to）",5],exp:["現在完了の経験・継続（for / since / ever）",6],noperf:["現在完了と使えない語句（When / ago / just now）",7],pp:["過去完了・大過去（had p.p.）",8],fp:["完了進行形・未来完了（will have p.p.）",9],adv:["時・条件の副詞節（未来でも現在形）",10],noun:["名詞節の if / when（will を使う）",11],seq:["時制の一致とその例外",12],since:["It is 〜 since／have passed since／has been dead",13],lie:["lie / lay / rise / raise",14]};
+
+
+
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,"")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],src:SRC[r[1]],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="jisei-master-v1";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>時制 文法チェック表</h2><p class="lead">入試問題に入る前に、15の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="時制の文法まとめ"><div class="mhead"><h2>時制の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","時制の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}<span class="tag" style="margin-left:8px;font-weight:400">出典：${esc(it.src)}</span></div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名は、先生の問題集「時制100」に掲載されている出題大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">先生の問題集「時制100」に載っている大学入試問題です。1問ごとに正解・和訳・解説が出ます。時・条件の副詞節や過去完了など大切なポイントは、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">先生の問題集に載っている大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>

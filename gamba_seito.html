@@ -218,6 +218,17 @@
   @keyframes hpFlash { 0%,40%{ box-shadow:0 0 0 4px rgba(232,101,10,.55); } 100%{ box-shadow:0 0 0 0 rgba(232,101,10,0); } }
   .review-card.mc-wrapped { border-bottom-left-radius:0; border-bottom-right-radius:0; flex:1; }
   .review-grid .mcard .mdone { font-size:0.7rem; padding:8px 12px; border-radius:0 0 10px 10px; }
+
+  /* 大学入試英文法（実践編） */
+  .epanel { background:linear-gradient(135deg,#fff7ef 0%,#fff 60%); border:2px solid #f3c9a4; border-radius:14px; padding:18px 16px 6px; margin-bottom:28px; }
+  .epanel-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .epanel-badge { background:var(--orange); color:#fff; font-size:0.68rem; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:0.06em; }
+  .epanel-title { font-family:'Noto Serif JP',serif; font-size:1.15rem; font-weight:700; color:var(--navy); }
+  .epanel-desc { font-size:0.8rem; color:#5a4a3a; line-height:1.8; margin-bottom:10px; }
+  .epanel-steps { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .epanel-steps span { background:#fff; border:1px solid #f3c9a4; color:#a14e10; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:20px; }
+  .eq-ribbon { position:absolute; top:-1px; right:-1px; background:var(--orange); color:#fff; font-size:0.66rem; font-weight:700; padding:3px 10px; border-radius:0 12px 0 8px; letter-spacing:0.06em; }
+  .epanel-note { font-size:0.72rem; color:var(--muted); margin:-4px 2px 12px; }
 </style>
 </head>
 <body>
@@ -645,6 +656,40 @@
 
 
   <div class="section-title" id="sec-eng" style="font-size:1rem;margin-bottom:16px;">英語</div>
+  <div class="spanel epanel" id="sec-eng-jissen">
+    <div class="epanel-head"><span class="epanel-badge">実践編</span><span class="spanel-title">🎓 大学入試英文法（実践編）</span></div>
+    <div class="epanel-desc">各単元 <b style="color:var(--orange)">約100問の入試問題</b>に挑戦！ 問題には大学名と出典がついています。<br>まず公式を確認してから、本番の入試問題へ。1問ごとに正解・不正解と、ていねいな解説が出ます。</div>
+    <div class="epanel-steps"><span>① 公式チェック</span><span>② 入試問題 約100問</span><span>③ 復習テスト</span><span>④ 単語帳</span><span>⑤ 頻出ポイント</span></div>
+    <div class="cards-grid" style="margin-bottom:16px;">
+    <a class="subject-card s2" href="https://realizefield.github.io/gamba_seito/eibunpou-jisei.html" target="_blank" style="position:relative">
+      <div class="eq-ribbon">入試問題 約100問</div>
+      <div class="card-top">
+        <div class="card-emoji">⏰</div>
+        <div class="card-info">
+          <div class="card-category">英語</div>
+          <div class="card-name">大学入試英文法　時制<br><span style="font-size:0.75rem;font-weight:400">入試問題98問＋オリジナル演習96問</span></div>
+          <div class="card-level">⭐⭐⭐　大学受験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">現在形・過去形・未来・進行形・現在完了・過去完了・時・条件の副詞節など15単元の公式を確認してから、全国の大学の入試問題98問に挑戦。和訳・音声つきで、まちがえた問題は復習テストでくり返せます。</div>
+      <div class="card-footer-link">入試問題に挑戦する <span>→</span></div>
+    </a>
+    <a class="subject-card s2" href="https://realizefield.github.io/gamba_seito/eibunpou-jodoshi.html" target="_blank" style="position:relative">
+      <div class="eq-ribbon">入試問題 約100問</div>
+      <div class="card-top">
+        <div class="card-emoji">🗝️</div>
+        <div class="card-info">
+          <div class="card-category">英語</div>
+          <div class="card-name">大学入試英文法　助動詞<br><span style="font-size:0.75rem;font-weight:400">入試問題102問＋オリジナル演習102問</span></div>
+          <div class="card-level">⭐⭐⭐　大学受験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">can・may・must・should・助動詞＋have＋過去分詞・慣用表現など14単元の公式を確認してから、全国の大学の入試問題102問に挑戦。和訳・音声つきで、まちがえた問題は復習テストでくり返せます。</div>
+      <div class="card-footer-link">入試問題に挑戦する <span>→</span></div>
+    </a>
+    </div>
+    <div class="epanel-note">ほかの単元も順次追加していきます。</div>
+  </div>
   <div class="cards-grid" style="margin-bottom:32px;">
     <a class="subject-card s2" href="https://realizefield.github.io/kounin_eng_grammer/kounineng-index.html" target="_blank" style="position:relative">
       <div style="position:absolute;top:-1px;right:-1px;background:var(--orange);color:white;font-size:0.62rem;font-weight:700;padding:3px 10px;border-radius:0 12px 0 8px;letter-spacing:0.08em">Unit 1〜12</div>
