@@ -453,6 +453,8 @@ function render(){
     renderQuiz(host,BANK[key],{mode:isP?'practice':'confirm',title:isP?'練習問題 お疲れ様！':'確認問題の結果',onDone:(ok,n,p)=>{if(!isP){markDone(curC,p);after(p);}}});
   }
 }
+/* これだけは からのジャンプ（URL の #c5 などで、その章を開く） */
+(function(){var m=(location.hash||'').match(/^#(c\d+)$/);if(m&&CHAPS.some(function(x){return x.id===m[1];})){curC=m[1];curT='learn';}})();
 render();
 window.__BANK=BANK;window.__DATA=DATA;
 </script>
