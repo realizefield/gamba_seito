@@ -169,6 +169,66 @@
   .spanel-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:14px; }
   .spanel-title { font-family:'Noto Serif JP',serif; font-size:1.05rem; font-weight:700; color:var(--navy); border-left:4px solid var(--orange); padding-left:10px; }
   .spanel-desc { font-size:0.8rem; color:#666; }
+
+  /* ===== ホームパネル（科目から選ぶ） ===== */
+  #sec-home { scroll-margin-top:70px; }
+  .hp-hero { display:flex; align-items:center; gap:24px; background:linear-gradient(120deg,#eef4ff 0%,#fff 55%,#fff4ec 100%); border:1px solid #e3e8f0; border-radius:18px; padding:22px 24px; margin-bottom:22px; box-shadow:0 2px 10px rgba(26,58,107,0.06); }
+  .hp-ring { position:relative; width:112px; height:112px; flex-shrink:0; }
+  .hp-ring svg { width:112px; height:112px; transform:rotate(-90deg); }
+  .hp-ring .rbg { fill:none; stroke:#dfe5ee; stroke-width:11; }
+  .hp-ring .rfg { fill:none; stroke:url(#hpGrad); stroke-width:11; stroke-linecap:round; transition:stroke-dashoffset .6s; }
+  .hp-ring .rtxt { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .hp-ring .rpct { font-size:1.6rem; font-weight:700; color:var(--navy); line-height:1; }
+  .hp-ring .rlab { font-size:0.66rem; color:var(--muted); margin-top:4px; }
+  .hp-msg h2 { font-family:'Noto Serif JP',serif; font-size:1.35rem; color:var(--navy); margin-bottom:4px; }
+  .hp-msg p { font-size:0.86rem; color:#444; margin-bottom:12px; }
+  .hp-msg p b { color:var(--orange); }
+  .hp-btns { display:flex; flex-wrap:wrap; gap:10px; }
+  .hp-btn { display:inline-flex; align-items:center; gap:6px; border:2px solid var(--navy); background:#fff; color:var(--navy); font-family:inherit; font-weight:700; font-size:0.84rem; padding:9px 18px; border-radius:26px; cursor:pointer; text-decoration:none; }
+  .hp-btn:hover { border-color:var(--orange); color:var(--orange); }
+  .hp-btn.main { background:var(--orange); border-color:var(--orange); color:#fff; }
+  .hp-btn.main:hover { opacity:.88; color:#fff; }
+  @media(max-width:600px){ .hp-hero{ flex-direction:column; text-align:center; } .hp-btns{ justify-content:center; } }
+
+  .hp-sec { font-size:0.95rem; font-weight:700; color:#555; margin:6px 0 12px; }
+  .hp-ch { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:1.05rem; font-weight:700; color:var(--navy); margin:18px 0 10px; }
+  .hp-ch .cb { width:6px; height:22px; border-radius:3px; background:var(--c); }
+  .hp-ch small { font-size:0.74rem; font-weight:400; color:var(--muted); }
+  .hp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  @media(max-width:820px){ .hp-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media(max-width:520px){ .hp-grid{ grid-template-columns:1fr; } }
+  .hp-card { background:#fff; border:1px solid #e3e8f0; border-top:5px solid var(--c); border-radius:14px; padding:14px 14px 12px; display:flex; flex-direction:column; gap:8px; box-shadow:0 2px 8px rgba(0,0,0,0.04); }
+  .hp-card.full { background:#fffaf0; border-color:#f7d48a; border-top-color:var(--c); }
+  .hp-card.soon { opacity:.6; }
+  .hp-uh { display:flex; align-items:center; gap:10px; }
+  .hp-ui { font-size:1.6rem; line-height:1; }
+  .hp-uh b { font-size:0.95rem; line-height:1.35; color:var(--text); }
+  .hp-card .mbar { flex:none; min-width:0; height:8px; }
+  .hp-um { font-size:0.72rem; color:var(--muted); }
+  .hp-card.full .hp-um::after { content:"　⭐ コンプリート"; color:#c97a2c; font-weight:700; }
+  .hp-ub { display:flex; gap:6px; margin-top:auto; }
+  .hp-ub button, .hp-ub a { flex:1; border:1px solid #e3e8f0; background:#f7f9fc; color:var(--navy); font-family:inherit; font-weight:700; font-size:0.74rem; padding:8px 4px; border-radius:10px; cursor:pointer; text-align:center; text-decoration:none; white-space:nowrap; }
+  .hp-ub button:hover, .hp-ub a:hover { border-color:var(--c); color:var(--c); }
+  .hp-ub button:disabled { cursor:default; color:#aaa; }
+  .hp-ub button:disabled:hover { border-color:#e3e8f0; color:#aaa; }
+  .hp-note { font-size:0.72rem; color:var(--muted); margin:16px 2px 0; line-height:1.8; }
+  .hp-note button { border:0; background:none; color:var(--muted); text-decoration:underline; font-family:inherit; font-size:0.72rem; cursor:pointer; padding:0; }
+  .hp-note .rs button { color:#c0392b; margin-right:12px; }
+  .hp-flash { animation:hpFlash 1.6s ease; }
+  @keyframes hpFlash { 0%,40%{ box-shadow:0 0 0 4px rgba(232,101,10,.55); } 100%{ box-shadow:0 0 0 0 rgba(232,101,10,0); } }
+  .review-card.mc-wrapped { border-bottom-left-radius:0; border-bottom-right-radius:0; flex:1; }
+  .review-grid .mcard .mdone { font-size:0.7rem; padding:8px 12px; border-radius:0 0 10px 10px; }
+
+  /* 大学入試英文法（実践編） */
+  .epanel { background:linear-gradient(135deg,#fff7ef 0%,#fff 60%); border:2px solid #f3c9a4; border-radius:14px; padding:18px 16px 6px; margin-bottom:28px; }
+  .epanel-head { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
+  .epanel-badge { background:var(--orange); color:#fff; font-size:0.68rem; font-weight:700; padding:3px 12px; border-radius:20px; letter-spacing:0.06em; }
+  .epanel-title { font-family:'Noto Serif JP',serif; font-size:1.15rem; font-weight:700; color:var(--navy); }
+  .epanel-desc { font-size:0.8rem; color:#5a4a3a; line-height:1.8; margin-bottom:10px; }
+  .epanel-steps { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px; }
+  .epanel-steps span { background:#fff; border:1px solid #f3c9a4; color:#a14e10; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:20px; }
+  .eq-ribbon { position:absolute; top:-1px; right:-1px; background:var(--orange); color:#fff; font-size:0.66rem; font-weight:700; padding:3px 10px; border-radius:0 12px 0 8px; letter-spacing:0.06em; }
+  .epanel-note { font-size:0.72rem; color:var(--muted); margin:-4px 2px 12px; }
 </style>
 </head>
 <body>
@@ -194,13 +254,34 @@
 <div class="container">
 
   <nav class="subject-nav">
+    <a href="#sec-home">🏠ホーム</a>
     <a href="#sec-taisaku" style="background:var(--orange)">🎯対策</a>
     <a href="#sec-math">数学</a>
     <a href="#sec-eng">英語</a>
     <a href="#sec-sci">理科</a>
     <a href="#sec-soc">社会</a>
     <a href="#sec-jpn">国語</a>
+    <a href="#sec-info">情報</a>
   </nav>
+
+  <!-- ===== ホームパネル（科目から選ぶ） ===== -->
+  <section id="sec-home">
+    <div class="hp-hero">
+      <div class="hp-ring">
+        <svg viewBox="0 0 112 112" aria-hidden="true"><defs><linearGradient id="hpGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7b733"/><stop offset="1" stop-color="#e8650a"/></linearGradient></defs><circle class="rbg" cx="56" cy="56" r="48"/><circle class="rfg" id="hpRing" cx="56" cy="56" r="48" stroke-dasharray="301.6" stroke-dashoffset="301.6"/></svg>
+        <div class="rtxt"><span class="rpct" id="hpPct">0%</span><span class="rlab">学習した</span></div>
+      </div>
+      <div class="hp-msg">
+        <h2 id="hpHead">こつこつ、でOK。</h2>
+        <p id="hpText">GAMBAの教材を、自分のペースで1つずつ進めましょう。</p>
+        <div class="hp-btns" id="hpBtns"></div>
+      </div>
+    </div>
+    <div class="hp-sec">科目から選ぶ</div>
+    <div id="hpBody"></div>
+    <div class="hp-note">教材の確認問題まで学習したら、カードの下の「☐ 確認問題を学習したらチェック」を押してください。ここの円グラフとバーが進みます。<br>記録はこの端末のブラウザに保存されます（ほかの端末とは共有されません）。 <button type="button" id="hpReset">記録をリセット</button><span class="rs" id="hpRs"></span></div>
+  </section>
+
 
   <!-- 共通テスト対策・入試対策 -->
   <div class="taisaku" id="sec-taisaku">
@@ -573,22 +654,42 @@
     <div class="m-soon">🚧 準備中です。公開までもうしばらくお待ちください。</div>
   </div>
 
-  <div class="cards-grid" style="margin-bottom:32px;">
-    <a class="subject-card s1" href="https://realizefield.github.io/kouninjoho-kiso/index.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">💻</div>
-        <div class="card-info">
-          <div class="card-category">情報</div>
-          <div class="card-name">情報Ⅰ基礎</div>
-          <div class="card-level">⭐　基礎レベル</div>
-        </div>
-      </div>
-      <div class="card-desc">新学習指導要領対応の「情報Ⅰ」。データ活用・プログラミング的思考の基礎を学べます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
-  </div>
 
   <div class="section-title" id="sec-eng" style="font-size:1rem;margin-bottom:16px;">英語</div>
+  <div class="spanel epanel" id="sec-eng-jissen">
+    <div class="epanel-head"><span class="epanel-badge">実践編</span><span class="spanel-title">🎓 大学入試英文法（実践編）</span></div>
+    <div class="epanel-desc">各単元 <b style="color:var(--orange)">約100問の入試問題</b>に挑戦！ 問題には大学名と出典がついています。<br>まず公式を確認してから、本番の入試問題へ。1問ごとに正解・不正解と、ていねいな解説が出ます。</div>
+    <div class="epanel-steps"><span>① 公式チェック</span><span>② 入試問題 約100問</span><span>③ 復習テスト</span><span>④ 単語帳</span><span>⑤ 頻出ポイント</span></div>
+    <div class="cards-grid" style="margin-bottom:16px;">
+    <a class="subject-card s2" href="https://realizefield.github.io/gamba_seito/eibunpou-jisei.html" target="_blank" style="position:relative">
+      <div class="eq-ribbon">入試問題 約100問</div>
+      <div class="card-top">
+        <div class="card-emoji">⏰</div>
+        <div class="card-info">
+          <div class="card-category">英語</div>
+          <div class="card-name">大学入試英文法　時制<br><span style="font-size:0.75rem;font-weight:400">入試問題98問＋オリジナル演習96問</span></div>
+          <div class="card-level">⭐⭐⭐　大学受験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">現在形・過去形・未来・進行形・現在完了・過去完了・時・条件の副詞節など15単元の公式を確認してから、全国の大学の入試問題98問に挑戦。和訳・音声つきで、まちがえた問題は復習テストでくり返せます。</div>
+      <div class="card-footer-link">入試問題に挑戦する <span>→</span></div>
+    </a>
+    <a class="subject-card s2" href="https://realizefield.github.io/gamba_seito/eibunpou-jodoshi.html" target="_blank" style="position:relative">
+      <div class="eq-ribbon">入試問題 約100問</div>
+      <div class="card-top">
+        <div class="card-emoji">🗝️</div>
+        <div class="card-info">
+          <div class="card-category">英語</div>
+          <div class="card-name">大学入試英文法　助動詞<br><span style="font-size:0.75rem;font-weight:400">入試問題102問＋オリジナル演習102問</span></div>
+          <div class="card-level">⭐⭐⭐　大学受験対応</div>
+        </div>
+      </div>
+      <div class="card-desc">can・may・must・should・助動詞＋have＋過去分詞・慣用表現など14単元の公式を確認してから、全国の大学の入試問題102問に挑戦。和訳・音声つきで、まちがえた問題は復習テストでくり返せます。</div>
+      <div class="card-footer-link">入試問題に挑戦する <span>→</span></div>
+    </a>
+    </div>
+    <div class="epanel-note">ほかの単元も順次追加していきます。</div>
+  </div>
   <div class="cards-grid" style="margin-bottom:32px;">
     <a class="subject-card s2" href="https://realizefield.github.io/kounin_eng_grammer/kounineng-index.html" target="_blank" style="position:relative">
       <div style="position:absolute;top:-1px;right:-1px;background:var(--orange);color:white;font-size:0.62rem;font-weight:700;padding:3px 10px;border-radius:0 12px 0 8px;letter-spacing:0.08em">Unit 1〜12</div>
@@ -1005,6 +1106,22 @@
     </a>
   </div>
 
+  <div class="section-title" id="sec-info" style="font-size:1rem;margin-bottom:16px;">情報</div>
+  <div class="cards-grid" style="margin-bottom:32px;">
+    <a class="subject-card s1" href="https://realizefield.github.io/kouninjoho-kiso/index.html" target="_blank">
+      <div class="card-top">
+        <div class="card-emoji">💻</div>
+        <div class="card-info">
+          <div class="card-category">情報</div>
+          <div class="card-name">情報Ⅰ基礎</div>
+          <div class="card-level">⭐　基礎レベル</div>
+        </div>
+      </div>
+      <div class="card-desc">新学習指導要領対応の「情報Ⅰ」。データ活用・プログラミング的思考の基礎を学べます。</div>
+      <div class="card-footer-link">学習する <span>→</span></div>
+    </a>
+  </div>
+
   <div class="section-title">GAMBAシステムの3つの特長</div>
   <div class="features-grid">
     <div class="feature-item">
@@ -1189,33 +1306,171 @@
 </script>
 
 <script>
+/* ===== 学習チェック・到達度・ホームパネル ===== */
 (function(){
-  var KEY='gamba_math_progress_v1', st={};
+  var KEY='gamba_math_progress_v1', LAST='gamba_last_v1', st={}, last=null;
   try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+  try{ last=JSON.parse(localStorage.getItem(LAST)||'null'); }catch(e){ last=null; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  function paint(){
-    var T=0,D=0;
-    Array.prototype.forEach.call(document.querySelectorAll('.mpanel'),function(p){
-      var cs=p.querySelectorAll('.mcard'), d=0;
-      Array.prototype.forEach.call(cs,function(c){
-        var on=!!st[c.querySelector('a').getAttribute('href')], b=c.querySelector('.mdone');
-        b.classList.toggle('on',on); b.textContent=on?'✅ 確認問題を学習済み（もう一度押すと戻ります）':'☐ 確認問題を学習したらチェック';
-        if(on) d++;
+  function saveLast(){ try{ localStorage.setItem(LAST,JSON.stringify(last)); }catch(e){} }
+  function $(s,r){ return (r||document).querySelector(s); }
+  function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+  function esc(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  var CHECK_OFF='☐ 確認問題を学習したらチェック', CHECK_ON='✅ 確認問題を学習済み（もう一度押すと戻ります）';
+
+  /* 1) 数学以外のカードにもチェックボタンをつける */
+  var home=$('#sec-home'), taisaku=$('#sec-taisaku');
+  $$('.container a.subject-card, .container a.review-card').forEach(function(a){
+    if(taisaku&&taisaku.contains(a)) return;
+    if(a.classList.contains('soon')) return;
+    if(a.parentNode.classList.contains('mcard')) return;
+    var w=document.createElement('div'); w.className='mcard';
+    a.parentNode.insertBefore(w,a); w.appendChild(a);
+    if(a.classList.contains('review-card')) a.classList.add('mc-wrapped');
+    var b=document.createElement('button'); b.type='button'; b.className='mdone'; b.textContent=CHECK_OFF;
+    w.appendChild(b);
+  });
+
+  /* 2) 教材の情報を集める */
+  function info(mc){
+    var a=mc.querySelector('a');
+    var nm=a.querySelector('.card-name,.review-card-name'), ic=a.querySelector('.card-emoji,.review-card-emoji');
+    var name=nm?nm.innerHTML.split(/<br\s*\/?>/i)[0].replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').trim():'教材';
+    return {h:a.getAttribute('href'), name:name, icon:ic?ic.textContent.trim():'📘', el:mc};
+  }
+  function splitTitle(t){
+    t=t.trim(); var m=t.match(/^([^\s\w　-鿿＀-￯]+)\s*(.*)$/);
+    return m?{icon:m[1],name:m[2]}:{icon:'📘',name:t};
+  }
+  var uid=0;
+  function idOf(el){ if(!el.id) el.id='hp-t'+(++uid); return el.id; }
+  function sectionEls(startId){
+    var s=document.getElementById(startId), out=[]; if(!s) return out;
+    for(var n=s.nextElementSibling;n&&!n.classList.contains('section-title');n=n.nextElementSibling) out.push(n);
+    return out;
+  }
+  var CH=[
+    {k:'rev', name:'中学の復習', icon:'📚', c:'#c97a2c', note:'高校の勉強の前に、ここから始めてもOK'},
+    {k:'sec-math', name:'数学', icon:'📐', c:'#2055b0'},
+    {k:'sec-eng', name:'英語', icon:'📘', c:'#e8650a'},
+    {k:'sec-sci', name:'理科', icon:'🔬', c:'#2e7d5e'},
+    {k:'sec-soc', name:'社会', icon:'🌏', c:'#5b3fa6'},
+    {k:'sec-jpn', name:'国語', icon:'📜', c:'#e91e8c'},
+    {k:'sec-info', name:'情報', icon:'💻', c:'#1a6b9a'}
+  ];
+  var EXTRA=[];
+  CH.forEach(function(ch){
+    var els;
+    if(ch.k==='rev'){ var r=$('.review-section'); els=r?[r]:[]; ch.anchor=r?idOf(r):''; }
+    else { els=sectionEls(ch.k); ch.anchor=ch.k; }
+    ch.tiles=[];
+    var hasPanel=els.some(function(e){ return e.matches('.mpanel,.spanel'); });
+    els.forEach(function(e){
+      if(e.matches('.mpanel,.spanel')){
+        var t=splitTitle(($('.mpanel-title,.spanel-title',e)||{}).textContent||'');
+        ch.tiles.push({type:'group', icon:t.icon, name:t.name, anchor:idOf(e), items:$$('.mcard',e).map(info)});
+        return;
+      }
+      $$('.mcard',e).forEach(function(mc){
+        var it=info(mc), tile={type:'item', icon:it.icon, name:it.name, anchor:idOf(mc), items:[it]};
+        /* 分類パネルのある科目に置かれた別の科目のカード（例：数学の下の「情報」）は、別の見出しにする */
+        var cat=(($('.card-category',mc)||{}).textContent||'').trim();
+        if(hasPanel&&cat&&cat!==ch.name){
+          var x=EXTRA.filter(function(z){return z.name===cat;})[0];
+          if(!x){ x={k:'x-'+cat, name:cat, icon:it.icon, c:'#1a6b9a', tiles:[], anchor:idOf(mc)}; EXTRA.push(x); }
+          x.tiles.push(tile);
+        } else ch.tiles.push(tile);
       });
+    });
+  });
+  CH=CH.concat(EXTRA);
+
+  /* 3) 表示 */
+  function paintCards(){
+    $$('.mcard').forEach(function(c){
+      var a=c.querySelector('a'), b=c.querySelector('.mdone'); if(!a||!b) return;
+      var on=!!st[a.getAttribute('href')];
+      b.classList.toggle('on',on); b.textContent=on?CHECK_ON:CHECK_OFF;
+    });
+    var T=0,D=0;
+    $$('.mpanel').forEach(function(p){
+      var cs=p.querySelectorAll('.mcard'), d=0;
+      Array.prototype.forEach.call(cs,function(c){ if(st[c.querySelector('a').getAttribute('href')]) d++; });
       T+=cs.length; D+=d;
       p.querySelector('.mn').textContent=d+' / '+cs.length;
       p.querySelector('.mbar i').style.width=(cs.length?d/cs.length*100:0)+'%';
       p.classList.toggle('full',cs.length>0&&d===cs.length);
     });
-    document.getElementById('mallN').textContent=D+' / '+T;
-    document.getElementById('mallBar').style.width=(T?D/T*100:0)+'%';
+    var mn=$('#mallN'), mb=$('#mallBar');
+    if(mn) mn.textContent=D+' / '+T;
+    if(mb) mb.style.width=(T?D/T*100:0)+'%';
+  }
+  function paintHome(){
+    if(!home) return;
+    var T=0,D=0,html='';
+    CH.forEach(function(ch){
+      var ct=0,cd=0,body='';
+      ch.tiles.forEach(function(t){
+        var n=t.items.length, d=t.items.filter(function(it){return st[it.h];}).length;
+        ct+=n; cd+=d;
+        var cls='hp-card'+(n&&d===n?' full':'')+(n?'':' soon');
+        body+='<div class="'+cls+'" style="--c:'+ch.c+'"><div class="hp-uh"><span class="hp-ui">'+esc(t.icon)+'</span><b>'+esc(t.name)+'</b></div>';
+        body+='<span class="mbar"><i style="width:'+(n?d/n*100:0)+'%"></i></span>';
+        if(t.type==='item'){
+          var it=t.items[0], on=!!st[it.h];
+          body+='<div class="hp-um">'+(on?'学習済み':'まだ学習していません')+'</div><div class="hp-ub"><a href="'+esc(it.h)+'" target="_blank" data-last="'+esc(it.h)+'" data-name="'+esc(it.name)+'">▶ 学習する</a><button type="button" data-chk="'+esc(it.h)+'">'+(on?'✅ 学習済み':'☐ チェック')+'</button></div>';
+        } else if(n){
+          var nx=t.items.filter(function(it){return !st[it.h];})[0]||t.items[0];
+          body+='<div class="hp-um">'+d+' / '+n+' 学習済み</div><div class="hp-ub"><button type="button" data-go="'+t.anchor+'">📂 教材を見る</button><a href="'+esc(nx.h)+'" target="_blank" data-last="'+esc(nx.h)+'" data-name="'+esc(nx.name)+'" title="'+esc(nx.name)+'">▶ '+(d===n?'もう一度':'次の教材')+'</a></div>';
+        } else {
+          body+='<div class="hp-um">🚧 準備中</div><div class="hp-ub"><button type="button" disabled>もうしばらくお待ちください</button></div>';
+        }
+        body+='</div>';
+      });
+      T+=ct; D+=cd;
+      html+='<div class="hp-ch" style="--c:'+ch.c+'"><span class="cb"></span>'+ch.icon+' '+ch.name+' <small>'+ct+' 教材・'+cd+' / '+ct+' 学習済み'+(ch.note?'　｜　'+ch.note:'')+'</small></div><div class="hp-grid">'+body+'</div>';
+    });
+    $('#hpBody').innerHTML=html;
+    var pct=T?Math.round(D*100/T):0;
+    $('#hpPct').textContent=pct+'%';
+    $('#hpRing').style.strokeDashoffset=(301.6*(1-pct/100)).toFixed(1);
+    $('#hpHead').textContent=(T&&D===T)?'ぜんぶコンプリート！🎉':'こつこつ、でOK。';
+    $('#hpText').innerHTML=D?('全部で<b>'+T+'</b>個の教材のうち、<b>'+D+'</b>個の確認問題を学習しました。この調子でいきましょう。')
+      :('GAMBAの教材は全部で<b>'+T+'</b>個。気になる科目から、まず1つ選んでみましょう。');
+    var bt='';
+    if(last&&last.h) bt+='<a class="hp-btn main" href="'+esc(last.h)+'" target="_blank" data-last="'+esc(last.h)+'" data-name="'+esc(last.n)+'">▶ 前回の続き：'+esc(last.n)+'</a>';
+    else { var rv=CH[0]; if(rv.anchor) bt+='<button type="button" class="hp-btn main" data-go="'+rv.anchor+'">📚 中学の復習から始める</button>'; }
+    if(taisaku) bt+='<button type="button" class="hp-btn" data-go="sec-taisaku">🎯 共通テスト・入試対策</button>';
+    $('#hpBtns').innerHTML=bt;
+  }
+  function paint(){ paintCards(); paintHome(); }
+
+  /* 4) 操作 */
+  function toggle(h){ if(st[h]) delete st[h]; else st[h]=1; save(); paint(); }
+  function go(id){
+    var el=document.getElementById(id); if(!el) return;
+    el.scrollIntoView({behavior:'smooth',block:'start'});
+    el.classList.remove('hp-flash'); void el.offsetWidth; el.classList.add('hp-flash');
   }
   document.addEventListener('click',function(e){
-    var b=e.target.closest&&e.target.closest('.mdone'); if(!b) return;
-    var h=b.parentNode.querySelector('a').getAttribute('href');
-    if(st[h]) delete st[h]; else st[h]=1;
-    save(); paint();
+    var t=e.target.closest?e.target:null; if(!t) return;
+    var b=t.closest('.mdone');
+    if(b){ toggle(b.parentNode.querySelector('a').getAttribute('href')); return; }
+    var c=t.closest('[data-chk]'); if(c){ toggle(c.getAttribute('data-chk')); return; }
+    var g=t.closest('[data-go]'); if(g){ go(g.getAttribute('data-go')); return; }
+    var a=t.closest('[data-last], .container a.subject-card, .container a.review-card');
+    if(a&&!(taisaku&&taisaku.contains(a))&&!a.classList.contains('soon')){
+      var h=a.getAttribute('data-last')||a.getAttribute('href'), n=a.getAttribute('data-name');
+      if(!n){ var mc=a.closest('.mcard'); n=mc?info(mc).name:''; }
+      if(h&&n){ last={h:h,n:n}; saveLast(); setTimeout(paintHome,300); }
+    }
   });
+  var rb=$('#hpReset');
+  if(rb) rb.onclick=function(){
+    $('#hpRs').innerHTML='　本当にリセットしますか？ チェックの記録が消えます。 <button type="button" id="hpRs1">リセットする</button><button type="button" id="hpRs0" style="color:var(--muted)">やめる</button>';
+    $('#hpRs1').onclick=function(){ st={}; last=null; save(); saveLast(); $('#hpRs').innerHTML=''; paint(); };
+    $('#hpRs0').onclick=function(){ $('#hpRs').innerHTML=''; };
+  };
   paint();
 })();
 </script>
