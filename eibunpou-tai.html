@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>態マスター</title>
+<meta name="claude:search" content="英文法の態（受動態の基本形・助動詞や完了形・進行形の受動態・群動詞・by 以外の前置詞・感情の受動態など）を学ぶ学習アプリです。チェック表で12単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試問題70問とオリジナル演習72問に挑戦できます。1問ごとに正解・不正解と和訳・解説が表示され、間違えた問題だけの復習テスト、単語帳、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}
+.rank button,.rank .v{grid-column:1/-1}
+.rank .v{text-align:left;margin:-2px 0 0;color:var(--sub)}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>態マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"受動態の基本形",k:"be動詞＋過去分詞（〜される）。by〜は「だれによって」",d:["「〜される・〜された」という意味の文を<mark>受動態（受け身）</mark>といいます。形は<mark>be動詞＋過去分詞</mark>です。","ふつうの文（能動態）の目的語（〜を）を主語にして作ります。Tom wrote the letter. → <mark>The letter was written by Tom.</mark>（その手紙はトムによって書かれました）","be動詞で時制を表します。今のことは is / am / are、過去のことは was / were、未来のことは will be です。主語が1人（1つ）か2人（2つ）以上かにも気をつけましょう。","「だれによって」は by〜で表しますが、<mark>する人が「一般の人」「わからない」「言わなくてもわかる」ときは by〜を省きます</mark>。English is spoken in Canada. に by people はいりません。否定文は be の後に not、疑問文は be を主語の前に出します。"],x:[["The picture was painted by my father.","その絵は父によって描かれました。"],["English and French are spoken in Canada.","カナダでは英語とフランス語が話されています。"]],m:[["This room ( ) every day.",["is cleaned","cleans","is cleaning","cleaned"],"部屋は「そうじされる」側なので、be動詞＋過去分詞の is cleaned です。","この部屋は毎日そうじされます。"],["The telephone ( ) by Bell.",["was invented","invented","was inventing","has invented"],"電話は「発明された」側です。昔の出来事なので was invented です。","電話はベルによって発明されました。"],["We ( ) to the wedding.",["were not invited","did not invite","were not inviting","not invited"],"受動態の否定文は、be動詞の後に not を置きます。","私たちは結婚式に招かれませんでした。"],["( ) this pie baked by your brother?",["Was","Did","Has","Does"],"受動態の疑問文は、be動詞を主語の前に出します。","このパイは君の弟が焼いたのですか。"]]},
+{t:"助動詞つきの受動態",k:"can / must / should / will＋be＋過去分詞",d:["助動詞がある文を受動態にするときは、<mark>助動詞＋be＋過去分詞</mark>の形にします。助動詞の後ろは必ず原形なので、be になります。","This problem can be solved easily.（この問題は簡単に解かれることができる＝簡単に解ける）のように、日本語で「〜される」と言わなくても受動態になることがあります。","<mark>should kept や must kept は×</mark>です。助動詞のすぐ後に過去分詞を置くことはできません。正しくは should be kept です。","「〜されなければならなかった」は had to be＋過去分詞、「〜されるだろう」は will be＋過去分詞です。否定は助動詞の後に not（must not be used）を置きます。"],x:[["A lot of stars can be seen today.","今日はたくさんの星が見られます。"],["Traffic rules should be obeyed.","交通規則は守られるべきです。"]],m:[["This medicine should ( ) after meals.",["be taken","take","taken","be taking"],"助動詞 should の後は be＋過去分詞です。薬は「飲まれる」側です。","この薬は食後に飲むべきです。"],["The work must ( ) by tomorrow.",["be finished","finish","finished","finishing"],"must の後は原形の be、そして過去分詞 finished が続きます。","その仕事は明日までに終えられなければなりません。"],["You will ( ) by your father.",["be praised","praise","praised","praising"],"未来の受動態は will be＋過去分詞です。","君はお父さんにほめられるでしょう。"],["This room must not ( ) after five.",["be used","use","used","using"],"否定でも形は同じです。must not be＋過去分詞になります。","この部屋は5時以降は使ってはいけません。"]]},
+{t:"完了形の受動態",k:"have [has] been＋過去分詞（〜されてしまった／ずっと〜されている）",d:["現在完了の受動態は<mark>have [has] been＋過去分詞</mark>です。have＋過去分詞（完了形）と be＋過去分詞（受動態）を合体させた形です。","意味はふつうの現在完了と同じで、「〜されてしまった（完了・結果）」「ずっと〜されてきた（継続）」「〜されたことがある（経験）」を表します。","My bag has been stolen.（バッグが盗まれてしまった＝今もない）のように、<mark>今の状態につながっている</mark>ときに使います。","過去完了は had been＋過去分詞、未来完了は will have been＋過去分詞です。主語が複数なら have、3人称単数なら has を選びます。"],x:[["The work has already been finished.","その仕事はすでに終えられています。"],["The room had already been cleaned when I went there.","私が行ったとき、部屋はすでに掃除されていました。"]],m:[["My bag ( ). I have to call the police.",["has been stolen","has stolen","was stealing","has been stealing"],"バッグは「盗まれた」側で、今もない（結果）ので has been stolen です。","バッグが盗まれてしまいました。警察に電話しなければなりません。"],["My e-mail ( ) yet.",["hasn't been answered","hasn't answered","isn't answering","didn't answer"],"yet（まだ）は現在完了と使います。メールは「返事をされる」側なので hasn't been answered です。","私のメールにはまだ返事が来ていません。"],["This book ( ) by many people for years.",["has been read","has read","is reading","has been reading"],"for years（何年も）で継続を表します。本は「読まれる」側です。","この本は何年も多くの人に読まれてきました。"],["The new building will ( ) by March.",["have been built","be building","have built","been built"],"by March（3月までに）の完了は未来完了です。受動態なので will have been built になります。","新しいビルは3月までには建てられているでしょう。"]]},
+{t:"進行形の受動態",k:"be being＋過去分詞（〜されているところだ）",d:["進行形の受動態は<mark>be being＋過去分詞</mark>で、「（今）〜されているところだ」という意味です。","be＋〜ing（進行形）と be＋過去分詞（受動態）を合体させた形と考えましょう。This house is being built.（この家は建てられている最中です）","過去なら<mark>was [were] being＋過去分詞</mark>で「〜されているところだった」です。","we are followed は「（いつも）あとをつけられる」、<mark>we are being followed は「今あとをつけられている」</mark>。now や while があれば進行形の受動態を考えましょう。"],x:[["Her car is being repaired now.","彼女の車は今修理中です。"],["I couldn't enter the room because it was being used by someone.","だれかが使用中だったので、その部屋には入れませんでした。"]],m:[["A new bridge is ( ) over the river.",["being built","building","been built","be built"],"橋は「建てられる」側で、今進行中なので is being built です。","川に新しい橋が建設中です。"],["Those problems are ( ) now.",["being discussed","discussing","been discussed","discussed being"],"now があり、問題は「話し合われる」側なので are being discussed です。","それらの問題は今話し合われているところです。"],["While the meeting ( ), I was taking notes.",["was being held","was holding","has been held","held"],"while（〜している間）なので進行中のことです。会議は「開かれる」側なので was being held です。","会議が開かれている間、私はメモを取っていました。"],["The class is ( ) by Mr. Sato now.",["being taught","teaching","been teaching","taught being"],"クラスは「教えられる」側で now があるので is being taught です。","そのクラスは今、佐藤先生が教えているところです。"]]},
+{t:"第4文型（SVOO）の受動態",k:"give 型は to、buy 型は for。受動態は2通り",d:["give / send / teach / show などは「人に物を〜する」という形（SVOO）をとります。目的語が2つあるので、<mark>受動態が2通り</mark>作れます。","Ken gave me the watch. → <mark>I was given the watch by Ken.</mark>（人が主語）／<mark>The watch was given to me by Ken.</mark>（物が主語）","物を主語にするときは、人の前に<mark>to</mark>を置きます（give 型：give, send, teach, show, tell）。","buy / make / cook のような<mark>buy 型の動詞は、人の前に for</mark>を置きます。ふつうは物を主語にした受動態だけを作ります。Dinner was cooked for us by my father."],x:[["The watch was given to me by Ken.","その時計はケンが私にくれたものです。"],["Dinner was cooked for us by my father.","夕食は父が私たちに作ってくれました。"]],m:[["English is taught ( ) us by Ms. Tanaka.",["to","for","by","with"],"teach は give 型です。物が主語のときは、人の前に to を置きます。","英語は田中先生が私たちに教えてくれています。"],["This doll was made ( ) me by my classmate.",["for","to","by","of"],"make は buy 型なので、人の前に for を置きます。","この人形はクラスメートが私に作ってくれました。"],["I ( ) the watch by Ken.",["was given","gave","was giving","have given"],"人（I）が主語の受動態です。I was given the watch で「時計をもらった」となります。","私はその時計をケンからもらいました。"],["We ( ) English by Ms. Tanaka.",["are taught","teach","are teaching","taught"],"私たちは「教えられる」側なので are taught です。","私たちは田中先生に英語を教えていただいています。"]]},
+{t:"第5文型（SVOC）の受動態",k:"be called C／be made to do／be heard to do",d:["call / name / elect / make / keep などの SVOC の文は、O を主語にして<mark>C はそのまま後ろに残します</mark>。We call the rose the queen of flowers. → The rose is called the queen of flowers.","知覚動詞（see, hear）や使役動詞 make の後の原形は、受動態になると<mark>to不定詞</mark>に変わります。He heard the girl sing. → <mark>The girl was heard to sing by him.</mark>","force / allow / permit / tell など「人に〜させる・するように言う」の形は、<mark>be forced to do（〜させられる）</mark>、be allowed to do（〜を許される）、be told to do（〜するように言われる）になります。","leave＋O＋〜ing（O を〜のままにしておく）は be left 〜ing（〜のままにされる）になります。The wife was left standing in the rain.（妻は雨の中に立たされたままだった）"],x:[["The rose is called the queen of flowers.","バラは花の女王と呼ばれています。"],["The girl was heard to sing by him.","その少女は歌うのを彼に聞かれました。"]],m:[["What is this flower ( ) in English?",["called","calling","call","to call"],"What do you call 〜? の受動態は What is 〜 called? です。","この花は英語で何と呼ばれていますか。"],["He was made ( ) the work.",["to do","do","doing","done"],"make＋O＋原形の受動態は be made to do です。原形が to不定詞に変わります。","彼はその仕事をさせられました。"],["Mr. Hill was ( ) chair of the meeting.",["elected","electing","elect","to elect"],"They elected Mr. Hill chair. の受動態です。C（chair）はそのまま後ろに残ります。","ヒル氏は議長に選ばれました。"],["The gate was ( ) white.",["painted","painting","paint","to paint"],"paint＋O＋C（Oを白く塗る）の受動態です。white はそのまま残ります。","その門は白く塗られました。"]]},
+{t:"群動詞の受動態",k:"speak to / laugh at / take care of は前置詞ごと受動態に",d:["speak to（話しかける）、laugh at（笑う）、take care of（世話をする）のように、2語以上で1つの動詞の働きをするものを<mark>群動詞</mark>といいます。","群動詞を受動態にするときは、<mark>全部をひとまとまり</mark>として扱います。A stranger spoke to me. → <mark>I was spoken to by a stranger.</mark>","to や at などの<mark>前置詞を落とさないこと</mark>がいちばん大切です。was spoken to by のように、前置詞と by が並ぶ形になります。","よく出る群動詞：look at（見る）、look up to（尊敬する）、make fun of（からかう）、put off（延期する）、rely on（頼る）、hear from（便りがある）。"],x:[["I was spoken to by a stranger.","私は知らない人に話しかけられました。"],["The baseball game was put off until next Sunday.","野球の試合は次の日曜まで延期されました。"]],m:[["I was laughed ( ) by my sister.",["at","to","for","with"],"laugh at（〜を笑う）の受動態です。at を落とさずに was laughed at by とします。","私は姉に笑われました。"],["The puppy is taken care ( ) by my mother.",["of","to","with","for"],"take care of（〜の世話をする）の of を残します。","その子犬は私の母に世話されています。"],["The meeting was ( ) until next week.",["put off","put","putting off","off put"],"put off（延期する）がひとまとまりです。was put off で「延期された」となります。","会議は来週まで延期されました。"],["He is looked up ( ) by everyone.",["to","at","for","by"],"look up to（尊敬する）の受動態です。to を落とさないことがポイントです。","彼はみんなから尊敬されています。"]]},
+{t:"It is said that〜／S is said to〜",k:"「〜だそうだ」「〜と信じられている」の2通りの受動態",d:["They say that 〜（〜だそうだ・〜と言われている）は、受動態で2通りに言いかえられます。","① that 節を主語にして、形式主語 it を使う形：<mark>It is said that he is a genius.</mark>","② that 節の中の主語を文の主語にする形：<mark>He is said to be a genius.</mark>（that 節の動詞は to不定詞に変わります）","say のほか、think / believe / know / report も同じ形をとります。It is believed that 〜／S is believed to 〜、S is thought to be 〜（〜だと思われている）。"],x:[["It is said that he is a genius in soccer.","彼はサッカーの天才だそうです。"],["The number seven is believed to be lucky.","7という数は運がいいと信じられています。"]],m:[["( ) is said that Kate's father is an actor.",["It","That","This","He"],"that 節を後ろに回して、形式主語 It を使います。","ケイトのお父さんは俳優だそうです。"],["Kate's father is said ( ) an actor.",["to be","be","being","that he is"],"S is said to＋原形の形です。is said の後は to be です。","ケイトのお父さんは俳優だそうです。"],["The explorer is ( ) to be alive.",["believed","believing","believe","to believe"],"People believe that 〜 の受動態です。S is believed to be 〜 となります。","その探検家は生きていると信じられています。"],["The movie is ( ) to be very good.",["thought","thinking","to think","think"],"S is thought to be 〜「〜だと思われている」です。","その映画はとてもよいと思われています。"]]},
+{t:"by 以外の前置詞をとる受動態",k:"known to / for / by・covered with・made of / from・caught in",d:["受動態の後ろは by だけではありません。<mark>決まった前置詞と結びつく表現</mark>は、セットで覚えましょう。","be known <mark>to</mark>＋人（〜に知られている）、be known <mark>for</mark>＋理由（〜で有名だ）、be known <mark>by</mark>＋判断の基準（〜でわかる）、be known as（〜として知られている）。","be covered <mark>with</mark>（〜でおおわれている）、be filled with（〜で満たされている）、be crowded with（〜で混雑している）、be caught <mark>in</mark>（にわか雨・渋滞などに）あう。","be made <mark>of</mark>（見て材料がわかる）、be made <mark>from</mark>（見ても原料がわからない）、be made into（〜に作り変えられる）。"],x:[["His name is known to music lovers.","彼の名は音楽愛好家に知られています。"],["We were caught in a shower on our way home.","家に帰る途中、私たちはにわか雨にあいました。"]],m:[["The mountain is covered ( ) snow.",["with","by","of","in"],"be covered with〜「〜でおおわれている」です。","その山は雪でおおわれています。"],["This desk is made ( ) wood.",["of","from","into","by"],"見て材料（木）がわかるので be made of です。","この机は木でできています。"],["Butter is made ( ) milk.",["from","of","into","with"],"バターを見ても牛乳とはわからないので be made from です。","バターは牛乳から作られます。"],["Kyoto is known ( ) its old temples.",["for","to","by","with"],"有名な理由を表すときは be known for です。","京都は古いお寺で有名です。"]]},
+{t:"感情を表す受動態",k:"be surprised at / be pleased with / be interested in",d:["英語の surprise（驚かせる）、please（喜ばせる）、interest（興味を持たせる）は「〜させる」という意味の動詞です。","そのため「（人が）驚く・喜ぶ」は<mark>受動態</mark>で表します。The sound surprised me. → <mark>I was surprised at the sound.</mark>","感情の受動態は by ではなく、<mark>at / with / in / about</mark> などを使います。be surprised at、be pleased with、be interested in、be satisfied with、be disappointed with、be worried about。","人が主語なら過去分詞（interested）、物が主語なら〜ing（interesting）です。<mark>I'm interested in the story.／The story is interesting.</mark>"],x:[["I was surprised at the sound.","私はその音を聞いて驚きました。"],["My father is quite satisfied with my progress.","父は私の進歩にすっかり満足しています。"]],m:[["I'm very ( ) in history.",["interested","interesting","interest","to interest"],"人が主語で「興味がある」は be interested in です。","私は歴史にとても興味があります。"],["Bob was very pleased ( ) the present.",["with","at","to","of"],"be pleased with〜「〜が気に入る・〜を喜ぶ」です。","ボブはその贈り物をとても気に入りました。"],["We are worried ( ) his health.",["about","with","at","in"],"be worried about〜「〜を心配している」です。","私たちは彼の健康を心配しています。"],["Emily was ( ) with the result.",["disappointed","disappointing","disappoint","to disappoint"],"エミリー（人）が主語なので、過去分詞の disappointed です。","エミリーはその結果に失望しました。"]]},
+{t:"受動態で表す熟語",k:"be absorbed in／be based on／be supposed to／be injured",d:["日本語では「〜する」でも、英語では受動態で表す熟語がたくさんあります。<mark>be absorbed in（夢中になる）、be concerned about（心配している）、be convinced of（確信している）、be made up of（〜で構成されている）、be based on（〜に基づいている）</mark>。","けがや事故などの被害も受動態で表します。<mark>be injured（けがをする）</mark>、be wounded（戦争などで負傷する）、be killed（事故・戦争で死ぬ）、be delayed（遅れる）。","<mark>be supposed to do（〜することになっている）</mark>、be determined to do（〜する決心をしている）、be inclined to do（〜しがちだ）、be qualified for（〜の資格がある）も大切です。","「座る」は be seated、「生まれる」は be born、「（設備が）備わっている」は be furnished with です。seat（座らせる）、furnish（備え付ける）は他動詞なので、受動態にします。"],x:[["He was absorbed in a computer game.","彼はコンピュータゲームに夢中でした。"],["Few people were injured in the accident.","その事故でけがをした人はほとんどいませんでした。"]],m:[["This story is ( ) on facts.",["based","basing","base","basic"],"be based on〜「〜に基づいている」です。","この話は事実に基づいています。"],["The train was ( ) by heavy snow.",["delayed","delaying","delay","to delay"],"delay は「遅らせる」なので、電車が「遅れる」は was delayed です。","電車は大雪で遅れました。"],["Where am I ( ) to change trains?",["supposed","supposing","suppose","to suppose"],"be supposed to do「〜することになっている」です。","私はどこで電車を乗りかえることになっていますか。"],["She ( ) at the table.",["was seated","seated","was seating","seat"],"seat は「座らせる」という意味です。「座っていた」は was seated になります。","彼女はテーブルについていました。"]]},
+{t:"まぎらわしい動詞と状態の受動態",k:"found／founded・open／opened・sell well",d:["形が似ている動詞に注意しましょう。<mark>find - found - found（見つける）</mark>と<mark>found - founded - founded（創設する）</mark>。「その国は創設された」は was founded です。","open には「開ける（動詞）」と「開いている（形容詞）」があります。<mark>The door is open.（開いている＝状態）</mark>、The door is opened at 7:00.（7時に開けられる＝動作）。","同じ be＋過去分詞でも、「〜される（動作）」と「〜されている（状態）」があります。The shop was closed at seven.（7時に閉められた）／The shop was closed all day.（1日中閉まっていた）","能動態の形で受け身の意味になるものもあります。<mark>His books sell well.（よく売れる）</mark>、These shoes wash easily.（洗いやすい）。sell / cut / wash などに well / easily がつきます。"],x:[["A new school was founded.","新しい学校が創設されました。"],["The door is open now.","そのドアは今開いています。"]],m:[["The college ( ) in 1900.",["was founded","was found","found","founded"],"found（創設する）の受動態 was founded です。was found は「見つけられた」になってしまいます。","その大学は1900年に創設されました。"],["The shop has ( ) since nine.",["been open","opened","been opening","open"],"since nine（9時から）ずっと「開いている」状態なので has been open です。","その店は9時から開いています。"],["His books ( ) well.",["sell","are selling by","sold by","selling"],"sell well「よく売れる」は、能動態の形で受け身の意味を表します。","彼の本はよく売れます。"],["Tom and Jane got ( ) in August.",["married","marry","marrying","to marry"],"get married で「結婚する」。get＋過去分詞は「〜される・〜になる」という動作を表します。","トムとジェーンは8月に結婚しました。"]]}
+];
+const F=[
+{f:[["be動詞＋過去分詞","〜される／〜された"],["is / am / are＋過去分詞","（今）〜される"],["was / were＋過去分詞","〜された"],["by＋人","〜によって"],["Be＋S＋過去分詞〜?","〜されますか（疑問文）"]],n:"する人が一般の人・不明・言わなくてもわかるときは by〜を省く"},
+{f:[["助動詞＋be＋過去分詞","〜されうる／〜されるべき"],["can be＋過去分詞","〜されることができる（〜できる）"],["must [should] be＋過去分詞","〜されなければならない／〜されるべき"],["will be＋過去分詞","〜されるだろう"],["had to be＋過去分詞","〜されなければならなかった"]],n:"should kept ×／should be kept ○（助動詞の後は be）"},
+{f:[["have [has] been＋過去分詞","〜されてしまった／ずっと〜されている"],["had been＋過去分詞","（過去のその時までに）〜されていた"],["will have been＋過去分詞","（未来のその時までに）〜されているだろう"]],n:"has been stealing（盗んでいる）と has been stolen（盗まれた）をまちがえない"},
+{f:[["am / is / are being＋過去分詞","（今）〜されているところだ"],["was / were being＋過去分詞","〜されているところだった"],["be＋過去分詞（くらべよう）","（いつも）〜される"]],n:"being building ×／being built ○（being の後は過去分詞）"},
+{f:[["人＋be given＋物","（人が）物をもらう"],["物＋be given to＋人","（物が）人に与えられる"],["物＋be made [bought, cooked] for＋人","人のために作られる［買われる］"]],n:"give 型は to、buy 型は for（buy 型はふつう人を主語にしない）"},
+{f:[["be called＋C","Cと呼ばれる"],["be made to＋原形","〜させられる（原形→to不定詞）"],["be heard [seen] to＋原形","〜するのを聞かれる［見られる］"],["be forced [allowed, told] to＋原形","〜させられる／許される／言われる"],["be left＋〜ing","〜のままにされる"]],n:"知覚動詞・使役動詞の後の原形は、受動態では to不定詞になる"},
+{f:[["be spoken to by〜","〜に話しかけられる"],["be laughed at by〜","〜に笑われる"],["be taken care of by〜","〜に世話をされる"],["be looked up to by〜","〜に尊敬される"],["be made fun of by〜","〜にからかわれる"]],n:"前置詞を落とさない：was spoken by ×／was spoken to by ○"},
+{f:[["It is said that S＋V","SはVだそうだ"],["S is said to＋原形","Sは〜だそうだ"],["It is believed that〜","〜と信じられている"],["S is thought to be〜","Sは〜だと思われている"]],n:"S is said to＋原形（to を忘れない）"},
+{f:[["be known to＋人","〜に知られている"],["be known for＋理由","〜で有名だ"],["be known by＋基準","〜で判断される"],["be covered [filled] with","〜でおおわれている［満たされている］"],["be caught in","（にわか雨・渋滞に）あう"],["be made of / from","〜でできている（材料／原料）"]],n:"made of＝見て材料がわかる、made from＝見ても原料がわからない"},
+{f:[["be surprised at","〜に驚く"],["be pleased [satisfied] with","〜を喜ぶ［〜に満足する］"],["be interested in","〜に興味がある"],["be disappointed with [at]","〜に失望する"],["be worried about","〜を心配している"]],n:"人が主語＝interested、物が主語＝interesting"},
+{f:[["be absorbed in","〜に夢中になる"],["be concerned about","〜を心配している"],["be convinced of [that]","〜を確信している"],["be made up of","〜で構成されている"],["be based on","〜に基づいている"],["be supposed to＋原形","〜することになっている"],["be injured / be killed","けがをする／（事故・戦争で）死ぬ"]],n:"seat・injure・delay は「〜させる」の動詞 → 受動態で「座る・けがをする・遅れる」"},
+{f:[["find - found - found","見つける"],["found - founded - founded","創設する"],["be open（形容詞）","開いている（状態）"],["be opened","開けられる（動作）"],["sell well / wash easily","よく売れる／洗いやすい"],["get＋過去分詞","〜される・〜になる（動作）"]],n:"was found（見つけられた）と was founded（創設された）を区別する"}
+];
+const EXAM=[
+"主語が「される側」かどうかを見ぬいて be＋過去分詞を選ぶ基本問題がよく出ます。is / was の時制にも気をつけましょう。",
+"should kept → should be kept を見つける正誤問題や、書きかえで must be kept を答える問題がよく出ます。",
+"完了形の受動態 have been＋過去分詞を、進行形や能動態のひっかけの中から選ぶ問題が多いです。",
+"is being built や was being given のように、being の後ろに過去分詞がくる形を選ばせる問題がよく出ます。",
+"The photo was ( ) ( ) me.（given to）のような書きかえ問題で、to と for の区別がねらわれます。",
+"was heard to sing（to が必要）、was forced to quit、was left standing など、後ろの形を問う問題が出ます。",
+"spoken to by・laughed at・taken care of など、前置詞をぬいた選択肢がひっかけとしていちばんよく出ます。",
+"They say that 〜 を It is said that 〜 / S is said to 〜 に書きかえる問題が定番です。",
+"be known to / for / by の使い分けが特によく出ます。be caught in a shower の並べかえも定番です。",
+"interested と interesting の区別、be amazed at / be pleased with の前置詞がよく問われます。",
+"absorbed in・made up of・convinced of の並べかえと、injured / wounded、supposed / determined の選択がよく出ます。",
+"was founded（創設された）、has been open（開いている）など、形のよく似た語を選ぶ問題が出ます。"
+];
+const D={absorb:["吸収する（be absorbed in で「〜に夢中になる」）","アブゾーブ"],accident:["事故","アクシデント"],actor:["俳優","アクター"],adult:["大人","アダルト"],alive:["生きている","アライヴ"],allow:["許す（be allowed to で「〜を許される」）","アラウ"],amaze:["びっくりさせる","アメイズ"],answer:["答える・返事をする","アンサー"],astronomy:["天文学","アストロノミー"],aunt:["おば","アント"],bake:["（パンなどを）焼く","ベイク"],base:["基礎を置く（be based on で「〜に基づいている」）","ベイス"],beach:["浜辺・砂浜","ビーチ"],beauty:["美しさ","ビューティ"],believe:["信じる","ビリーヴ"],bench:["ベンチ","ベンチ"],born:["生まれた（be born で「生まれる」）","ボーン"],bridge:["橋","ブリッジ"],broadcast:["放送する（過去分詞も broadcast）","ブロードキャスト"],build:["建てる（build-built-built）","ビルド"],carry:["運ぶ","キャリー"],catch:["つかまえる（be caught in で「（雨などに）あう」）","キャッチ"],chair:["いす・議長","チェア"],choose:["選ぶ（choose-chose-chosen）","チューズ"],clean:["そうじする・清潔な","クリーン"],close:["閉める","クローズ"],committee:["委員会","コミッティ"],company:["仲間・会社","カンパニー"],compose:["作曲する","コンポウズ"],concern:["心配させる（be concerned about で「〜を心配している」）","コンサーン"],confuse:["困惑させる","コンフューズ"],convince:["確信させる（be convinced of で「〜を確信している」）","コンヴィンス"],cook:["料理する","クック"],cover:["おおう（be covered with で「〜でおおわれている」）","カヴァー"],crowd:["群衆・混雑させる（be crowded with で「〜で混雑している」）","クラウド"],defeat:["負かす（be defeated で「負ける」）","ディフィート"],delay:["遅らせる（be delayed で「遅れる」）","ディレイ"],deliver:["配達する","デリヴァー"],determine:["決心させる（be determined to で「〜する決心をしている」）","ディターミン"],diminish:["減少する","ディミニッシュ"],disappoint:["失望させる","ディサポイント"],discuss:["話し合う","ディスカス"],dirt:["泥・ほこり","ダート"],elect:["（選挙で）選ぶ","イレクト"],emergency:["緊急","イマージェンシー"],exhibit:["展示する","イグジビット"],experience:["経験","イクスピアリエンス"],explanation:["説明・弁明","エクスプラネイション"],explorer:["探検家","エクスプロウラー"],fill:["満たす（be filled with で「〜でいっぱいだ」）","フィル"],fluency:["流ちょうさ","フルーエンシー"],follow:["あとをついて行く","フォロウ"],force:["強制する（be forced to で「〜させられる」）","フォース"],found:["創設する（found-founded-founded）／find の過去・過去分詞","ファウンド"],founded:["創設された（found の過去・過去分詞）","ファウンディッド"],furnish:["（家具・設備を）備え付ける","ファーニッシュ"],genius:["天才","ジーニアス"],grape:["ぶどう","グレイプ"],health:["健康","ヘルス"],hear:["聞く・聞こえる（hear-heard-heard）","ヒア"],hero:["英雄","ヒーロー"],hold:["（会を）開く（hold-held-held）","ホウルド"],hurt:["傷つける（get hurt で「けがをする」）","ハート"],humor:["ユーモア","ヒューマー"],inclined:["〜したい気がする（be inclined to で「〜しがちだ」）","インクラインド"],injure:["けがをさせる（be injured で「けがをする」）","インジャー"],innocence:["無実","イノセンス"],instruction:["指示","インストラクション"],interest:["興味を持たせる・興味","インタレスト"],invent:["発明する","インヴェント"],invite:["招待する","インヴァイト"],involve:["巻き込む","インヴォルヴ"],kill:["殺す（be killed で「（事故・戦争で）死ぬ」）","キル"],known:["知られている（know の過去分詞）","ノウン"],laugh:["笑う（laugh at で「〜を笑う」）","ラフ"],marry:["結婚する（be married to で「〜と結婚している」）","マリー"],media:["マスコミ・メディア","ミーディア"],medicine:["薬","メディスン"],member:["一員・メンバー","メンバー"],mushroom:["キノコ","マッシュルーム"],naughty:["いたずらな","ノーティ"],nation:["国家・国","ネイション"],notice:["掲示・お知らせ","ノウティス"],novel:["小説","ノヴェル"],nurse:["看護師","ナース"],obey:["従う・守る","オベイ"],paint:["（ペンキを）塗る・（絵を）描く","ペイント"],parcel:["小包","パーセル"],participate:["参加する","パーティシペイト"],permit:["許可する","パーミット"],please:["喜ばせる（be pleased with で「〜を喜ぶ」）","プリーズ"],poisonous:["有毒な","ポイズナス"],politician:["政治家","ポリティシャン"],post:["掲示する・地位","ポウスト"],praise:["ほめる","プレイズ"],prepare:["用意する","プリペア"],presentation:["発表・プレゼンテーション","プレゼンテイション"],progress:["進歩","プログレス"],public:["公の・公表された","パブリック"],puppy:["子犬","パピー"],puzzle:["パズル","パズル"],qualify:["資格を与える（be qualified for で「〜の資格がある」）","クオリファイ"],quit:["（仕事などを）やめる","クウィット"],refrigerator:["冷蔵庫","リフリジレイター"],rely:["頼る（rely on 〜）","リライ"],repair:["修理する","リペア"],resign:["辞職する","リザイン"],respect:["尊敬する","リスペクト"],restaurant:["レストラン","レストラン"],rule:["規則","ルール"],satisfy:["満足させる（be satisfied with で「〜に満足している」）","サティスファイ"],scold:["叱る","スコウルド"],seat:["座らせる（be seated で「座っている」）","シート"],sell:["売る・売れる（sell well で「よく売れる」）","セル"],shock:["ショックを与える","ショック"],shower:["にわか雨","シャワー"],shuttle:["（スペース）シャトル","シャトル"],slave:["奴隷","スレイヴ"],slightly:["わずかに","スライトリー"],snowfall:["降雪","スノウフォール"],solve:["解く","ソルヴ"],sour:["すっぱい","サワー"],speak:["話す（speak-spoke-spoken）","スピーク"],stranger:["見知らぬ人","ストレインジャー"],steal:["盗む（steal-stole-stolen）","スティール"],supply:["供給","サプライ"],suppose:["思う（be supposed to で「〜することになっている」）","サポウズ"],surprise:["驚かせる","サプライズ"],tear:["涙","ティア"],temperature:["温度","テンパラチャー"],temple:["寺","テンプル"],thief:["どろぼう","シーフ"],traditionally:["伝統的に","トラディショナリー"],traffic:["交通","トラフィック"],typhoon:["台風","タイフーン"],unless:["〜しない限り","アンレス"],unlock:["かぎを開ける","アンロック"],value:["価値観・価値","ヴァリュー"],wallet:["さいふ","ウォレット"],wedding:["結婚式","ウェディング"],wound:["（武器で）傷つける","ウーンド"],worry:["心配させる・心配する","ワリー"],write:["書く（write-wrote-written）","ライト"]};
+const IRR={built:"build",chosen:"choose",chose:"choose",heard:"hear",held:"hold",spoken:"speak",spoke:"speak",stolen:"steal",stole:"steal",written:"write",wrote:"write",caught:"catch",known:"known",found:"found",founded:"founded",born:"born",hurt:"hurt",quit:"quit",broadcast:"broadcast",tears:"tear",values:"value",slaves:"slave",grapes:"grape",beaches:"beach",nurses:"nurse",members:"member",instructions:"instruction",rules:"rule",temples:"temple",married:"marry",worried:"worry",satisfied:"satisfy",qualified:"qualify",relied:"rely",carried:"carry",carrying:"carry"};
+const SRC={N:"ネクステージ",E:"英文法問題",U:"UPGRADE"};
+const R=[
+["北海学園大","N","“This temple is beautiful. How old is it?” “It ( ) in 1343.”",["was built","built","was building","build"],"basic","主語の It（＝この寺）は「建てられた」側なので受動態です。だれが建てたかは不明なので by〜は省かれています。","「この寺院は美しいですね。建てられてからどのくらいたつのですか」「1343年に建てられました」"],
+["九州産大","N","The music at the dance was very loud and ( ) from far away.",["could be heard","can hear","can have heard","could be hearing"],"aux","音楽は「聞かれる」側なので受動態です。助動詞があるときは助動詞＋be＋過去分詞。過去の話なので could be heard です。","ダンスパーティーの音楽はとても大きくて、遠くからでも聞こえました。"],
+["駿河台大（4択に改題）","N","The temperature in the refrigerator ( ) low so that the food there will not go bad.",["should be kept","should kept","should keep","should be keeping"],"aux","元は正誤問題（should kept の誤りを直す）。温度は「保たれる」側なので受動態。助動詞の後は be＋過去分詞で should be kept です。同じ問題が「英文法問題」にもあり、1問にまとめました。","冷蔵庫の中の温度は、中の食べ物が腐らないように、低く保たれなければなりません。"],
+["京都産大","N","I have to find a policeman as soon as possible because my bag ( ).",["has been stolen","has been stealing","has stolen","was being stolen"],"perf","バッグは「盗まれた」側で、今もない（結果）ので完了形の受動態 has been stolen です。was being stolen（盗まれつつあった）では意味が通りません。","私のバッグが盗まれたので、できるだけ早く警官を見つけなければなりません。"],
+["松山大","N","While the presentation ( ) the teachers were taking notes.",["was being given","has been given","was giving","gave"],"prog","while（〜している間）なので進行中のことです。発表は「行われる」側なので、進行形の受動態 was being given です。","プレゼンテーションが行われている間、先生たちはメモを取り続けていました。"],
+["千葉工大","N","On his way home, Taro was ( ) a stranger.",["spoken to by","spoken at","spoken by","spoken with by"],"phr","A spoke to B（AがBに話しかけた）の受動態は B was spoken to by A。speak to をひとまとまりにして、to を落とさないことがポイントです。同じ問題が「英文法問題」にもあり、1問にまとめました。","家に帰る途中、タロウは見知らぬ人に話しかけられました。"],
+["北海学園大","N","彼はアラスカへ行ったまま、連絡がありません。 He has never [ ] Alaska.","O","phr","hear from A（Aから便りがある）の受動態 be heard from を、完了形 has been heard from にした形です。「だれから」は言わないので by〜は省きます。","彼はアラスカへ行ったまま、連絡がありません。",["been","heard","from","since","he","left","for"]],
+["東京経済大","N","To tell the truth, I'm not much ( ) in your story.",["interested","interest","interesting","interestingly"],"emo","be interested in A「Aに興味がある」。主語が人（I）なので過去分詞 interested です。","実を言うと、ぼくは君の話にあまり興味がないんだ。"],
+["東洋大","N","彼女は帰宅の途中でにわか雨にあった。 She was caught [ ] home.","O","prep","be caught in A「A（雨や渋滞など）にあう」。on one's way home で「家に帰る途中で」です。","彼女は帰宅の途中でにわか雨にあいました。",["in","a","shower","on","her","way"]],
+["京都産業大","E","Traditionally, the Japanese language ( ) from top to bottom and from right to left.",["was written","is writing","is wrote","was writing"],"basic","日本語は「書かれる」側なので受動態です。is wrote のように be動詞と過去形を並べる形はありません。","伝統的には、日本語は上から下へ、そして右から左へと書かれていました。"],
+["駿河台大（4択に改題）","E","Two players from the Dodgers ( ) to participate in the All-Star game.",["have been chosen","has been chosen","has chosen","have chosen"],"perf","選手は「選ばれた」側なので完了形の受動態です。主語は Two players（複数）なので has ではなく have been chosen です。","オールスターゲームに参加するのに、ドジャースから2人の選手が選ばれました。"],
+["青山学院大","E","There is somebody walking behind us. I think we are ( ).",["being followed","following","being following","followed"],"prog","「今、あとをつけられている」なので進行形の受動態 are being followed です。we are followed だと「いつもつけられる」の意味になります。","私たちの後ろを歩いている人がいます。私たちはあとをつけられているのだと思います。"],
+["東海大","E","The train ( ) a heavy snowfall.",["was delayed by","delayed by","has delayed for","was delaying for"],"idiom","delay は「遅らせる」という他動詞です。「電車が遅れた」は「遅らせられた」と考えて was delayed にします。","その電車は大雪で遅れました。"],
+["旭川大（4択に改題）","E","Many animals in the forest ( ) the fire last year.",["were killed in","killed in","were killed by","killed"],"idiom","事故や災害で「死ぬ」は be killed で表します。「火事で」は in the fire です。","昨年、森の多くの動物がその火事で死にました。"],
+["東洋大（4択に改題）","E","The African nation of Liberia ( ) by freed slaves from the United States.",["was founded","were found","was found","founded"],"verb","found - founded - founded（創設する）の受動態 was founded です。find（見つける）の過去分詞 found とまちがえないようにしましょう。主語は nation（単数）です。","アフリカの国リベリアは、アメリカ合衆国から解放された奴隷によって創設されました。"],
+["センター試験","E","“Is that Italian restaurant new?” “No, I think ( ) for more than a year now.”",["it has been open","it is open","it is opened","it was open"],"verb","open は「開いている」という形容詞としても使います。for more than a year now（もう1年以上）の継続なので、現在完了の it has been open です。","「あのイタリアンレストランは新しいのですか」「いいえ、開店してもう1年以上になると思います」"],
+["名古屋学院大","E","I hope this book will ( ) read by college students.",["be","have","have to","being"],"aux","本は「読まれる」側なので will be＋過去分詞です。read は過去分詞も read です。","この本が大学生に読まれることを望みます。"],
+["東海大","E","The notice ( ) posted on the board almost for 2 weeks now.",["has been","has had","had had","had been"],"perf","for 2 weeks now（今で2週間）の継続なので、現在完了の受動態 has been posted です。","その掲示は、今でほぼ2週間掲示板にはられています。"],
+["大阪産業大","E","Look at the bridge over there which is now ( ) built.",["being","been","be","was"],"prog","now（今）があり、橋は「建てられている」最中なので、進行形の受動態 is being built です。","あそこにある、今建設中の橋を見てごらん。"],
+["東京成徳大（4択に改題）","E","This broken cup cannot ( ).",["be repaired","be repairing","repair","have repaired"],"aux","カップは「修理される」側なので、助動詞＋be＋過去分詞の cannot be repaired です。","この割れたカップは修理できません。"],
+["帝京大","E","Some of the milk turned sour before it reached the hospital and ( ) away.",["had to be thrown","must throw","must be thrown","had to throw"],"aux","牛乳は「捨てられる」側。過去のことなので must ではなく had to を使い、had to be thrown になります。","病院に着く前に牛乳の一部がすっぱくなり、捨てなければなりませんでした。"],
+["日本工大（4択に改題）","E","彼は特別の食事を用意してもらうことになるでしょう。 He will ( ) prepared a special meal.",["be","eat","cook","have"],"aux","prepare＋人＋物（人に物を用意する）の受動態です。He が主語で「用意してもらう」なので will be prepared です。","彼は特別の食事を用意してもらうことになるでしょう。"],
+["県立新潟女子短大（4択に改題）","E","He gave me the photo. = The photo was ( ) ( ) me.",["given - to","given - for","giving - to","gave - to"],"svoo","元は書き込み問題。give は give 型の動詞なので、物を主語にした受動態では人の前に to を置きます。","彼は私にその写真をくれました。＝その写真は私に与えられました。"],
+["南山大","E","“Have you seen the new movie?” “It is ( ) to be very good.”",["thought","to think","thinking","going to think"],"say","S is thought to be 〜「Sは〜だと思われている」。They think that it is very good. の受動態です。","「新しい映画を見ましたか」「とてもよいと思われていますよ」"],
+["東洋大（4択に改題）","E","The angry wife was left ( ) in the rain while her husband tried to unlock the door.",["standing","stand","stood","to stand"],"svoc","leave＋O＋〜ing（Oを〜のままにしておく）の受動態は be left 〜ing です。","夫がドアのかぎを開けようとしている間、怒った妻は雨の中で立たされたままでした。"],
+["南山大","E","Sally ( ) to quit her job.",["was forced","forced","is forcing","has forced"],"svoc","force＋人＋to do（人に〜することを強いる）の受動態 be forced to do「〜させられる」です。","サリーは仕事を辞めさせられました。"],
+["城西大（4択に改題）","E","She was ( ) by those naughty boys. She was wearing a funny-looking hat.",["laughed at","laughed","laughed for","laughing at"],"phr","laugh at（〜を笑う）の受動態は be laughed at です。at を落とさないことがポイントです。","彼女はあのいたずらな男の子たちに笑われました。おかしな帽子をかぶっていたのです。"],
+["千葉商大","E","The boy's face is covered ( ) dirt.",["with","at","by","of"],"prep","be covered with A「Aでおおわれている」です。","その少年の顔は泥だらけです。"],
+["東京経大","E","He is known ( ) all the people around here.",["to","at","for","with"],"prep","「（人）に知られている」は be known to＋人です。","彼はこのあたりのすべての人に知られています。"],
+["日本文理大","E","Grapes are made into wine, so wine is made ( ) grapes.",["from","by","of","with"],"prep","ワインを見てもぶどうとはわからない（材料の形が変わる）ので be made from です。made into は「〜に作り変えられる」です。","ぶどうはワインに作り変えられるので、ワインはぶどうから作られています。"],
+["宮崎産業経営大（4択に改題）","E","She was pleased ( ) his present.",["with","by","for","to"],"emo","be pleased with A「Aを喜ぶ・気に入る」です。感情の受動態は by 以外の前置詞をとります。","彼女は彼のプレゼントを喜びました。"],
+["南山大","E","I was ( ) by my teacher's instructions.",["confused","confusing","to confuse","a confusion"],"emo","confuse は「困惑させる」という動詞です。「私が困惑した」は受動態 was confused になります。","私は先生の指示にとまどいました。"],
+["日本工大","E","People speak English here. = English is ( ) here.",["spoken","speak","spoke","speaking"],"basic","English を主語にした受動態は is＋過去分詞 spoken です。People（一般の人）が主語なので by people は省きます。","ここでは英語が話されています。"],
+["久留米大","E","私はその小説に夢中になってしまって、彼女に電話するのを忘れた。 I was [ ] and forgot to call her.","O","idiom","be absorbed in A「Aに夢中になる」。in の後ろは動名詞 reading the novel です。","私はその小説に夢中になってしまって、彼女に電話するのを忘れました。",["absorbed","in","reading","the novel"]],
+["足利工大","E","彼は日本の将来を心配している。 He is [ ].","O","idiom","be concerned about A「Aを心配している」。「日本の将来」は the future of Japan です。","彼は日本の将来を心配しています。",["concerned","about","the","future","of","Japan"]],
+["拓殖大","E","その委員会は7人で構成されている。 [ ].","O","idiom","be made up of A「Aで構成されている」です。","その委員会は7人で構成されています。",["The committee","is","made","up","of","seven","members"]],
+["東京電機大","E","私たちはみな、彼の無実を確信している。 [ ] his innocence.","O","idiom","be convinced of A「Aを確信している」。all は be動詞の後に置いて We are all 〜 とします。","私たちはみな、彼の無実を確信しています。",["We","are","all","convinced","of"]],
+["松山大（4択に改題）","E","He ( ) that I was part of the problem.",["was convinced","convinced","was convinced of","convincing"],"idiom","be convinced that S＋V「SがVだと確信している」。that 節の前に of は置きません。","彼は私がその問題の原因の一部だと確信していました。"],
+["東邦大","E","This book is ( ) on his experience in Rome.",["based","basic","base","basing"],"idiom","be based on A「Aに基づいている」です。","この本はローマでの彼の経験に基づいています。"],
+["南山大","E","Each room in the hotel ( ) with air conditioning, two beds, and a private bathroom.",["is furnished","furnish","furnishes","is furnishing"],"idiom","furnish は「（設備を）備え付ける」という他動詞です。部屋は「備え付けられている」ので be furnished with A です。","そのホテルの各部屋には、エアコン、ベッド2つ、専用のバスルームが備わっています。"],
+["駿河台大（4択に改題）","E","Fortunately, my sister was only slightly ( ) in the car accident.",["injured","suffered","wounded","hurting"],"idiom","事故でけがをするのは be injured です。be wounded は戦争などで武器によって負傷するときに使います。","幸いにも、私の姉［妹］はその自動車事故で軽いけがをしただけでした。"],
+["松山大（4択に改題）","E","I want to be a high school teacher. Unfortunately, I'm not ( ) for teaching.",["qualified","guaranteed","proved","prepared by"],"idiom","be qualified for A「Aの資格がある」。qualify は「資格を与える」という他動詞です。","私は高校の先生になりたいのですが、残念ながら教える資格がありません。"],
+["松山大","E","She ( ) the table.",["was seated at","seat at","seated at","was seated"],"idiom","seat は「座らせる」という他動詞なので、「座っている」は be seated です。「テーブルに」は at the table です。","彼女はテーブルについていました。"],
+["東京電機大（4択に改題）","E","This emergency door must ( ) at all times.",["be kept unlocked","keep unlocked","have kept unlocked","be keeping unlocked"],"aux","ドアは「（かぎを開けたままに）保たれる」側です。助動詞の後は be＋過去分詞で must be kept unlocked です。","この非常口は常にかぎをかけないでおかなければなりません。"],
+["実践女子大","E","Where should I change trains? = Where am I ( ) to change trains?",["supposed","allowed","desired","thought"],"idiom","be supposed to do「〜することになっている」。should（〜すべき）とほぼ同じ意味になります。","どこで電車を乗りかえればいいですか。"],
+["早大（4択に改題）","E","She is firmly ( ) to own a store of her own.",["determined","supposed","going","inclined"],"idiom","be determined to do「〜する決心をしている」。firmly（固く）とよく合います。","彼女は自分の店を持とうと固く決心しています。"],
+["松山大","E","I'm ( ) to fall asleep when I study English.",["inclined","feeling","liking","granted"],"idiom","be inclined to do「〜しがちだ・〜する傾向がある」です。","私は英語を勉強すると眠くなりがちです。"],
+["桜美林大（4択に改題）","E","The politician's manner was ( ) the media.",["made fun of by","making fun of by","made fun by","made fun of"],"phr","make fun of（〜をからかう）の受動態は be made fun of です。of と by の両方が必要です。","その政治家の態度はメディアにからかわれました。"],
+["武蔵大","E","Jill was amazed ( ) Taro's fluency in English.",["at","against","for","in"],"emo","be amazed at A「Aにびっくりする」。be surprised at と同じ形です。","ジルはタロウの英語の流ちょうさに驚きました。"],
+["東京国際大","E","彼は社長の座を降りなければならなかった。 He [ ] president.","O","svoc","be forced to do「〜させられる」。resign one's post as president で「社長の座を降りる」です。","彼は社長の座を降りなければなりませんでした。",["was","forced","to","resign","his post","as"]],
+["センター試験","E","6歳以下の子どもは、大人といっしょでなければプールを使えない。 Children of six [ ] they are with an adult.","O","svoc","permit＋人＋to do（人が〜するのを許す）の受動態 be permitted to do です。of six and under で「6歳以下の」、unless は「〜しない限り」です。","6歳以下の子どもは、大人といっしょでなければプールを使うことは許されていません。",["and under","are not permitted","to use","the swimming pool","unless"]],
+["神奈川工科大","E","野茂は日本の英雄として尊敬されている。 Nomo is [ ].","O","phr","look up to A as B「AをBとして尊敬する」の受動態 be looked up to as B です。to を落とさないようにしましょう。","野茂は日本の英雄として尊敬されています。",["looked","up","to","as","the hero","of","Japan"]],
+["立命館大","E","トニーは友人の間でとてもユーモアのセンスがあることで知られている。 Among his friends Tony is [ ].","O","prep","be known for A「Aで知られている」。for は有名な理由を表します。","トニーは友人の間で、とてもユーモアのセンスがあることで知られています。",["known","for","his","great","sense","of","humor"]],
+["城西大（4択に改題）","E","When will they make the news public? = When will the news be ( ) public?",["made","making","make","to make"],"svoc","元は書き込み問題。make＋O＋C（OをCにする）の受動態です。C の public はそのまま後ろに残ります。","彼らはいつそのニュースを公表するのですか。"],
+["東邦大（4択に改題）","E","What do you call this flower in English? = What ( ) this flower ( ) in English?",["is - called","does - call","is - calling","was - call"],"svoc","元は書き込み問題。call＋O＋C の受動態で、What is this flower called? となります。","この花は英語で何と呼ばれていますか。"],
+["北海学園大（4択に改題）","E","They were carrying the chairs out into the garden. = The chairs were ( ) ( ) out into the garden.",["being - carried","been - carried","being - carrying","to be - carried"],"prog","元は書き込み問題。過去進行形の受動態 were being＋過去分詞です。","いすは庭に運び出されているところでした。"],
+["獨協大（4択に改題）","E","その報告書は委員会が用意しているところだ。 The report is ( ) prepared ( ) the committee.",["being - by","been - by","being - for","be - with"],"prog","元は書き込み問題。「用意されているところ」なので進行形の受動態 is being prepared、「委員会によって」は by the committee です。","その報告書は委員会が用意しているところです。"],
+["中央大（4択に改題）","E","このデータは信頼できない。 These data cannot ( ).",["be relied on","be relied","rely on","relied on"],"phr","元は書き込み問題（rely を使う）。rely on（〜に頼る）の受動態で、助動詞の後なので be relied on です。on を落とさないことがポイントです。","このデータは信頼できません。"],
+["明星大（4択に改題）","U","The jumbo jet carried the space shuttle. = The space shuttle ( ) the jumbo jet.",["was carried by","carried by","was carrying","is carried with"],"basic","元は書き込み問題。the space shuttle を主語にした受動態です。過去の文なので was carried by になります。","スペースシャトルはジャンボジェットによって輸送されました。"],
+["京都学園大（4択に改題）","U","Every driver must keep the traffic rules. = The traffic rules ( ) by every driver.",["must be kept","must keep","must kept","must be keeping"],"aux","元は書き込み問題（センター試験にも出題）。助動詞を含む文の受動態は、助動詞＋be＋過去分詞です。","交通規則はすべての運転者によって守られなければなりません。"],
+["慶応大","U","A railway bridge is ( ) over the river.",["being built","having built","being building","building"],"prog","They are building a bridge. の受動態です。進行形の受動態は be being＋過去分詞になります。","川に鉄道の橋をかける工事が行われているところです。"],
+["明治大","U","Much has ( ) about American values.",["been written","written","being written","been writing"],"perf","They have written much about 〜 の受動態です。完了形の受動態は have been＋過去分詞。much は「多くのこと」という名詞です。","アメリカ人の価値観については、今までに多くのことが書かれてきました。"],
+["日本大","U","The girl was heard ( ) by him.",["to sing","sang","sung","to be sung"],"svoc","He heard the girl sing. の受動態です。知覚動詞の後の原形は、受動態では to不定詞になります。","その少女は歌うのを彼に聞かれました。"],
+["獨協大","U","The girl was ( ) John.",["looked at by","looked by","looked at","looked"],"phr","look at（〜を見る）を1つの動詞として扱います。at と by の両方が必要です。","その少女はジョンに見られました。"],
+["東京家政大","U","赤ちゃんの世話は看護師がいたします。 The baby will [ ].","O","phr","take care of A（Aの世話をする）を1つの動詞として扱い、will be taken care of by〜 とします。","赤ちゃんの世話は看護師がいたします。",["be","taken","care","of","by","nurses"]],
+["城西大（4択に改題）","U","My aunt took good care of me during my stay in Hokkaido. = Good care ( ) me by my aunt during my stay in Hokkaido.",["was taken of","was taken","took of","was taking of"],"phr","元は書き込み問題。take good care of A では、good care を主語にした受動態も作れます。of を落とさないようにしましょう。","北海道滞在中、おばは私の世話を十分にしてくれました。"],
+["中央大","U","We were ( ) a shower on the way.",["caught in","caught","caught at","caught with"],"prep","be caught in A「A（にわか雨など）にあう」です。","私たちは途中でにわか雨にあいました。"],
+["流通科学大","U","His name is known ( ) everyone in our town.",["to","for","with","by"],"prep","「（人）に知られている」は be known to＋人です。","彼の名前は私たちの町のみんなに知られています。"],
+["千葉商科大","U","Our city is known ( ) its beauty all over the world.",["for","by","in","to"],"prep","be known for A「Aのことで知られている」。for は有名な理由を表します。","私たちの市はその美しさで世界中に知られています。"],
+["関西学院大","U","A man is known ( ) the company he keeps.",["by","to","for","as"],"prep","be known by A「Aによって判断される」。by は判断の基準を表します。be known as A は「Aとして知られている」です。","付き合う仲間を見れば、その人の人柄がわかる。（ことわざ）"]
+];
+const O=[
+["These toys ( ) in China.",["are made","make","are making","made"],"basic","おもちゃは「作られる」側なので are made です。They make these toys in China. の受動態で、They（一般の人）は省きます。","これらのおもちゃは中国で作られています。"],
+["Mr. Brown ( ) by a lot of students.",["is respected","respects","is respecting","respected"],"basic","ブラウン先生は「尊敬される」側なので is respected です。","ブラウン先生はたくさんの生徒たちに尊敬されています。"],
+["A red light ( ) in the distance.",["was seen","saw","was seeing","sees"],"basic","光は「見られた」側です。We saw a red light. の受動態で、We は省けます。","遠くに赤い光が見えました。"],
+["When ( ) Ken's computer broken?",["was","did","has","is it"],"basic","疑問詞のある受動態の疑問文は「疑問詞＋be＋主語＋過去分詞」です。","ケンのコンピュータはいつ壊されたのですか。"],
+["A lot of things ( ) by Thomas Edison.",["were invented","invented","was invented","were inventing"],"basic","主語 A lot of things は複数なので were invented です。","トーマス・エジソンによってたくさんのものが発明されました。"],
+["Why ( ) scolded by your parents?",["were you","did you","you were","have you been being"],"basic","受動態の疑問文は be動詞を主語の前に出します。","なぜ君はご両親に叱られたの。"],
+["Where can the mushroom ( )?",["be found","find","found","be finding"],"aux","助動詞がある疑問文の受動態は「疑問詞＋助動詞＋主語＋be＋過去分詞」です。","そのキノコはどこで見つけられますか。"],
+["Should the job ( ) today?",["be finished","finish","finished","be finishing"],"aux","Should＋主語＋be＋過去分詞〜? の形です。","その仕事は今日終えられるべきですか。"],
+["The puzzle won't ( ) easily.",["be solved","solve","solved","be solving"],"aux","won't（＝will not）の後は be＋過去分詞です。","そのパズルは簡単には解けないでしょう。"],
+["Your teeth must ( ) clean.",["be kept","keep","kept","be keeping"],"aux","You must keep your teeth clean. の受動態です。助動詞の後は be＋過去分詞になります。","歯は清潔にしておかなければなりません。"],
+["What should ( ) to save the earth?",["be done","do","done","doing"],"aux","What が主語の受動態です。should の後は be＋過去分詞の be done です。","地球を守るために、何がなされるべきでしょうか。"],
+["Will the program ( ) again?",["be broadcast","broadcast","broadcasting","been broadcast"],"aux","Will＋主語＋be＋過去分詞〜? の形です。broadcast の過去分詞は broadcast です。","その番組は再放送されるでしょうか。"],
+["The car keys ( ) yet.",["haven't been found","haven't found","aren't finding","didn't find"],"perf","yet（まだ）は現在完了と使います。鍵は「見つけられる」側なので haven't been found です。","車の鍵はまだ見つかっていません。"],
+["( ) the work been finished yet?",["Has","Is","Did","Was"],"perf","完了形の受動態の疑問文は Has＋主語＋been＋過去分詞〜? です。","その仕事はもう終えられましたか。"],
+["The parcel will ( ) delivered to him by Monday.",["have been","be being","have","been"],"perf","by Monday（月曜までに）の完了は未来完了です。受動態なので will have been delivered です。","その小包は月曜までには彼に配達されているでしょう。"],
+["His wallet must ( ) stolen.",["have been","be being","has been","had been"],"perf","「盗まれたにちがいない」は must have been＋過去分詞です。助動詞の後は has ではなく have です。","彼のさいふは盗まれたにちがいありません。"],
+["Don't sit on the bench. It's just ( ) painted.",["been","being","be","to be"],"perf","It's は It has の短縮形です。has just been painted で「ちょうどペンキが塗られたところ」です。","そのベンチに座らないで。ペンキを塗ったばかりです。"],
+["The news should have ( ) reported earlier.",["been","being","be","to be"],"perf","should have been＋過去分詞で「〜されるべきだったのに」です。","そのニュースはもっと早く報道されるべきでした。"],
+["Her car is ( ) repaired now.",["being","been","be","to be"],"prog","now があるので進行形の受動態 is being repaired です。","彼女の車は今修理中です。"],
+["Eric's photos are now ( ) exhibited in that hall.",["being","been","be","having"],"prog","now（今）なので進行形の受動態 are being exhibited です。","エリックの写真は今あのホールで展示されています。"],
+["Dinner was ( ) served by two waiters.",["being","been","be","to be"],"prog","過去進行形の受動態 was being served「出されているところだった」です。","夕食は2人のウェイターによって給仕されていました。"],
+["My bicycle was being ( ) away.",["carried","carrying","carry","to carry"],"prog","being の後ろは過去分詞です。was being carried away で「撤去されているところだった」です。","私の自転車は撤去されているところでした。"],
+["The wall was being ( ) by the students.",["painted","painting","paint","to paint"],"prog","was being＋過去分詞で「塗られているところだった」という進行中の動作です。","その壁は生徒によって塗られているところでした。"],
+["( ) those problems being discussed now?",["Are","Do","Have","Were they"],"prog","進行形の受動態の疑問文は Are＋主語＋being＋過去分詞〜? です。","それらの問題は今話し合われているところですか。"],
+["The card was sent ( ) him by Meg.",["to","for","by","with"],"svoo","send は give 型です。物が主語のときは人の前に to を置きます。","そのカードはメグから彼に送られました。"],
+["We ( ) a box of apples by our uncle.",["were sent","sent","were sending","have sent"],"svoo","人（We）が主語の受動態です。were sent で「送られた」になります。","おじが私たちにリンゴを1箱送ってくれました。"],
+["The camera was bought ( ) me by Ted.",["for","to","by","with"],"svoo","buy は buy 型なので、人の前に for を置きます。","そのカメラはテッドが私に買ってくれたものです。"],
+["He ( ) the card by Meg.",["was sent","sent","was sending","has sent"],"svoo","人（He）を主語にした受動態です。He was sent the card で「カードを送られた」です。","彼はメグからカードを送られました。"],
+["Dinner was cooked ( ) us by my father.",["for","to","of","with"],"svoo","cook は buy 型なので for を使います。","夕食は父が私たちに作ってくれました。"],
+["The story was told ( ) the children by their grandmother.",["to","for","of","by"],"svoo","tell は give 型なので、人の前に to を置きます。","その話は祖母から子どもたちに語られました。"],
+["He was ( ) to wait for an hour.",["made","making","make","to make"],"svoc","make＋人＋原形の受動態 be made to do「〜させられる」です。","彼は1時間待たされました。"],
+["He is ( ) to run every day.",["told","telling","tell","said"],"svoc","tell＋人＋to do の受動態 be told to do「〜するように言われる」です。","彼は毎日走るように言われています。"],
+["The baby was seen ( ) by everyone.",["to smile","smile","smiled","smiling to"],"svoc","see＋O＋原形の受動態では、原形が to不定詞に変わります。","その赤ちゃんがほほえむのをみんなが見ました。"],
+["What is this flower called ( ) French?",["in","by","with","to"],"svoc","「フランス語で」は in French です。What is this flower called? の形を覚えましょう。","この花はフランス語で何と呼ばれていますか。"],
+["Children ( ) not allowed to swim here.",["are","do","have","were being"],"svoc","allow＋人＋to do の受動態 be allowed to do「〜を許される」です。","子どもはここで泳ぐことを許されていません。"],
+["She was kept ( ) for a long time.",["waiting","wait","waited","to waiting"],"svoc","keep＋O＋〜ing（Oを〜させておく）の受動態 be kept 〜ing です。","彼女は長い間待たされました。"],
+["Reiko was spoken ( ) by a girl on the bus.",["to","at","with","for"],"phr","speak to の受動態 be spoken to です。to を落としません。","レイコはバスでひとりの女の子に話しかけられました。"],
+["I was often made fun ( ) by Hiroki.",["of","at","to","for"],"phr","make fun of（〜をからかう）の受動態 be made fun of です。","私はよくヒロキにからかわれました。"],
+["The thief was lost sight ( ) in the crowd.",["of","to","at","with"],"phr","lose sight of（〜を見失う）の受動態です。of を落とさないようにしましょう。","どろぼうは人ごみの中に姿を消しました。"],
+["My sister and I were brought ( ) by our grandparents.",["up","on","to","off"],"phr","bring up（育てる）の受動態 be brought up です。","姉と私は祖父母に育てられました。"],
+["Tomatoes were thought ( ) as poisonous in those days.",["of","to","at","by"],"phr","think of A as B（AをBとみなす）の受動態 A is thought of as B です。","当時、トマトは有毒だと考えられていました。"],
+["Tom is often taken ( ) his brother.",["for","to","of","by"],"phr","take A for B（AをBとまちがえる）の受動態 A is taken for B です。","トムはよく兄とまちがえられます。"],
+["It is ( ) that a typhoon is coming to Japan.",["said","saying","say","to say"],"say","They say that 〜 の受動態 It is said that 〜「〜だそうだ」です。","台風が日本に近づいているそうです。"],
+["That man is said ( ) a famous painter.",["to be","be","being","that he is"],"say","S is said to be 〜「Sは〜だそうだ」です。","あの男性は有名な画家だと言われています。"],
+["( ) is believed that the explorer is alive.",["It","That","He","This"],"say","形式主語の It を使い、It is believed that 〜 とします。","その探検家は生きていると信じられています。"],
+["He is said ( ) a genius in soccer.",["to be","is","being","be"],"say","They say that he is 〜 → He is said to be 〜 です。","彼はサッカーの天才だそうです。"],
+["It is ( ) that the supply of natural gas is diminishing.",["said","told","spoken","talked"],"say","It is said that 〜「〜と言われている」の形をとるのは say です。","天然ガスの供給は減少していると言われています。"],
+["The singer is well known ( ) young people.",["to","for","by","with"],"prep","be known to＋人「〜に知られている」です。well は known の前に置きます。","その歌手は若い人たちによく知られています。"],
+["Her eyes were filled ( ) tears.",["with","by","of","in"],"prep","be filled with A「Aでいっぱいである」です。","彼女の目は涙でいっぱいでした。"],
+["The island is known ( ) its beautiful beaches.",["for","to","by","with"],"prep","有名な理由は be known for です。","その島は美しい砂浜で知られています。"],
+["Our ship was caught ( ) a storm on the way.",["in","by","with","at"],"prep","be caught in A「A（嵐など）にあう」です。","私たちの船は途中で嵐にあいました。"],
+["This station is crowded ( ) skiers in winter.",["with","by","of","to"],"prep","be crowded with A「Aで混雑している」です。","冬にはこの駅はスキーヤーで混雑します。"],
+["The fields were covered all over ( ) flowers.",["with","by","of","in"],"prep","be covered with A「Aでおおわれている」です。","野原は一面花でおおわれていました。"],
+["Milk is made ( ) butter.",["into","from","of","with"],"prep","A is made into B「AはBに作り変えられる」です。","牛乳はバターに作り変えられます。"],
+["The children were shocked ( ) the sight.",["at","with","in","to"],"emo","be shocked at A「Aにショックを受ける」です。","子どもたちはその光景にショックを受けました。"],
+["I am not satisfied ( ) his explanation.",["with","at","in","to"],"emo","be satisfied with A「Aに満足している」です。","私は彼の弁明に満足していません。"],
+["The boy was greatly pleased ( ) the new model plane.",["with","at","by","of"],"emo","be pleased with A「Aを喜ぶ」です。","その少年は新しい模型飛行機をとても喜びました。"],
+["Paul is interested ( ) astronomy.",["in","at","with","about"],"emo","be interested in A「Aに興味がある」です。","ポールは天文学に興味があります。"],
+["The game was very ( ). We were all excited.",["exciting","excited","excite","to excite"],"emo","主語が物（試合）なら〜ing の exciting（わくわくさせる）です。人が主語なら excited です。","その試合はとてもわくわくするものでした。私たちはみんな興奮しました。"],
+["They were satisfied ( ) their new house.",["with","at","in","about"],"emo","be satisfied with A「Aに満足している」です。","彼らは新しい家に満足していました。"],
+["I was born ( ) the U.S.A.",["in","on","at","by"],"idiom","be born（生まれる）は受動態の形です。国の前は in です。","私はアメリカ合衆国で生まれました。"],
+["Nobody got ( ) in the fire.",["hurt","hurting","hurts","to hurt"],"idiom","get hurt「けがをする」。get＋過去分詞で「〜される」という動作を表します。","その火事ではけが人は出ませんでした。"],
+["Japan was ( ) by Brazil with a score of 4-1.",["defeated","defeating","defeat","to defeat"],"idiom","be defeated「負ける」。defeat は「負かす」という他動詞です。","日本は4対1でブラジルに負けました。"],
+["Please remain ( ) until the ride comes to a complete stop.",["seated","seating","seat","to seat"],"idiom","seat は「座らせる」なので「座っている」は seated です。remain seated で「座ったままでいる」です。","乗り物が完全に停止するまで座っていてください。"],
+["Lucy is married ( ) a famous artist.",["to","with","by","for"],"idiom","be married to A「Aと結婚している」。with ではなく to です。","ルーシーは有名な画家と結婚しています。"],
+["I got ( ) in the accident.",["involved","involving","involve","to involve"],"idiom","get involved in A「Aに巻き込まれる」です。","私はその事故に巻き込まれました。"],
+["These shoes ( ) easily.",["wash","are washed by","washing","is washed"],"verb","wash easily「洗いやすい」は能動態の形で受け身の意味を表します。","このくつは洗いやすいです。"],
+["This meat doesn't ( ) easily.",["cut","be cut","cutting","cuts"],"verb","cut easily「簡単に切れる」。doesn't の後なので原形 cut です。","この肉はなかなか切れません。"],
+["We will ( ) a school.",["found","find","founded","be found"],"verb","found（創設する）の原形です。found - founded - founded と活用します。","私たちは学校を創設するつもりです。"],
+["The shop ( ) closed all day yesterday.",["was","has","did","had"],"verb","was closed all day で「1日中閉まっていた」という状態を表します。","その店は昨日1日中閉まっていました。"],
+["The door ( ) at 7:00 every morning.",["is opened","opens by","is open by","opened"],"verb","「7時に開けられる」という動作なので is opened です。is open は「開いている」状態です。","そのドアは毎朝7時に開けられます。"],
+["Cheese ( ) easily with a knife.",["cuts","is cutting","cut","cutting"],"verb","cut easily で「簡単に切れる」。主語は Cheese（単数）なので cuts です。","チーズはナイフで簡単に切れます。"]
+];
+const P={basic:["受動態の基本形（be＋過去分詞・by〜）",0],aux:["助動詞つきの受動態（should be kept）",1],perf:["完了形の受動態（have been＋過去分詞）",2],prog:["進行形の受動態（be being＋過去分詞）",3],svoo:["第4文型の受動態（give 型 to／buy 型 for）",4],svoc:["第5文型の受動態（be made to do／be called C）",5],phr:["群動詞の受動態（spoken to by／laughed at）",6],say:["It is said that／S is said to",7],prep:["by 以外の前置詞（known to / for / by・caught in）",8],emo:["感情の受動態（interested in／pleased with）",9],idiom:["受動態の熟語（absorbed in／supposed to／injured）",10],verb:["まぎらわしい動詞と状態（founded／open／sell well）",11]};
+
+
+
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,"")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],src:SRC[r[1]],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="tai-master-v1";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>態（受動態） 文法チェック表</h2><p class="lead">入試問題に入る前に、12の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="態の文法まとめ"><div class="mhead"><h2>態の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","態の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}<span class="tag" style="margin-left:8px;font-weight:400">出典：${esc(it.src)}</span></div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名は、先生の問題集（ネクステージ・英文法問題・UPGRADE）に掲載されている出題大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">先生の問題集（ネクステージ・英文法問題・UPGRADE）に載っている大学入試問題です。同じ問題は1問にまとめました。1問ごとに正解・和訳・解説が出ます。群動詞の受動態や by 以外の前置詞など大切なポイントは、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">先生の問題集に載っている大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
