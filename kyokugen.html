@@ -544,7 +544,7 @@ const MODES={
 seq(el){
   const S=[['\\frac{1}{n}',n=>1/n,0,'0 に収束'],['\\frac{n+1}{n}',n=>(n+1)/n,1,'1 に収束'],['\\frac{(-1)^n}{n}',n=>Math.pow(-1,n)/n,0,'0 に収束（上下しながら）'],['\\sqrt{n}',n=>Math.sqrt(n),null,'∞ に発散'],['(-1)^n',n=>Math.pow(-1,n),null,'振動']];
   el.innerHTML=HTML('数列のようすを見てみよう','数列をえらび、n を大きくしていきましょう。',btns(S.map(s=>K('a_n='+s[0])),'b')+'<br>n の最大 <input type="range" class="r" min="5" max="60" value="10">');
-  let k=0;const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
+  let k=0;const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
   function draw(){const N=+r.value,f=S[k][1];let v=[];for(let i=1;i<=N;i++)v.push(f(i));
     let lo=Math.min(0,...v),hi=Math.max(1.2,...v);const pad=(hi-lo)*0.12;const p=Plot([-1,N+2],[lo-pad,hi+pad]);p.ax();
     if(S[k][2]!==null){p.line(-1,S[k][2],N+2,S[k][2]);}
@@ -554,7 +554,7 @@ seq(el){
 // r^n
 rn(el){
   el.innerHTML=HTML('rⁿ はどうなる？','r を動かして、rⁿ（n=1,2,3,…）の点のようすを見ましょう。','r = <input type="range" class="r" min="-150" max="150" value="50"> <b class="rv"></b>');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
   function draw(){const q=+r.value/100;rv.textContent=q;const p=Plot([-1,22],[-3,3]);p.ax();p.line(-1,1,22,1,'#ddd',1);p.line(-1,-1,22,-1,'#ddd',1);
     for(let n=1;n<=20;n++){const y=Math.pow(q,n);if(Math.abs(y)<=3)p.dot(n,y,'#1565c0',3);}
     svg.innerHTML=p.out();let t;
@@ -564,7 +564,7 @@ rn(el){
 // 無限等比級数
 geo(el){
   el.innerHTML=HTML('無限等比級数の部分和','初項 1、公比 r の部分和 Sₙ＝1＋r＋r²＋…＋rⁿ⁻¹ を見ます。','r = <input type="range" class="r" min="-120" max="120" value="50"> <b class="rv"></b>');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
   function draw(){const q=+r.value/100;rv.textContent=q;let S=0,v=[];for(let n=1;n<=20;n++){S+=Math.pow(q,n-1);v.push(S);}
     const p=Plot([-1,22],[-2,6]);p.ax();if(Math.abs(q)<1)p.line(-1,1/(1-q),22,1/(1-q));
     v.forEach((y,i)=>{if(y>=-2&&y<=6)p.dot(i+1,y,'#2e7d32',3);});svg.innerHTML=p.out();
@@ -573,7 +573,7 @@ geo(el){
 // x→a の極限（穴あきのグラフ）
 near(el){
   el.innerHTML=HTML('x を 2 に近づけると？','f(x)＝(x²−4)/(x−2) は x＝2 では計算できません（0/0）。でも 2 の近くの値は計算できます。','x と 2 の差 <input type="range" class="r" min="0" max="100" value="80"> <button class="sd on" data-i="0">右から</button><button class="sd" data-i="1">左から</button>');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');let side=1;
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');let side=1;
   function draw(){const d=Math.pow(10,-(100-(+r.value))/25)*1;const xx=2+side*d;const p=Plot([-1,5],[-1,7]);p.grid(1);p.ax();
     p.curve(t=>t+2,-1,5);p.dot(2,4,'#1565c0',4.5,true);p.dot(xx,xx+2,'#c62828',4);p.line(xx,0,xx,xx+2,'#c62828');p.line(-1,4,5,4,'#aaa');svg.innerHTML=p.out();
     info.innerHTML=KK(`$x=${R(xx,6)}$ のとき $f(x)=\\dfrac{x^2-4}{x-2}=${R(xx+2,6)}$<br>約分すると $f(x)=x+2$（$x\\neq2$）。$x\\to2$ で <span class="lm-res">4</span> に近づきます。`);}
@@ -582,7 +582,7 @@ near(el){
 // sin x / x
 sin(el){
   el.innerHTML=HTML('sin x ＜ x ＜ tan x を見よう','角 x（ラジアン）を小さくすると、sin x / x はどうなるでしょう。','x = <input type="range" class="r" min="2" max="140" value="80"> <b class="rv"></b>');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
   function draw(){const a=+r.value/100;rv.textContent=a.toFixed(2);const p=Plot([-0.3,1.6],[-0.25,1.18]);p.ax();
     const ox=p.sx(0),oy=p.sy(0),U=p.sx(1)-p.sx(0);
     p.raw(`<path d="M${ox},${oy} L${ox+U},${oy} A${U},${U} 0 0 0 ${ox+U*Math.cos(a)},${oy-U*Math.sin(a)} Z" fill="#fff3e0" stroke="#e65100"/>`);
@@ -595,7 +595,7 @@ sin(el){
 // はさみうち（x sin 1/x）
 sq(el){
   el.innerHTML=HTML('はさみうちの原理','y＝x sin(1/x) は、y＝|x| と y＝−|x| の間をはげしく上下します。拡大してみましょう。','拡大 <input type="range" class="r" min="0" max="100" value="0">');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
   function draw(){const z=Math.pow(10,-(+r.value)/40);const p=Plot([-z,z],[-z*0.75,z*0.75]);p.ax();
     p.curve(t=>Math.abs(t),-z,z,'#c62828',1.5);p.curve(t=>-Math.abs(t),-z,z,'#c62828',1.5);p.curve(t=>t*Math.sin(1/t),-z,z,'#1565c0',1.6,1600);svg.innerHTML=p.out();
     info.innerHTML=KK(`表示のはば：$-${R(z,5)}\\le x\\le ${R(z,5)}$<br>$-|x|\\le x\\sin\\dfrac1x\\le|x|$ で、両側が $0$ に近づくので、まん中も <span class="lm-res">0</span> に近づきます。`);}
@@ -603,7 +603,7 @@ sq(el){
 // 片側極限
 side(el){
   el.innerHTML=HTML('右側極限と左側極限','f(x)＝(x²＋x)/|x| のグラフで、点を 0 に右・左から近づけましょう。','近さ <input type="range" class="r" min="0" max="100" value="40">');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r');
   function draw(){const d=2*Math.pow(10,-(+r.value)/35);const p=Plot([-3,3],[-3.5,3.5]);p.grid(1);p.ax();
     p.curve(t=>t+1,0.001,3);p.curve(t=>-t-1,-3,-0.001);p.dot(0,1,'#1565c0',4,true);p.dot(0,-1,'#1565c0',4,true);
     p.dot(d,d+1,'#c62828',4);p.dot(-d,d-1,'#2e7d32',4);svg.innerHTML=p.out();
@@ -612,7 +612,7 @@ side(el){
 // xⁿ の極限で表される関数
 xn(el){
   el.innerHTML=HTML('xⁿ をふくむ関数','gₙ(x)＝x²ⁿ/(1＋x²ⁿ) のグラフは、n を大きくすると階段の形に近づきます。','n = <input type="range" class="r" min="1" max="40" value="1"> <b class="rv"></b>');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),r=el.querySelector('.r'),rv=el.querySelector('.rv');
   function draw(){const n=+r.value;rv.textContent=n;const p=Plot([-2.5,2.5],[-0.3,1.3]);p.ax();p.line(-2.5,1,2.5,1,'#ddd',1);
     p.curve(t=>{const u=Math.pow(t*t,n);return u/(1+u);},-2.5,2.5);p.line(-1,-0.3,-1,1.3,'#aaa',1);p.line(1,-0.3,1,1.3,'#aaa',1);svg.innerHTML=p.out();
     info.innerHTML=KK(`$n\\to\\infty$ では $|x|<1$ で $0$，$|x|>1$ で $1$，$x=\\pm1$ で $\\dfrac12$ になり、$x=\\pm1$ で<span class="lm-res">とぶ（不連続）</span>ことがわかります。`);}
@@ -620,7 +620,7 @@ xn(el){
 // 中間値の定理
 ivt(el){
   el.innerHTML=HTML('中間値の定理','f(x)＝x³−3x²＋3。区間 a≦x≦b の両はしの符号を調べましょう。','a = <input type="range" class="a" min="-20" max="40" value="20"> b = <input type="range" class="b" min="-20" max="40" value="30">');
-  const svg=el.querySelector('svg'),info=el.querySelector('.lm-info'),A=el.querySelector('.a'),B=el.querySelector('.b');
+  const svg=el.querySelector('svg.lm-svg'),info=el.querySelector('.lm-info'),A=el.querySelector('.a'),B=el.querySelector('.b');
   const f=t=>t*t*t-3*t*t+3;
   function draw(){let a=+A.value/10,b=+B.value/10;if(a>b){const c=a;a=b;b=c;}const p=Plot([-2,4],[-5,6]);p.grid(1);p.ax();p.curve(f,-2,4);
     p.line(a,-5,a,6,'#888',1);p.line(b,-5,b,6,'#888',1);p.dot(a,f(a),f(a)<0?'#c62828':'#2e7d32',4);p.dot(b,f(b),f(b)<0?'#c62828':'#2e7d32',4);svg.innerHTML=p.out();
