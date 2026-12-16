@@ -84,7 +84,7 @@ let st=JSON.parse(localStorage.getItem(KEY)||'{}'); // id -> 'ok'(①できた�
 const MK={ok:'①',unsure:'②',again:'③'}, ML={ok:'① できた・計算ミス',unsure:'② 少し不安',again:'③ もう一度'};
 let F={sec:'すべて',rank:'すべて',book:'すべて',mark:'すべて'};
 const BOOKS=['キートレーニング','ベーシックスタイル','文型数学'];
-const RN={A:'A 基礎',B:'B 標準',C:'C 難問'};
+const RN={A:'A 基本',B:'B 標準',C:'C 応用発展'};
 function save(){localStorage.setItem(KEY,JSON.stringify(st));prog();}
 function prog(){const ok=DATA.filter(p=>st[p.id]==='ok').length;
  document.getElementById('pbar').style.width=(100*ok/DATA.length)+'%';
