@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>動名詞マスター</title>
+<meta name="claude:search" content="英文法の動名詞（主語・補語・目的語、前置詞＋動名詞、not 〜ing、意味上の主語、完了動名詞 having done、being done、need 〜ing、動名詞だけ・不定詞だけをとる動詞、remember／forget／stop の使い分け、look forward to 〜ing などの to＋動名詞、have difficulty (in) 〜ing、It is no use 〜ing、There is no 〜ing、feel like・be worth などの慣用表現）を学ぶ学習アプリです。チェック表で14単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試問題112問とオリジナル演習99問に挑戦できます。1問ごとに正解・不正解と和訳・解説が表示され、間違えた問題だけの復習テスト、単語帳、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}
+.rank button,.rank .v{grid-column:1/-1}
+.rank .v{text-align:left;margin:-2px 0 0;color:var(--sub)}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>動名詞マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"動名詞の基本（主語・補語・目的語）",k:"動詞の原形＋ing で「〜すること」。主語・補語・目的語になる",d:["<mark>動詞の原形＋ing</mark> の形で「<mark>〜すること</mark>」という意味を表すものを<mark>動名詞</mark>といいます。動詞の性質を持ったまま、名詞の働きをします。I enjoyed <mark>playing</mark> tennis.（私はテニスをすることを楽しんだ）","名詞と同じように、文の<mark>主語</mark>になります。<mark>Skipping breakfast</mark> is bad for your health.（朝食を抜くことは健康に悪い）主語の動名詞は1つのこととして考えるので、動詞は <mark>is</mark>（単数）です。","be 動詞の後ろで<mark>補語</mark>にもなります。My hobby is <mark>playing</mark> the guitar.（私の趣味はギターを弾くことです）また、enjoy・finish などの動詞の<mark>目的語</mark>にもなります。Have you finished <mark>reading</mark> the paper?","不定詞の to〜 にも「〜すること」の意味がありますが、不定詞は「<mark>これから</mark>〜すること」、動名詞は「<mark>すでに・ふだん</mark>〜していること」というイメージのちがいがあります。I want <mark>to play</mark> tennis.（これからしたい）／I enjoy <mark>playing</mark> tennis.（いつもしていることを楽しむ）"],x:[["Taking care of their parents is one of the duties of children.","親の面倒をみることは、子どもの義務の一つです。"],["My hobby is playing the guitar.","私の趣味はギターを弾くことです。"]],m:[["( ) breakfast is bad for your health.",["Skipping","Skip","Skipped","Skips"],"文の主語になるのは名詞の働きをする形です。動詞に ing を付けた動名詞 Skipping で「抜くこと」。","朝食を抜くことは健康に悪いです。"],["My favorite pastime is ( ) movies.",["watching","watched","watch","watches"],"is の後ろで「見ること」という補語になる動名詞 watching です。","私の大好きな気晴らしは映画を見ることです。"],["Have you finished ( ) today's paper?",["reading","to read","read","to reading"],"finish（終える）の目的語は動名詞です。finish to read とは言いません。","今日の新聞を読み終わりましたか。"],["Collecting stamps ( ) interesting.",["is","are","be","were"],"動名詞の主語 Collecting stamps は「切手を集めること」という1つのことなので、単数あつかいで is です。","切手を集めることはおもしろいです。"]]},
+{t:"前置詞の後ろは動名詞",k:"前置詞（of／in／at／for／without／by など）＋〜ing。前置詞の後ろに to〜 は置けない",d:["<mark>前置詞</mark>（of, in, at, for, about, without, by, after, before など）の後ろには名詞がきます。動詞を置きたいときは、<mark>動名詞</mark>にして名詞の形にします。Brush your teeth before <mark>going</mark> to bed.（寝る前に歯をみがきなさい）","不定詞にも「〜すること」の意味がありますが、<mark>不定詞は前置詞の後ろに置けません</mark>。by to do や without to eat は×です。入試ではここが一番よくねらわれます。","<mark>by 〜ing</mark>（〜することによって）、<mark>without 〜ing</mark>（〜しないで）、<mark>after／before 〜ing</mark>（〜した後で／〜する前に）、<mark>besides 〜ing</mark>（〜するうえに）はまとめて覚えましょう。","be good at 〜ing（〜するのが得意だ）、be interested in 〜ing（〜することに興味がある）、be fond of 〜ing（〜するのが好きだ）、be afraid of 〜ing（〜するのをこわがる）、be tired of 〜ing（〜するのにうんざりしている）など、<mark>be＋形容詞＋前置詞＋〜ing</mark> の形も大切です。"],x:[["You can improve your health by doing more exercise.","もっと運動することによって、健康を増進することができます。"],["Yuji is good at speaking English.","ユウジは英語を話すのが得意です。"]],m:[["You can't live very long without ( ).",["eating","to eat","eat","eaten"],"without は前置詞なので、後ろは動名詞の eating です。without to eat は×。","食べなければ、あまり長くは生きられません。"],["Kate had lunch after ( ) a shower.",["taking","took","take","to take"],"after は前置詞なので、後ろの動詞は動名詞 taking にします。","ケイトはシャワーを浴びた後で昼食をとりました。"],["Aya is interested in ( ) a horse.",["riding","to ride","ride","rode"],"be interested in の in は前置詞です。後ろは動名詞の riding。","アヤは乗馬に興味をもっています。"],["Don't be afraid of ( ) mistakes.",["making","to making","make","made"],"be afraid of 〜ing で「〜するのをこわがる」。of の後ろは動名詞です。","間違えるのをこわがってはいけません。"]]},
+{t:"動名詞の否定（not 〜ing）",k:"not［never］＋〜ing で「〜しないこと」。not は動名詞の直前",d:["「〜しないこと」は、動名詞の<mark>直前に not［never］</mark>を置いて <mark>not 〜ing</mark> とします。Excuse me for <mark>not coming</mark> on time.（時間どおりに来なくてごめんなさい）","not の位置がよく問われます。<mark>coming not</mark> や <mark>doing not go</mark> は×です。「not は動名詞の前」と覚えましょう。","I regret <mark>going</mark> to the party.（パーティーに行ったことを後悔している）と I regret <mark>not going</mark> to the party.（パーティーに行かなかったことを後悔している）を比べると、not の働きがよくわかります。","意味上の主語（→単元4）がある場合は、<mark>意味上の主語＋not＋〜ing</mark> の順です。In the event of <mark>Jim not coming</mark>, …（ジムが来ない場合には…）"],x:[["Excuse me for not coming on time.","時間どおりに来なくてごめんなさい。"],["I regret not going to the party.","私はパーティーに行かなかったことを後悔しています。"]],m:[["I apologize for ( ) sooner.",["not coming","coming not","not to come","didn't come"],"for は前置詞なので動名詞。否定は not を動名詞の直前に置いて not coming です。","もっと早く来なかったことをおわびします。"],["We talked about ( ) on a trip this summer.",["not going","going not","not to go","doing not go"],"「行かないこと」は not going。about の後ろなので不定詞は使えません。","私たちは今年の夏は旅行に出かけないことを話し合いました。"],["He is proud of ( ) been late for school.",["never having","having never not","never to have","having not never"],"never も not と同じく、動名詞（having been）の直前に置きます。","彼は一度も学校に遅刻したことがないのを誇りにしています。"],["She is afraid of ( ) new friends.",["not making","making not","not make","to not make"],"be afraid of の後ろは動名詞。否定は not making です。","彼女は新しい友達ができないのではないかと心配しています。"]]},
+{t:"動名詞の意味上の主語",k:"所有格［目的格］＋〜ing で「（人）が〜すること」",d:["動名詞の動作をする人が文の主語と<mark>ちがう</mark>ときは、その人を動名詞の<mark>直前</mark>に置きます。これを<mark>意味上の主語</mark>といいます。","形は<mark>所有格（my, his, Tom's）</mark>が基本ですが、話し言葉では<mark>目的格（me, him, Tom）</mark>もよく使います。Ann is proud of <mark>her father('s)</mark> being a lawyer.（アンは父親が弁護士であることを誇りに思っている）","主語の I・he などの<mark>主格は使えません</mark>。I being や he coming は×です。My mother complains of <mark>my［me］ being</mark> too lazy.（母は私があまりに怠惰だと文句を言う）","insist on 〜ing（〜を強く主張する）、object to 〜ing（〜に反対する）、mind 〜ing（〜をいやがる）と組み合わせた問題がよく出ます。He insisted on <mark>my［me］ seeing</mark> a doctor.（彼は私が医者に診てもらうべきだと主張した）"],x:[["Ann is proud of her father being a lawyer.","アンは父親が弁護士であることを誇りに思っています。"],["I don't mind Ken talking loudly.","私はケンが大声で話すのは気になりません。"]],m:[["My father complains of ( ) too lazy.",["my being","I being","I am","me to be"],"「私が怠惰であること」の「私が」は動名詞の前に所有格 my（または目的格 me）で表します。主格の I は×です。","父は、私があまりに怠惰だと文句を言います。"],["Susan insisted on ( ) telling him the truth.",["me","I","mine","myself"],"意味上の主語は所有格か目的格。選択肢の中では目的格の me です。","スーザンは、私が彼に本当のことを言うべきだと言いはりました。"],["I don't mind ( ) using my car.",["his","he","for him","him to"],"mind の後ろは動名詞。「彼が使うこと」は his［him］ using です。for him to use は×。","彼が私の車を使ってもかまいません。"],["Thank you very much for ( ) us to dinner.",["inviting","your invite","you invite","to invite"],"「招いてくれたこと」をするのは文の目的語 you と同じなので、意味上の主語は書きません。for の後ろは動名詞 inviting です。","夕食に招いてくれてどうもありがとう。"]]},
+{t:"完了動名詞（having＋過去分詞）",k:"having done で、述語動詞より「前」のことを表す",d:["動名詞が表す時は、ふつう<mark>述語動詞と同じ時</mark>です。Meg is proud of <mark>being</mark> a regular player.（メグはレギュラー選手であることを誇りに思っている）","述語動詞より<mark>前</mark>のことを表すときは、<mark>having＋過去分詞</mark>（完了動名詞）を使います。Meg is proud of <mark>having been</mark> a regular player.（メグはレギュラー選手だったことを誇りに思っている）","that 節への書きかえで確認しましょう。He denies <mark>having broken</mark> the window. ＝He denies that he <mark>broke</mark> the window.（窓を割ったことを否定している）He denied <mark>having broken</mark> the window. ＝He denied that he <mark>had broken</mark> the window.","否定は <mark>not having＋過去分詞</mark> の順です。I am ashamed of <mark>not having been</mark> kind to her.（彼女に親切にしなかったことを恥ずかしく思う）having not been も見かけますが、入試では not having を選びましょう。"],x:[["Meg is proud of having been a regular player on the team.","メグはチームのレギュラー選手だったことを誇りに思っています。"],["Jim was ashamed of having asked such a silly question.","ジムはそんなばかげた質問をしたことが恥ずかしかった。"]],m:[["The students denied ( ) the window.",["having broken","to have broken","have broken","having break"],"deny（否定する）の後ろは動名詞。「割った」のは否定するより前なので完了動名詞 having broken です。","生徒たちは窓を割ったことを否定しました。"],["I am ashamed that I did such a thing. = I am ashamed of ( ) such a thing.",["having done","doing","to have done","have done"],"恥じているのは今、したのは過去。時のずれがあるので having done です。","私はそんなことをしたことを恥じています。"],["I regret ( ) your advice.",["not having taken","having not taking","not to have take","taking not"],"「聞かなかった」のは過去なので完了動名詞。否定は not を having の前に置きます。","あなたの助言を聞かなかったことを後悔しています。"],["Yumi boasts of ( ) a dentist.",["having never seen","never having seeing","to have never seen","have never seen"],"「一度も歯医者にかかったことがない」と自慢しています。完了動名詞を never で否定した形です。","ユミは一度も歯医者にかかったことがないと自慢しています。"]]},
+{t:"受動態の動名詞・need 〜ing",k:"being＋過去分詞「〜されること」／物＋need［want］〜ing「〜される必要がある」",d:["「<mark>〜されること</mark>」は <mark>being＋過去分詞</mark> で表します。I hate <mark>being treated</mark> like a child.（子ども扱いされるのは大嫌いだ）","前置詞 without の後ろもよく出ます。He left the room without <mark>being seen</mark> by anybody.（彼はだれにも見られることなく部屋を出た）by〜 があったら受け身を考えましょう。","「〜されたこと」（前のこと）は <mark>having been＋過去分詞</mark> です。My brother is angry at <mark>having been beaten</mark> in the game.（弟は試合に負けたことに腹をたてている）","<mark>物＋need［want, require］＋〜ing</mark> は、能動の形で「〜される必要がある」という受け身の意味になります。My bag <mark>needs mending</mark>.＝My bag needs <mark>to be mended</mark>.（かばんは修理する必要がある）needs being mended は×です。"],x:[["I hate being treated like a child.","私は子ども扱いされるのは大嫌いです。"],["My bag needs mending.","私のかばんは修理する必要があります。"]],m:[["She went out of the room without ( ) by anyone.",["being noticed","noticing","to be noticed","noticed"],"by anyone（だれにも）があるので「気づかれること」という受け身です。without の後ろは being noticed。","彼女はだれにも気づかれずに部屋を出ていきました。"],["I am not used to ( ) like that.",["being treated","treating","treated","be treated"],"be used to の to は前置詞なので動名詞。「扱われること」なので受け身の being treated です。","私はそんなふうに扱われることに慣れていません。"],["This computer needs ( ) at once.",["repairing","to repair","repaired","being repaired"],"物が主語の need の後ろの動名詞は「〜される」の意味になります。needs repairing ＝ needs to be repaired。","このコンピューターはすぐに修理する必要があります。"],["I do not like ( ) such things by him.",["being told","telling","to tell","having told"],"by him（彼によって）があるので「言われること」という受け身です。","私は彼にそんなことを言われるのは好きではありません。"]]},
+{t:"動名詞だけを目的語にとる動詞",k:"mind／enjoy／give up／avoid／finish／escape／practice／stop／postpone／deny／admit／miss／consider／suggest＋〜ing",d:["次の動詞の目的語には<mark>動名詞だけ</mark>を使います（to〜 は×）。<mark>mind</mark>（いやがる）、<mark>enjoy</mark>（楽しむ）、<mark>give up</mark>（やめる）、<mark>avoid</mark>（さける）、<mark>finish</mark>（終える）、<mark>escape</mark>（免れる）、<mark>practice</mark>（練習する）、<mark>stop</mark>（やめる）","ほかに、<mark>put off／postpone</mark>（延期する）、<mark>deny</mark>（否定する）、<mark>admit</mark>（認める）、<mark>miss</mark>（しそこなう）、<mark>consider</mark>（よく考える）、<mark>suggest</mark>（提案する）も動名詞をとります。頭文字をとって「<mark>メガフェプス</mark>（MEGAFEPS）」と覚える方法もあります。","これらは「<mark>すでにしたこと</mark>」や「<mark>〜しない・〜をさける</mark>」という気持ちの動詞が多いのが特徴です。I usually avoid <mark>traveling</mark> during rush hour.（ラッシュ時に移動するのはふつうさける）","<mark>Would you mind 〜ing?</mark>（〜していただけませんか）もここで覚えましょう。mind は「いやがる」なので、「いいですよ」と答えるときは <mark>No, not at all.</mark> や <mark>Certainly not.</mark> と否定で答えます。"],x:[["I've enjoyed talking to you.","あなたと話ができて楽しかったです。"],["You should avoid calling a person after ten at night.","夜10時以降に人に電話するのはさけるべきです。"]],m:[["Americans enjoy ( ) football.",["playing","to play","play","played"],"enjoy は動名詞だけをとる動詞です。enjoy to play は×。","アメリカ人はフットボールをすることを楽しみます。"],["Are you going to postpone ( ) to America?",["going","to go","go","gone"],"postpone（延期する）は動名詞をとります。","アメリカに行くのを延期するつもりですか。"],["Would you mind ( ) me your bicycle?",["lending","to lend","to lending","lend"],"mind は動名詞をとります。Would you mind 〜ing? で「〜していただけませんか」。","自転車を貸していただけませんか。"],["My father has given up ( ).",["smoking","to smoke","smoke","smoked"],"give up（やめる）の後ろは動名詞です。","父はタバコをやめました。"]]},
+{t:"不定詞だけをとる動詞・両方とる動詞",k:"decide／hope／promise／refuse／manage／fail／expect／plan＋to〜／begin・start・continue・like・love・hate は両方OK",d:["次の動詞の目的語には<mark>不定詞だけ</mark>を使います（〜ing は×）。<mark>decide</mark>（決める）、<mark>hope／wish</mark>（望む）、<mark>promise</mark>（約束する）、<mark>refuse</mark>（断る）、<mark>manage</mark>（なんとか〜する）、<mark>fail</mark>（〜しない・しそこなう）、<mark>expect</mark>（〜するつもりだ）、<mark>plan</mark>（計画する）、<mark>offer</mark>（申し出る）、<mark>pretend</mark>（ふりをする）、<mark>afford</mark>（余裕がある）、<mark>prepare</mark>（準備する）","これらは「<mark>これから〜する</mark>」という未来に向かう気持ちの動詞です。to には「〜の方へ」という意味があるからです。I promised <mark>to be</mark> at Tokyo Station by eight.（8時までに東京駅に来ると約束した）","<mark>begin／start</mark>（始める）、<mark>continue</mark>（続ける）、<mark>like／love</mark>（好む）、<mark>hate</mark>（嫌う）、<mark>propose</mark>（提案する）、<mark>can't stand［bear］</mark>（がまんできない）は、<mark>不定詞も動名詞も</mark>とり、意味もほとんど変わりません。It began <mark>raining／to rain</mark>.（雨が降り始めた）","ポイントは「<mark>不定詞＝これから</mark>」「<mark>動名詞＝すでに・〜しない</mark>」。迷ったらこのイメージで考えましょう。"],x:[["Jane finally decided not to marry Jim.","ジェーンは結局ジムとは結婚しないことに決めました。"],["Prices continued rising.","物価は上がり続けました。"]],m:[["I promised ( ) at Tokyo Station by eight.",["to be","being","be","been"],"promise（約束する）は不定詞だけをとる動詞です。","私は8時までに東京駅に来ると約束しました。"],["One of these days I hope ( ) a book about my travels.",["to write","writing","write","written"],"hope は不定詞をとります。hope writing は×。","いつか自分の旅行について本を書きたいと思っています。"],["Almost everybody fails ( ) the driver's test on the first try.",["to pass","passing","pass","passed"],"fail to〜で「〜しそこなう・〜できない」。fail は不定詞をとります。","ほとんどの人が運転免許の試験に1回目では合格できません。"],["Janet is preparing ( ) with her aunt.",["to live","living","live","lived"],"prepare to〜で「〜する準備をする」。これから先のことなので不定詞です。","ジャネットはおばさんと暮らす準備をしています。"]]},
+{t:"不定詞と動名詞で意味が変わる動詞",k:"remember／forget／regret／try／stop：〜ing＝（過去に）したこと／to〜＝（これから）すること",d:["<mark>remember 〜ing</mark>：（過去に）〜したことを覚えている。<mark>remember to〜</mark>：忘れずに〜する。I remember <mark>playing</mark> tennis with him.（彼とテニスをしたことを覚えている）Please remember <mark>to call</mark> me.（忘れずに電話してね）","<mark>forget 〜ing</mark>：（過去に）〜したことを忘れる（I'll never forget〜 の形が多い）。<mark>forget to〜</mark>：〜するのを忘れる。Don't forget <mark>to take</mark> an umbrella.（かさを持っていくのを忘れないで）","<mark>regret 〜ing</mark>：〜したことを後悔する。<mark>regret to〜</mark>：残念ながら〜する。<mark>try 〜ing</mark>：試しに〜してみる。<mark>try to〜</mark>：〜しようとする（できたかは不明）。","<mark>stop 〜ing</mark>：〜するのをやめる（〜ing は目的語）。<mark>stop to〜</mark>：〜するために立ち止まる（to〜 は目的を表す副詞的用法）。The students stopped <mark>talking</mark>.（話すのをやめた）／He stopped <mark>to ask</mark> the way.（道をたずねるために立ち止まった）"],x:[["I remember seeing that woman somewhere before.","私はあの女性を以前どこかで見かけた覚えがあります。"],["Remember to lock the door when you leave home.","家を出るとき、忘れずにドアのかぎをかけてください。"]],m:[["I remember ( ) tennis with him two years ago.",["playing","to play","play","played"],"two years ago（2年前）とあるので「したことを覚えている」。remember 〜ing です。","私は2年前に彼とテニスをしたことを覚えています。"],["Please remember ( ) me at seven tomorrow morning.",["to call","calling","call","called"],"tomorrow morning（明日の朝）のことなので「忘れずに〜する」。remember to〜 です。","明日の朝7時に忘れずに電話してください。"],["When the teacher entered the room, the students stopped ( ).",["talking","to talk","talk","talked"],"先生が入ってきたので「話すのをやめた」。stop 〜ing です。stop to talk だと「話すために立ち止まった」になります。","先生が教室に入ってくると、生徒たちは話すのをやめました。"],["I tried ( ) her some questions.",["asking","to asking","asked","ask"],"try 〜ing で「試しに〜してみる」。","私は試しに彼女にいくつか質問をしてみました。"]]},
+{t:"to の後ろに動名詞が続く表現",k:"look forward to／be used［accustomed］to／object to／when it comes to／What do you say to＋〜ing",d:["次の表現の <mark>to は前置詞</mark>です。不定詞の to ではないので、後ろは<mark>動名詞（または名詞）</mark>になります。入試の正誤問題でも大定番です。","<mark>look forward to 〜ing</mark>（〜するのを楽しみに待つ）I'm looking forward to <mark>seeing</mark> you.（お会いするのを楽しみにしています）to see は×です。","<mark>be used to 〜ing／be accustomed to 〜ing</mark>（〜することに慣れている）。get used to 〜ing にすると「慣れる」という動きを表します。よく似た <mark>used to＋原形</mark>（以前は〜したものだ）と区別しましょう。I used to swim.（以前はよく泳いだ）／I am used to <mark>swimming</mark>.（泳ぐことに慣れている）","<mark>object to 〜ing</mark>（〜に反対する）、<mark>when it comes to 〜ing</mark>（話が〜することになると）、<mark>What do you say to 〜ing?</mark>（〜しませんか＝How about 〜ing?）、<mark>with a view to 〜ing</mark>（〜するために）、<mark>devote oneself to 〜ing</mark>（〜に打ち込む）も覚えましょう。"],x:[["I'm looking forward to meeting my friends.","私は友達に会うのを楽しみにしています。"],["I'm not used to speaking to a large audience.","私はたくさんの聴衆の前で話すのに慣れていません。"]],m:[["I look forward to ( ) from you.",["hearing","hear","be heard","having heard"],"look forward to の to は前置詞なので、後ろは動名詞 hearing です。hear from〜 で「〜から連絡をもらう」。","お便りを楽しみにしています。"],["I'm not accustomed ( ) up so early.",["to getting","getting","to get","get"],"be accustomed to 〜ing で「〜することに慣れている」。to は前置詞です。","私はそんなに早く起きることに慣れていません。"],["No one objected ( ) the mountain.",["to climbing","to climb","climb","for climbing"],"object to 〜ing で「〜することに反対する」。","その山に登ることにだれも反対しませんでした。"],["What do you say ( ) a rest?",["to having","to have","having","have"],"What do you say to 〜ing? で「〜するのはどうですか」。to の後ろは動名詞です。","ひと休みしてはどうですか。"]]},
+{t:"in が省略できる表現（have difficulty など）",k:"have difficulty［trouble］(in) 〜ing／spend 時間 (in) 〜ing／be busy (in) 〜ing",d:["次の表現では、動名詞の前の <mark>in をふつう省略</mark>します。in を入れてもかまいませんが、<mark>in 以外の前置詞は×</mark>です。","<mark>have difficulty［trouble］(in) 〜ing</mark>（〜するのに苦労する）。a lot of／great／some／little／no などを付けて程度を表します。I had no trouble <mark>finding</mark> the book.（その本は簡単に見つかった）","<mark>spend 時間・お金 (in) 〜ing</mark>（〜して時間を過ごす・〜するのにお金を使う）。Many Japanese people spend most of their time <mark>working</mark>.（多くの日本人は大部分の時間を働いて過ごす）spend A on B（AをBに使う）も覚えましょう。","<mark>be busy (in) 〜ing</mark>（〜するのに忙しい）。I'm busy <mark>preparing</mark> for the exam.（試験の準備に忙しい）be busy to prepare や be busy about preparing は×。名詞なら be busy <mark>with</mark> his task のように with を使います。"],x:[["We had a lot of difficulty finding his new house.","私たちは彼の新居を見つけるのにとても苦労しました。"],["I'm busy preparing for the next exam.","私は今度の試験の準備に忙しいです。"]],m:[["I had some difficulty ( ) one student from another.",["in telling","to telling","on telling","and telling"],"have difficulty (in) 〜ing。省略できる前置詞は in だけです。tell A from B で「AとBを見分ける」。","私は学生一人ひとりを見分けるのに少々苦労しました。"],["Mrs. Robinson was busy ( ) her daughter cook.",["helping","to help","help","for helping"],"be busy (in) 〜ing で「〜するのに忙しい」。","ロビンソン夫人は娘の料理を手伝うのに忙しかった。"],["He spent the whole day ( ) TV.",["watching","to watch","watched","watch"],"spend 時間 (in) 〜ing で「〜して時間を過ごす」。","彼は一日中テレビを見て過ごしました。"],["I had no trouble ( ) the book you recommended.",["finding","to find","find","found"],"have no trouble (in) 〜ing で「〜するのに苦労しない」→「簡単に〜できる」。","すすめてくれた本は簡単に見つかりました。"]]},
+{t:"「むだだ」「できない」「せずにいられない」",k:"It is no use［good］〜ing／There is no point (in) 〜ing／There is no 〜ing／cannot help 〜ing",d:["<mark>It is no use［good］〜ing</mark>（〜してもむだだ）。It は形式主語で、中身は後ろの動名詞です。It is useless to〜 と書きかえられます。It is no use <mark>crying</mark>.（泣いてもむだだ）","<mark>There is no point［use, sense］(in) 〜ing</mark>（〜してもむだだ・意味がない）。in は省略できます。There is no point <mark>in having</mark> a piano if you never play it.","<mark>There is no 〜ing</mark>（〜することはできない）。＝<mark>It is impossible to〜</mark>／<mark>We cannot〜</mark>。There is no <mark>telling</mark> what will happen.（何が起こるかわからない）no の代わりに not は使えません。","<mark>cannot help 〜ing</mark>（〜せずにはいられない・思わず〜してしまう）。この help は「さける」の意味です。＝<mark>cannot but＋原形</mark>。She couldn't help <mark>laughing</mark>.＝She could not but <mark>laugh</mark>.（彼女は笑わずにはいられなかった）"],x:[["It is no use crying over spilt milk.","こぼれたミルクを嘆いてもむだです（覆水盆に返らず）。"],["There is no knowing what may happen in the future.","将来どんなことが起こるかわかりません。"]],m:[["It's no use ( ) with her. She won't listen.",["arguing","argue","to arguing","argued"],"It is no use 〜ing で「〜してもむだだ」。","彼女と言い争ってもむだです。聞こうとしないのですから。"],["There's no point ( ) a piano if you never play it.",["in having","to have","of having","for having"],"There is no point (in) 〜ing。in 以外の前置詞は使えません。","弾かないのならピアノを持っていてもむだです。"],["There is ( ) what will happen to us tomorrow.",["no telling","not telling","no having told","not to tell"],"There is no 〜ing で「〜することはできない」。tell は「わかる」の意味です。","明日、私たちに何が起こるかわかりません。"],["She couldn't ( ) laughing at his awful clothes.",["help","but","stop to","avoid to"],"cannot help 〜ing で「〜せずにはいられない」。but なら could not but laugh（原形）になります。","彼女は彼のひどい服を見て笑わずにはいられませんでした。"]]},
+{t:"その他の動名詞の慣用表現",k:"feel like 〜ing／be worth 〜ing／It goes without saying that〜／on 〜ing／in 〜ing／of one's own 〜ing",d:["<mark>feel like 〜ing</mark>（〜したい気がする）＝feel inclined to〜。この like は前置詞なので後ろは動名詞です。I don't feel like <mark>studying</mark> today.（今日は勉強する気になれない）","<mark>be worth 〜ing</mark>（〜する価値がある）。This book is worth <mark>reading</mark>.（この本は読む価値がある）主語の book は「読まれる」側ですが、being read や to be read にはしません。＝It is worth reading this book.／It is <mark>worthwhile</mark> reading［to read］this book.","<mark>It goes without saying that〜</mark>（〜は言うまでもない）＝<mark>Needless to say</mark>, 〜。It goes without saying that health is above wealth.（健康が富に勝ることは言うまでもない）","<mark>on 〜ing</mark>（〜するとすぐに＝as soon as）、<mark>in 〜ing</mark>（〜するときに＝when）、<mark>of one's own 〜ing</mark>（自分で〜した）。On <mark>seeing</mark> the picture, she burst out laughing.（その絵を見たとたん、彼女はぷっと吹き出した）"],x:[["This book is worth reading repeatedly.","この本は繰り返し読む価値があります。"],["On seeing the picture, she burst out laughing.","その絵を見たとたん、彼女はぷっと吹き出しました。"]],m:[["This novel is worth ( ).",["reading","to read","to be read","read"],"be worth 〜ing で「〜する価値がある」。受け身の意味でも能動の reading を使います。","この小説は読む価値があります。"],["I don't feel ( ) waiting any longer.",["like","for","after","necessary"],"feel like 〜ing で「〜したい気がする」。","もうこれ以上待つ気になれません。"],["( ) entering the classroom, I asked my friend what was going on.",["On","At","With","By"],"on 〜ing で「〜するとすぐに」。","教室に入るとすぐに、私は友達に何が起きているのかたずねました。"],["It goes ( ) saying that health is above wealth.",["without","with","for","by"],"It goes without saying that〜 で「〜は言うまでもない」。","健康が富に勝ることは言うまでもありません。"]]},
+{t:"動名詞と現在分詞・不定詞の区別",k:"a sleeping bag（〜するための）と a sleeping baby（〜している）／be sure of 〜ing と be sure to〜",d:["動名詞が名詞の前に置かれると「<mark>〜するための（名詞）</mark>」の意味になります。a <mark>swimming</mark> pool（泳ぐためのプール）、a <mark>waiting</mark> room（待合室）、a <mark>sleeping</mark> bag（寝袋）","同じ ing 形でも、<mark>現在分詞</mark>は「<mark>〜している（名詞）</mark>」の意味です。a <mark>sleeping</mark> baby（眠っている赤ちゃん）。「〜するための」か「〜している」かで見分けましょう。","<mark>be sure of 〜ing</mark>：（主語が）〜すると確信している。<mark>be sure to〜</mark>：（話し手が見て）きっと〜するだろう。Chris is sure of <mark>winning</mark>.（クリスは自分が勝つと確信している）／Chris is sure <mark>to win</mark>.（クリスはきっと勝つだろう）","<mark>used to＋原形</mark>（以前は〜したものだ）と <mark>be used to 〜ing</mark>（〜することに慣れている）、<mark>be afraid of 〜ing</mark>（〜するのではないかと心配する）と <mark>be afraid to〜</mark>（こわくて〜できない）の区別もよく出ます。"],x:[["Chris is sure of winning first prize.","クリスは自分が1等賞をとると確信しています。"],["There is little hope of his coming.","彼が来るという見込みはほとんどありません。"]],m:[["I used to ( ) in this river when I was a child.",["swim","swimming","swam","be swimming"],"used to＋原形で「以前は〜したものだ」。be used to 〜ing（慣れている）と区別しましょう。","子どものころ、私はこの川でよく泳いだものです。"],["Chris is sure ( ) first prize.",["to win","of win","winning","to winning"],"「クリスはきっと勝つだろう」と話し手が判断しています。be sure to〜 です。be sure of 〜ing なら of winning。","クリスはきっと1等賞をとるでしょう。"],["We need a ( ) bag for the camping trip.",["sleeping","slept","sleep to","to sleep"],"「寝るための袋（寝袋）」は動名詞を名詞の前に置いた a sleeping bag です。","キャンプ旅行には寝袋が必要です。"],["Since Ann started to live alone, she had to get used ( ) by herself.",["to cooking","to cook","cooking","cook"],"get used to 〜ing で「〜することに慣れる」。used to cook（以前は料理したものだ）とは別の表現です。","アンはひとり暮らしを始めてから、自分で料理することに慣れなければなりませんでした。"]]}
+];
+const F=[
+{f:[["動詞の原形＋ing","動名詞（〜すること）"],["〜ing … is …","〜することは…だ（主語・単数あつかい）"],["S is 〜ing","Sは〜することだ（補語）"],["enjoy / finish 〜ing","〜するのを楽しむ／終える（目的語）"],["to〜 と 〜ing","to〜＝これから／〜ing＝すでに・ふだん"]],n:"Skipping breakfast are bad ×／Skipping breakfast is bad ○"},
+{f:[["前置詞＋〜ing","前置詞の後ろの動詞は動名詞にする"],["by 〜ing","〜することによって"],["without 〜ing","〜しないで"],["after / before 〜ing","〜した後で／〜する前に"],["be good at / interested in / afraid of 〜ing","〜が得意だ／〜に興味がある／〜をこわがる"]],n:"without to eat ×／without eating ○（前置詞の後ろに不定詞は置けない）"},
+{f:[["not 〜ing","〜しないこと"],["never 〜ing","決して〜しないこと"],["regret not 〜ing","〜しなかったことを後悔する"],["意味上の主語＋not 〜ing","（人）が〜しないこと"],["not having 過去分詞","〜しなかったこと（完了の否定）"]],n:"coming not ×／not coming ○（not は動名詞の直前）"},
+{f:[["所有格＋〜ing","（人）が〜すること"],["目的格＋〜ing","（人）が〜すること（口語）"],["insist on my［me］〜ing","私が〜すべきだと主張する"],["object to his［him］〜ing","彼が〜することに反対する"],["mind his［him］〜ing","彼が〜するのをいやがる"]],n:"I being ×（主格は使えない）／my［me］being ○"},
+{f:[["〜ing","述語動詞と同じ時"],["having＋過去分詞","述語動詞より前の時"],["deny having done","〜したことを否定する"],["be ashamed of having done","〜したことを恥じている"],["not having＋過去分詞","〜しなかったこと"]],n:"I am ashamed that I did 〜 ＝ I am ashamed of having done 〜"},
+{f:[["being＋過去分詞","〜されること"],["having been＋過去分詞","〜されたこと"],["without being seen","見られることなく"],["物＋need［want］〜ing","〜される必要がある"],["need 〜ing ＝ need to be 過去分詞","修理する必要がある（needs mending）"]],n:"needs being mended ×／needs mending ○／needs to be mended ○"},
+{f:[["mind / enjoy / give up 〜ing","いやがる／楽しむ／やめる"],["avoid / finish / escape 〜ing","さける／終える／免れる"],["practice / stop / postpone 〜ing","練習する／やめる／延期する"],["deny / admit / miss 〜ing","否定する／認める／しそこなう"],["consider / suggest 〜ing","よく考える／提案する"]],n:"enjoy to play ×／enjoy playing ○（メガフェプスは動名詞）"},
+{f:[["decide / hope / promise to〜","決める／望む／約束する"],["refuse / manage / fail to〜","断る／なんとか〜する／〜しそこなう"],["expect / plan / offer to〜","つもりだ／計画する／申し出る"],["pretend / afford / prepare to〜","ふりをする／余裕がある／準備する"],["begin / continue / like / hate","不定詞も動名詞もOK"]],n:"hope writing ×／hope to write ○（未来に向かう動詞は不定詞）"},
+{f:[["remember 〜ing / to〜","〜したことを覚えている／忘れずに〜する"],["forget 〜ing / to〜","〜したことを忘れる／〜するのを忘れる"],["regret 〜ing / to〜","〜したことを後悔する／残念ながら〜する"],["try 〜ing / to〜","試しに〜してみる／〜しようとする"],["stop 〜ing / to〜","〜するのをやめる／〜するために立ち止まる"]],n:"〜ing＝過去にしたこと／to〜＝これからすること"},
+{f:[["look forward to 〜ing","〜するのを楽しみに待つ"],["be used［accustomed］to 〜ing","〜することに慣れている"],["object to 〜ing","〜することに反対する"],["when it comes to 〜ing","話が〜することになると"],["What do you say to 〜ing?","〜しませんか（＝How about 〜ing?）"]],n:"look forward to see ×／look forward to seeing ○（to は前置詞）"},
+{f:[["have difficulty (in) 〜ing","〜するのに苦労する"],["have trouble (in) 〜ing","〜するのに苦労する"],["have no trouble (in) 〜ing","簡単に〜できる"],["spend 時間 (in) 〜ing","〜して時間を過ごす"],["be busy (in) 〜ing","〜するのに忙しい"]],n:"have difficulty to tell ×／on telling ×／(in) telling ○（省略できるのは in だけ）"},
+{f:[["It is no use［good］〜ing","〜してもむだだ（＝It is useless to〜）"],["There is no point［use, sense］(in) 〜ing","〜してもむだだ"],["There is no 〜ing","〜することはできない（＝It is impossible to〜）"],["cannot help 〜ing","〜せずにはいられない"],["cannot but＋原形","〜せずにはいられない（文語）"]],n:"There is not telling ×／There is no telling ○"},
+{f:[["feel like 〜ing","〜したい気がする"],["be worth 〜ing","〜する価値がある"],["It goes without saying that〜","〜は言うまでもない（＝Needless to say）"],["on［upon］〜ing","〜するとすぐに（＝as soon as）"],["of one's own 〜ing","自分で〜した"]],n:"worth being read ×／worth to read ×／worth reading ○"},
+{f:[["a sleeping bag（動名詞）","〜するための（名詞）＝寝袋"],["a sleeping baby（現在分詞）","〜している（名詞）＝眠っている赤ちゃん"],["be sure of 〜ing / be sure to〜","〜すると確信している／きっと〜するだろう"],["used to＋原形","以前は〜したものだ"],["be afraid of 〜ing / be afraid to〜","〜しないか心配だ／こわくて〜できない"]],n:"used to swim（以前よく泳いだ）と be used to swimming（泳ぐのに慣れている）を区別"}
+];
+const EXAM=[
+"Taking care of〜 is〜 のように主語になる動名詞を選ぶ問題や、Collecting stamps is〜 の書きかえ（It is〜 to collect stamps）が出ます。主語の動名詞は単数あつかいです。",
+"前置詞の後ろに動名詞を選ぶ問題がいちばんの基本です。by doing・without eating・after taking が定番で、to do や名詞 discussion をまぎれこませたひっかけがよく出ます。",
+"not coming・not going の not の位置を問う4択がよく出ます。coming not・not to go・doing not go などのひっかけを見分けましょう。",
+"my［me］being を選ぶ問題（I being ×）、insist on my［me］〜ing、意味上の主語＋not 〜ing（Jim not coming）がよく出ます。",
+"be ashamed of not having been〜 が超頻出です。that 節から having done への書きかえ、was arrested on suspicion of having killed の並べかえも定番です。",
+"without being seen［noticed］、be used to being treated、needs repairing が定番です。by〜 があれば受け身の being 過去分詞を考えましょう。",
+"enjoy・avoid・postpone・mind・deny・escape・give up の後に動名詞を選ぶ問題がよく出ます。Would you mind 〜ing? への答え方も出題されます。",
+"promise・hope・decide・fail・refuse の後に不定詞を選ぶ問題が出ます。動名詞だけをとる動詞とのちがいを問う問題が多いです。",
+"remember 〜ing と remember to〜、forget to〜、stop 〜ing と stop to〜 のちがいが繰り返し問われます。ago・tomorrow などの時を表す語がヒントです。",
+"look forward to 〜ing は最頻出（look forward to see ×）。be used to 〜ing、object to 〜ing、when it comes to 〜ing、What do you say to 〜ing? の空所補充や並べかえも定番です。",
+"have difficulty (in) 〜ing、spend 時間 (in) 〜ing、be busy (in) 〜ing がよく出ます。in 以外の前置詞（on telling・about preparing）は×です。",
+"There is no telling（＝It is impossible to tell）の書きかえ、It is no use 〜ing、There is no point in 〜ing、cannot help 〜ing が定番です。",
+"be worth reading（to be read ×）、feel like 〜ing の並べかえ、It goes without saying that〜（＝Needless to say）、On arriving（＝As soon as）の書きかえが大定番です。",
+"used to do と be used to doing の区別、be sure of 〜ing と be sure to〜 の区別が出ます。a sleeping bag と a sleeping baby の意味のちがいも確認しておきましょう。"
+];
+const D={accident:["事故","アクシデント"],accustomed:["（be accustomed to 〜ingで）〜することに慣れている","アカスタムド"],activity:["活動","アクティヴィティ"],admiration:["称賛・感嘆","アドミレイション"],admire:["感嘆する・ほめる","アドマイア"],admit:["認める（admit 〜ingで「〜したことを認める」）","アドミット"],advice:["助言・アドバイス","アドヴァイス"],advise:["助言する（advise 人 to〜で「人に〜するようすすめる」）","アドヴァイズ"],afford:["（can afford to〜で）〜する余裕がある","アフォード"],afraid:["こわがって（be afraid of 〜ingで「〜するのをこわがる」）","アフレイド"],alarm:["目覚まし・警報","アラーム"],alone:["ひとりで","アロウン"],animal:["動物","アニマル"],apologize:["あやまる（apologize for 〜ingで「〜したことをわびる」）","アポロジャイズ"],appear:["〜のように見える（appear to〜）","アピア"],approach:["近づく","アプロウチ"],argue:["言い争う・議論する","アーギュー"],argument:["議論・口論","アーギュメント"],arrest:["逮捕する","アレスト"],arrive:["到着する（arrive at〜）","アライヴ"],ashamed:["恥じて（be ashamed of 〜ingで「〜を恥じる」）","アシェイムド"],asleep:["眠って","アスリープ"],attend:["出席する","アテンド"],attention:["注意（pay attention to〜で「〜に注意を払う」）","アテンション"],audience:["聴衆","オーディエンス"],aunt:["おば","アント"],avoid:["さける（avoid 〜ingで「〜するのをさける」）","アヴォイド"],aware:["気づいて（be aware of〜）","アウェア"],awful:["ひどい","オーフル"],bear:["がまんする（can't bear〜）","ベア"],beat:["打ち負かす（beat-beat-beaten）","ビート"],begin:["始める（begin-began-begun）","ビギン"],believe:["信じる","ビリーヴ"],besides:["〜のうえに（前置詞）","ビサイズ"],bicycle:["自転車","バイシクル"],bite:["かむ（bite-bit-bitten）","バイト"],boast:["自慢する（boast of〜）","ボウスト"],breakfast:["朝食","ブレックファスト"],brush:["みがく","ブラッシュ"],burst:["急に〜し出す（burst out laughingで「どっと笑い出す」）","バースト"],busy:["忙しい（be busy (in) 〜ingで「〜するのに忙しい」）","ビズィ"],castle:["城","キャッスル"],certainly:["確かに（Certainly not.で「いいですとも」）","サートゥンリィ"],civil:["市民の（civil servantで「公務員」）","シヴィル"],claim:["主張する","クレイム"],classroom:["教室","クラスルーム"],climb:["登る","クライム"],coat:["コート","コウト"],collect:["集める","コレクト"],company:["会社・付き合い（keep company withで「〜と付き合う」）","カンパニー"],complain:["不平を言う（complain of〜）","コンプレイン"],consider:["よく考える（consider 〜ing）","コンシダー"],continue:["続ける","コンティニュー"],convincing:["説得力のある","コンヴィンシング"],cruel:["残酷な","クルーエル"],cry:["泣く","クライ"],daughter:["娘","ドーター"],deceive:["だます","ディシーヴ"],dentist:["歯医者","デンティスト"],deny:["否定する（deny 〜ingで「〜したことを否定する」）","ディナイ"],devote:["ささげる（devote oneself to 〜ingで「〜に打ち込む」）","ディヴォウト"],difference:["ちがい","ディファレンス"],different:["ちがった（be different from〜）","ディファレント"],difficulty:["困難・苦労（have difficulty (in) 〜ing）","ディフィカルティ"],discuss:["話し合う・議論する（他動詞）","ディスカス"],discussion:["討論（名詞）","ディスカッション"],duty:["義務","デューティ"],earthquake:["地震","アースクウェイク"],enjoy:["楽しむ（enjoy 〜ing）","エンジョイ"],enter:["入る","エンター"],enthusiastic:["熱心な","エンスージアスティック"],entrance:["入口・入ること（名詞）","エントランス"],escape:["免れる・逃げる（escape 〜ing）","エスケイプ"],event:["出来事（in the event of〜で「〜の場合には」）","イヴェント"],exam:["試験","イグザム"],excuse:["許す／言いわけ","イクスキューズ"],exercise:["運動","エクササイズ"],explanation:["説明","エクスプラネイション"],fail:["〜しそこなう（fail to〜）","フェイル"],favorite:["大好きな","フェイヴァリット"],finally:["ついに・結局","ファイナリィ"],finish:["終える（finish 〜ing）","フィニッシュ"],fond:["好きで（be fond of 〜ing）","フォンド"],forecast:["予報","フォーキャスト"],forget:["忘れる（forget-forgot-forgotten）","フォゲット"],forward:["前へ（look forward to 〜ingで「〜を楽しみに待つ」）","フォーワード"],friendship:["友情","フレンドシップ"],fruitless:["実りのない","フルートレス"],gentleman:["紳士","ジェントルマン"],goods:["品物","グッズ"],guitar:["ギター","ギター"],habit:["癖・習慣","ハビット"],hate:["ひどく嫌う","ヘイト"],headache:["頭痛","ヘデイク"],health:["健康","ヘルス"],hobby:["趣味","ホビー"],hometown:["故郷","ホウムタウン"],homework:["宿題","ホウムワーク"],hunger:["空腹","ハンガー"],impossible:["不可能な","インポシブル"],improve:["よくする・増進する","インプルーヴ"],insist:["強く主張する（insist on 〜ing）","インシスト"],interested:["興味がある（be interested in 〜ing）","インタレスティッド"],interesting:["おもしろい","インタレスティング"],introduce:["紹介する","イントロデュース"],invent:["発明する","インヴェント"],invite:["招待する","インヴァイト"],kill:["殺す","キル"],kitchen:["台所","キッチン"],laugh:["笑う（laugh at で「〜を笑う」）","ラフ"],lawyer:["弁護士","ローヤー"],lazy:["怠惰な・なまけた","レイズィ"],lend:["貸す（lend-lent-lent）","レンド"],lock:["かぎをかける","ロック"],loudly:["大声で","ラウドリィ"],manage:["（manage to〜で）なんとか〜する","マニッジ"],manner:["やり方・態度","マナー"],marry:["結婚する（get marriedで「結婚する」）","マリィ"],mean:["〜するつもりである（mean to〜）","ミーン"],mend:["修理する・つくろう","メンド"],mind:["いやがる・気にする（mind 〜ing）","マインド"],miss:["しそこなう・のがす（miss 〜ing）","ミス"],mistake:["間違い","ミステイク"],motorcycle:["オートバイ","モウターサイクル"],museum:["美術館・博物館","ミューズィアム"],nail:["爪","ネイル"],narrowly:["かろうじて・あやうく","ナロウリィ"],necessary:["必要な","ネセサリー"],need:["必要とする（物＋need 〜ingで「〜される必要がある」）","ニード"],needless:["不必要な（needless to say で「言うまでもなく」）","ニードレス"],nervous:["緊張して","ナーヴァス"],notice:["気づく","ノウティス"],novel:["小説","ノヴェル"],object:["反対する（object to 〜ing）","オブジェクト"],occur:["起こる","オカー"],offer:["申し出る（offer to〜）","オファー"],officer:["警官（police officer）","オフィサー"],ordinary:["普通の","オーディナリー"],overtake:["追いつく・追い越す","オウヴァーテイク"],pale:["青ざめた","ペイル"],parent:["親","ペアレント"],participate:["参加する（participate in〜）","パーティシペイト"],pastime:["気晴らし・娯楽","パスタイム"],picnic:["ピクニック","ピクニック"],player:["選手","プレイヤー"],point:["意味・要点（There is no point (in) 〜ing）","ポイント"],postpone:["延期する（postpone 〜ing）","ポウストポウン"],practice:["練習する（practice 〜ing）","プラクティス"],prepare:["準備する（prepare to〜／prepare for〜）","プリペア"],present:["その場にいる","プレズント"],pretend:["ふりをする（pretend to〜で「〜するふりをする」）","プリテンド"],prize:["賞","プライズ"],profession:["（専門的な）職業","プロフェッション"],promise:["約束する（promise to〜）","プロミス"],proud:["誇りに思って（be proud of〜）","プラウド"],punish:["罰する","パニッシュ"],purpose:["目的","パーパス"],quit:["辞める（quit-quit-quit）","クウィット"],receive:["受け取る","リシーヴ"],reception:["受け入れ・歓迎会","リセプション"],recommend:["すすめる","レコメンド"],regret:["後悔する（regret 〜ing）／残念に思う（regret to〜）","リグレット"],regular:["定期的な・レギュラーの","レギュラー"],remember:["覚えている・忘れずに〜する","リメンバー"],repair:["修理する","リペア"],repeatedly:["繰り返して","リピーティドリィ"],report:["レポート・報告","リポート"],rest:["休憩（have a rest で「ひと休みする」）","レスト"],rise:["上がる（rise-rose-risen）","ライズ"],rude:["失礼な","ルード"],sauce:["ソース","ソース"],scene:["光景・場面","シーン"],scold:["しかる","スコウルド"],secondhand:["中古の","セカンドハンド"],sense:["意味（There is no sense (in) 〜ing）","センス"],servant:["使用人（civil servant で「公務員」）","サーヴァント"],share:["共有する・分かち合う","シェア"],shower:["シャワー","シャウアー"],silly:["ばかげた","シリィ"],sincerely:["心から","シンシアリィ"],skip:["抜く・とばす","スキップ"],slight:["わずかな","スライト"],smoke:["タバコを吸う","スモウク"],spend:["（時間・お金を）使う（spend-spent-spent）","スペンド"],spill:["こぼす（spilt milk で「こぼれたミルク」）","スピル"],stamp:["切手","スタンプ"],stop:["やめる（stop 〜ing）／立ち止まる（stop to〜）","ストップ"],suggest:["提案する（suggest 〜ing）","サジェスト"],suppose:["思う","サポウズ"],sure:["確信して（be sure of 〜ing）／きっと（be sure to〜）","シュア"],suspicion:["疑い（on suspicion of〜で「〜の容疑で」）","サスピション"],talent:["才能","タレント"],telephone:["電話をかける","テレフォウン"],tired:["疲れた（be tired of 〜ingで「〜にうんざりしている」）","タイアード"],travel:["旅行する・移動する","トラヴェル"],treat:["扱う／おごる","トリート"],trouble:["苦労・面倒（have trouble (in) 〜ing）","トラブル"],truth:["真実","トゥルース"],typewriter:["タイプライター","タイプライター"],umbrella:["かさ","アンブレラ"],unusual:["珍しい","アニュージュアル"],useless:["むだな・役に立たない","ユースレス"],usual:["いつもの（as is usual で「いつものように」）","ユージュアル"],vacation:["休暇","ヴェイケイション"],view:["目的・見方（with a view to 〜ingで「〜するために」）","ヴュー"],volleyball:["バレーボール","ヴァリボール"],wealth:["富","ウェルス"],willing:["進んで〜する（be willing to〜）","ウィリング"],worth:["〜の価値がある（be worth 〜ing）","ワース"],worthwhile:["価値のある（It is worthwhile 〜ing）","ワースワイル"],worthy:["値する（be worthy of〜）","ワーズィ"]};
+const IRR={began:"begin",begun:"begin",beaten:"beat",bit:"bite",biting:"bite",forgot:"forget",forgotten:"forget",lent:"lend",lending:"lend",spent:"spend",spilt:"spill",rising:"rise",rose:"rise",quitting:"quit",denied:"deny",denies:"deny",married:"marry",duties:"duty",nails:"nail",stopped:"stop",stops:"stop",stopping:"stop",skipping:"skip",telephoning:"telephone",admitted:"admit",admitting:"admit",insisted:"insist",insists:"insist",objected:"object",participating:"participate",preparing:"prepare",prepared:"prepare",receiving:"receive",noticed:"notice",noticing:"notice",invented:"invent",inventing:"invent",arriving:"arrive",arrived:"arrive",approaches:"approach",appears:"appear",complains:"complain",considering:"consider",continued:"continue",continuing:"continue",suggested:"suggest",enjoyed:"enjoy",escaped:"escape",finished:"finish",missed:"miss",postpone:"postpone",parents:"parent",animals:"animal",stamps:"stamp",goods:"goods",players:"player",boasts:"boast",devoted:"devote",scolded:"scold",scolding:"scold",treated:"treat",treating:"treat",entering:"enter",entered:"enter",mended:"mend",mending:"mend",repairing:"repair",repaired:"repair",smoking:"smoke",claiming:"claim",argued:"argue",arguing:"argue",killed:"kill",killing:"kill",apologize:"apologize",recommended:"recommend",admiring:"admire",admired:"admire",collecting:"collect",collected:"collect",traveling:"travel",traveled:"travel",travels:"travel",introduced:"introduce",punished:"punish",invited:"invite",inviting:"invite",discussing:"discuss",overtake:"overtake",deceive:"deceive",climbing:"climb",laughing:"laugh",locking:"lock",sharing:"share",improve:"improve",regrets:"regret",remembered:"remember",needs:"need",wants:"want"};
+const SRC={N:"",K:"",U:"",S:""};
+const R=[
+["東海大","N","In many ways, riding a motorcycle is quite different from ( ).",["driving a car","to drive a car","you drive a car","when driving a car"],"prep","from は前置詞なので、後ろは動名詞 driving です。不定詞にも「〜すること」の意味がありますが、前置詞の後ろには置けません。","多くの点で、バイクに乗ることは車を運転することとはまったく異なります。"],
+["北海学園大","N","My mother complains of ( ) too lazy.",["my being","I am","I being","me to be"],"subj","「私が怠惰であること」の「私が」は、動名詞の前に所有格 my（または目的格 me）を置いて表します。主格の I は使えません。complain of〜 で「〜について文句を言う」。","私の母は、私があまりに怠惰だと文句を言います。"],
+["日本大","N","私はこのチームの一員だったことを誇りに思います。 I [ ] team.","O","perf","be proud of〜 で「〜を誇りに思う」。誇りに思うのは今、一員だったのは過去なので、完了動名詞 having been を使います。part of〜 で「〜の一部・一員」。","私はこのチームの一員だったことを誇りに思います。",["am","proud of","having","been","part","of","this"]],
+["日本女子大","N","I am ashamed ( ) kind to the old woman on the train.",["of not having been","not of having been","of having been not","of having not been"],"perf","be ashamed of〜（〜を恥じる）の of の後ろに動名詞。「親切にしなかった」のは恥じている今より前なので完了動名詞。否定の not は having の直前に置きます。","電車内でその老婦人に親切にしなかったことを恥ずかしく思っています。"],
+["神戸松蔭女子学院大（4択に改題）","N","It is useless to try to overtake them. = It is ( ) use ( ) to overtake them.",["no - trying","no - to try","any - trying","of - trying"],"nouse","元は書きかえ問題。It is useless to〜 ＝ It is no use 〜ing で「〜してもむだだ」。It は形式主語で、中身は trying 以下です。","彼らに追いつこうとするなんてむだなことです。"],
+["駒澤大","N","It is no use discussing this matter with them. = There is ( ) in discussing this matter with them.",["no point","no problem","no difference","no more"],"nouse","There is no point (in) 〜ing で「〜してもむだだ・意味がない」。It is no use 〜ing と同じ意味です。","この件について彼らと話し合ってもむだです。"],
+["近畿大","N","彼を待ってもむだなようだ。 There [ ] waiting for him.","O","nouse","There is no sense (in) 〜ing（〜してもむだだ）の is の部分を appears to be（〜のように見える）にかえた形です。","彼を待ってもむだなようです。",["appears","to","be","no","sense","in"]],
+["清泉女子大","N","I will go to my hometown next week. I'm looking forward ( ) my friends then.",["to seeing","see","seeing","to see"],"to","look forward to 〜ing で「〜するのを楽しみに待つ」。この to は前置詞なので、後ろは動名詞 seeing です。to see は×。","私は来週帰郷するつもりです。そのときに友人たちに会うことを楽しみにしています。"],
+["駒澤大","N","I'm nervous. I'm not used ( ) to a large audience.",["to speaking","to speak","in speaking","of speaking"],"to","be used to 〜ing で「〜することに慣れている」。to は前置詞です。used to speak（以前は話したものだ）と区別しましょう。","私は緊張しています。たくさんの聴衆に話をするのに慣れていないのです。"],
+["城西大","N","主な理由は、彼らがクラス討論に参加することに慣れていないことだ。 The main reason is that [ ] a class discussion.","O","to","be accustomed to 〜ing で「〜することに慣れている」。to の後ろは動名詞 participating。participate in〜 で「〜に参加する」。","主な理由は、彼らがクラス討論に参加することに慣れていないことです。",["they","are","not","accustomed","to","participating","in"]],
+["南山大","N","My mother objected ( ) the mountain alone.",["to my climbing","on my climbing","for me to climb","me in climbing"],"to","object to 〜ing で「〜することに反対する」。my は動名詞 climbing の意味上の主語で「私が登ること」。","私の母は、私がひとりでその山に登ることに反対しました。"],
+["玉川大","N","結婚するとなると、男は実際何を考えるものだろうか。 [ ], what does a man really think?","O","to","when it comes to 〜ing で「話が〜することになると」。to は前置詞なので getting married（結婚すること）と動名詞が続きます。","結婚するとなると、男は実際何を考えるものでしょうか。",["When","it","comes","to","getting","married"]],
+["埼玉医科大","N","What do you say ( ) tennis on Sunday?",["to playing","about play","to play","for playing"],"to","What do you say to 〜ing? で「〜するのはいかがですか」。to は前置詞です。How［What］about 〜ing? と同じ意味。","日曜日にテニスをするのはいかがですか。"],
+["桜美林大","N","I had some difficulty ( ) one student from another.",["in telling","and telling","to telling","on telling"],"inom","have difficulty (in) 〜ing で「〜するのに苦労する」。in は省略できますが、in 以外の前置詞は使えません。tell A from B で「AとBを見分ける」。","私は、学生一人ひとりを見分けるのに少々苦労しました。"],
+["立命館大","N","とても珍しいコートなので、それを見つけるのはわけないと思います。 It is a very unusual coat, so I [ ] it.","O","inom","have trouble (in) 〜ing（〜するのに苦労する）。英語では否定を前に出すので、I don't suppose you will have any trouble 〜ing の形にします。","とても珍しいコートなので、それを見つけるのはわけないと思います。",["don't","suppose","you","will","have","any","trouble","finding"]],
+["玉川大","N","Mrs. Robinson was busy ( ) her daughter cook in the kitchen.",["helping","help","to help","for helping"],"inom","be busy (in) 〜ing で「〜するのに忙しい」。help 人 do で「人が〜するのを手伝う」。","ロビンソン夫人は、台所で娘の料理を手伝うのに忙しかった。"],
+["センター試験","N","There is ( ) what will happen to us tomorrow.",["no telling","no having told","not telling","not to tell"],"nouse","There is no 〜ing で「〜することはできない」。tell は「わかる」の意味。no の代わりに not は使えません。","明日、私たちに何が起きるかはわかりません。"],
+["徳島文理大（4択に改題）","N","Needless to say, hunger is the best sauce. = It goes ( ) saying that hunger is the best sauce.",["without","with","for","by"],"idiom","元は書き込み問題。It goes without saying that〜 で「〜は言うまでもない」。Needless to say（言うまでもなく）と同じ意味です。","空腹が最上のソースであることは言うまでもありません。"],
+["東京経大","N","ちょっと頭が痛いので、今日は外出したくないな。 I have a slight headache, so I [ ] today.","O","idiom","feel like 〜ing で「〜したい気がする」。like は前置詞なので後ろは動名詞 going out です。","ちょっと頭が痛いので、今日は外出したくないです。",["don't","feel","like","going","out"]],
+["高崎経大","N","As soon as I arrived at the station, I was able to find him. = ( ) at the station, I was able to find him.",["On arriving","In arriving","With arriving","Without arriving"],"idiom","on 〜ing で「〜するとすぐに」＝ as soon as〜。in 〜ing は「〜するときに」の意味です。","駅に着くとすぐ、私は彼を見つけることができました。"],
+["広島経済大","S","( ) care of their parents is one of the duties of children.",["Taking","Take","Taken","Took"],"noun","文の主語になるのは名詞の働きをする動名詞 Taking です。take care of〜 で「〜の世話をする」。","親の面倒をみることは、子どもの義務の一つです。"],
+["中部大","S","You can improve your health by ( ) more exercise.",["doing","does","to do","do"],"prep","by は前置詞なので後ろは動名詞 doing。by 〜ing で「〜することによって」。to do は前置詞の後ろに置けません。","もっと運動することによって、健康を増進することができます。"],
+["九州産業大","S","The gentleman insisted on ( ) the money.",["my receiving","my reception","me to receive","should receive"],"subj","insist on〜 で「〜を強く主張する」。on の後ろは動名詞で、my が意味上の主語「私が受け取ること」です。","その紳士は、私にお金を受け取れと言ってききませんでした。"],
+["立命館大","S","彼はその男を殺した容疑で逮捕された。 He [ ] the man.","O","perf","on suspicion of〜 で「〜の容疑で」。殺したのは逮捕されたより前なので、完了動名詞 having killed を使います。","彼はその男を殺した容疑で逮捕されました。",["was","arrested","on","suspicion","of","having","killed"]],
+["工学院大","S","I am not at all used to ( ) like that.",["being treated","treated","treating","treat"],"pass","be used to の to は前置詞なので動名詞。「扱われること」なので受け身の being treated です。","私はそんなふうに扱われることにまったく慣れていません。"],
+["近畿大","S","In the event of ( ), we'll have to find someone else.",["Jim not coming","coming not Jim","not Jim coming","Jim coming not"],"neg","in the event of〜 で「〜の場合には」。意味上の主語 Jim を前に置き、否定の not は動名詞 coming の直前です。","ジムが来ない場合には、だれか他の人を見つけなければなりません。"],
+["愛知学院大（4択に改題）","S","夏休みが近づいているので、友達に会うのが楽しみです。 As the summer vacation approaches, I'm looking ( ) to meeting my friends.",["forward","ahead","up","out"],"to","元は書き込み問題。look forward to 〜ing で「〜するのを楽しみに待つ」。","夏休みが近づいているので、友達に会うのが楽しみです。"],
+["南山大","S","I am ( ) to staying up late at night.",["accustomed","enthusiastic","ordinary","usual"],"to","be accustomed to 〜ing で「〜することに慣れている」。stay up は「寝ずに起きている」。","私は夜遅くまで起きていることに慣れています。"],
+["東京電機大","S","I can use a computer, but when it comes ( ) them, I know nothing.",["to repairing","repair","for repairing","being repaired"],"to","when it comes to 〜ing で「話が〜することになると」。to の後ろは動名詞 repairing です。","私はコンピューターを使うことはできますが、修理するということになると何もわかりません。"],
+["摂南大","S","No one objected ( ) the mountain.",["to climbing","climb","for climbing","to climb"],"to","object to 〜ing で「〜することに反対する」。to は前置詞なので to climb は×。","その山に登ることにだれも反対しませんでした。"],
+["京都産業大","S","What do you say ( ) a rest?",["to having","have","having","to have"],"to","What do you say to 〜ing? で「〜してはどうですか」。have a rest は「ひと休みする」。","ひと休みしてはどうですか。"],
+["青山学院大","S","We had a lot of difficulty ( ) his new house.",["trying to find","to try arriving","to try to find","trying to arrive"],"inom","have difficulty (in) 〜ing。difficulty の後ろは動名詞 trying で、try to find で「見つけようとする」。arrive は at が必要なので trying to arrive は×。","私たちは彼の新居を見つけるのにとても苦労しました。"],
+["高知大","S","多くの日本人は、大部分の時間を生きるために働いて過ごす。 [ ].","O","inom","spend 時間 (in) 〜ing で「〜して時間を過ごす」。most of their time（彼らの時間の大部分）の後に working、最後に目的の to live を置きます。","多くの日本人は、大部分の時間を生きるために働いて過ごします。",["Many","Japanese","people","spend","most","of","their","time","working","to","live"]],
+["流通科学大","S","I'm busy ( ) for the next exam.",["preparing","to prepare","about preparing","prepared"],"inom","be busy (in) 〜ing で「〜するのに忙しい」。in preparing なら正解ですが、about preparing は×です。","私は今度の試験の準備に忙しいです。"],
+["佛教大","S","It is impossible to tell when an earthquake will occur. = There is ( ) when an earthquake will happen.",["no telling","nothing to tell","not to tell","no teller"],"nouse","There is no 〜ing ＝ It is impossible to〜 で「〜することはできない」。","地震がいつ起こるかはわかりません。"],
+["高知大（4択に改題）","S","私をだまそうとしても無駄です。 It is no ( ) trying to deceive me.",["use","matter","way","purpose"],"nouse","元は書き込み問題。It is no use［good］〜ing で「〜してもむだだ」。","私をだまそうとしてもむだです。"],
+["佛教大","S","There is no ( ) continuing such a fruitless argument.",["point in","aim for","purpose of","meaning on"],"nouse","There is no point (in) 〜ing で「〜してもむだだ」。fruitless は「実りのない」。","そのような実りのない議論を続けてもむだです。"],
+["中京大","S","This novel is worth ( ).",["reading","read","to read","to be read"],"idiom","be worth 〜ing で「〜する価値がある」。主語の novel は「読まれる」側ですが、to be read や being read にはしません。","この小説は読む価値があります。"],
+["専修大（4択に改題）","S","It is a profession that he himself chose. = It is a profession of ( ) ( ) choosing.",["his - own","him - self","his - self","its - own"],"idiom","元は書きかえ問題。of one's own 〜ing で「自分で〜した」。profession は「（専門的な）職業」。","それは彼が自分で選んだ職業です。"],
+["武庫川女子大","S","昨日あまりにも疲れていたので、私は一言も話す気になりませんでした。 Yesterday, I was so [ ].","O","idiom","so … that〜（とても…なので〜）の that の後ろに、feel like 〜ing（〜したい気がする）の否定を続けます。","昨日あまりにも疲れていたので、私は一言も話す気になりませんでした。",["tired","that","I didn't","feel","like","speaking","a word"]],
+["九州国際大","S","健康が富に勝ることは言うまでもない。 It [ ] above wealth.","O","idiom","It goes without saying that〜 で「〜は言うまでもない」。that の後ろに health is above wealth が続きます。","健康が富に勝ることは言うまでもありません。",["goes","without","saying","that","health","is"]],
+["佛教大","S","As soon as he saw a police officer, he tried to run away. = ( ) seeing a police officer, he tried to run away.",["On","At","In","With"],"idiom","on 〜ing ＝ as soon as〜 で「〜するとすぐに」。","彼は警官を見るとすぐに逃げようとしました。"],
+["四天王寺国際仏教大","U","友情とはお互いの問題を進んで共有することです。 Friendship [ ] each other's troubles.","O","noun","be willing to〜（進んで〜する）の be を動名詞 being にして、is の補語にします。","友情とはお互いの問題を進んで共有することです。",["is","being","willing","to","share"]],
+["京都学園大","U","The time for ( ) the problem is over; now we must act.",["discussing","discuss","to discuss","discussion"],"prep","for は前置詞なので動名詞 discussing。discussion は名詞なので、後ろに目的語 the problem をとれません。","その問題を議論する時は終わりました。今私たちは行動しなければなりません。"],
+["学習院大（4択に改題）","U","彼はだれにも見られることなく部屋を出た。 He left the room without ( ) seen by anybody.",["being","been","having","be"],"pass","元は書き込み問題。「見られること」は受け身の動名詞 being seen。without の後ろなので動名詞です。","彼はだれにも見られることなく部屋を出ました。"],
+["星薬科大","U","He insisted on ( ) a doctor.",["me seeing","that I should see","me to see","I seeing"],"subj","on の後ろは動名詞。意味上の主語は目的格 me（所有格 my も可）。前置詞の後ろに that 節は置けません。","私は医者に診てもらうべきだと、彼は主張しました。"],
+["京都産業大","U","He could not bear to think of ( ) to that cruel man.",["his dog being sold","his sold dog","his dog selling","to sell his dog"],"subj","意味上の主語 his dog の後に、「売られること」を表す受け身の動名詞 being sold を置きます。","自分のイヌがあの残忍な男に売られると思うと、彼には耐えられませんでした。"],
+["関西大（4択に改題）","U","I am ashamed that I did such a thing. = I am ashamed of ( ) ( ) such a thing.",["having - done","to - have","have - done","being - done"],"perf","元は書きかえ問題。恥じているのは今（am）、したのは過去（did）なので、完了動名詞 having done にします。","私はそんなことをしたことを恥じています。"],
+["玉川大","U","We talked about ( ) on our regular trip this summer.",["not going","not to go","going not","doing not go"],"neg","about は前置詞なので動名詞。否定は not を動名詞の直前に置いて not going です。","私たちは今年の夏は定例の旅行に出かけないことを話し合いました。"],
+["日本大","U","こんなに長い間手紙を書かなかったことを心からおわびします。 I sincerely apologize for [ ] such a long time.","O","perf","書かなかったのはおわびする今より前なので完了動名詞。否定は not having written。write 人 で「人に手紙を書く」、for は期間を表します。","こんなに長い間手紙を書かなかったことを心からおわびします。",["not","having","written","you","for"]],
+["大東文化大（4択に改題）","U","It is impossible to tell when an earthquake will occur. = There is ( ) ( ) when an earthquake will occur.",["no - telling","not - telling","no - tell","not - to tell"],"nouse","元は書きかえ問題。It is impossible to〜 ＝ There is no 〜ing で「〜することはできない」。","地震がいつ起こるかはわかりません。"],
+["高岡法科大","U","It is no use ( ) her any advice.",["giving","by giving","give","of giving"],"nouse","It is no use 〜ing で「〜してもむだだ」。It は形式主語で、中身は giving 以下です。","彼女に助言を与えてもむだです。"],
+["駒澤大","U","There's no point ( ) a piano if you never play it.",["in having","to have","of having","for having"],"nouse","There is no point (in) 〜ing。省略できるのは in だけで、ほかの前置詞は使えません。","弾かないのならピアノを持っていてもむだです。"],
+["流通経済大（4択に改題）","U","As soon as I arrived at the city, I visited him. = ( ) arriving at the city, I visited him.",["On","In","At","For"],"idiom","元は書き込み問題。on［upon］〜ing ＝ as soon as〜 で「〜するとすぐに」。","その都市に到着するとすぐ、私は彼を訪ねました。"],
+["愛媛大（4択に改題）","U","Needless to say, health is above wealth. = It goes ( ) saying that health is above wealth.",["without","with","for","against"],"idiom","元は書き込み問題。It goes without saying that〜 ＝ Needless to say, 〜 で「〜は言うまでもない」。","言うまでもなく、健康は富に勝ります。"],
+["名古屋大（4択に改題）","U","場所を入れ替わってみたらどうかな。 How ( ) changing places?",["about","for","to","with"],"to","元は書き込み問題。How about 〜ing? で「〜してはどうですか」。What do you say to 〜ing? と同じ意味です。","場所を入れ替わってみたらどうかな。"],
+["千葉工大（4択に改題）","K","It is interesting to collect stamps. = ( ) stamps is interesting.",["Collecting","Collected","Collect","To collecting"],"noun","元は2択。「切手を集めること」が主語なので動名詞 Collecting。It is〜 to collect stamps と同じ意味です。","切手を集めることはおもしろいです。"],
+["獨協大（4択に改題）","K","I promised ( ) at Tokyo Station by eight.",["to be","being","be","been"],"tonly","元は2択。promise（約束する）は「これから〜する」ことなので、不定詞だけをとる動詞です。","私は8時までに東京駅に来ると約束しました。"],
+["旭川大（4択に改題）","K","Americans enjoy ( ) football.",["playing","to play","play","played"],"gonly","元は2択。enjoy は動名詞だけをとる動詞です。","アメリカ人はフットボールをすることを楽しみます。"],
+["東京工科大（4択に改題）","K","You can't live very long without ( ).",["eating","to eat","eat","eaten"],"prep","元は3択。without は前置詞なので、後ろは動名詞の eating です。","食べなければ、あまり長くは生きられません。"],
+["松山大（4択に改題）","K","Kate had lunch after ( ).",["taking a shower","took a shower","take a shower","to take a shower"],"prep","元は2択。after は前置詞なので、後ろの動詞は動名詞 taking にします。","ケイトはシャワーを浴びた後で昼食をとりました。"],
+["金沢工大（4択に改題）","K","The old woman was afraid of ( ) airplanes.",["riding","ride","rode","to ride"],"prep","元は3択。be afraid of 〜ing で「〜するのをこわがる」。of の後ろは動名詞です。","その老婦人は飛行機に乗るのをこわがっていました。"],
+["東海大（4択に改題）","K","My father complains of ( ) too lazy.",["my being","I being","I am","me to be"],"subj","元は2択。意味上の主語は所有格 my（目的格 me）。主格の I は使えません。","父は、私があまりに怠惰だと文句を言います。"],
+["日本工大（4択に改題）","K","Susan insisted on ( ) telling him the truth.",["me","I","mine","myself"],"subj","元は3択。意味上の主語は所有格か目的格。選択肢の中では目的格の me です。","スーザンは、私が彼に本当のことを言うべきだと言いはりました。"],
+["東京国際大（4択に改題）","K","The students denied ( ) the window.",["having broken","to have broken","have broken","broke"],"perf","元は2択。deny は動名詞をとる動詞。割ったのは否定したより前なので完了動名詞 having broken です。","生徒たちは窓を割ったことを否定しました。"],
+["東京成徳大","K","I apologize for ( ) sooner.",["not coming","didn't come","having not come","not to come"],"neg","for は前置詞なので動名詞。否定は not を動名詞の直前に置いて not coming です。","もっと早く来なかったことをおわびします。"],
+["大阪産業大（4択に改題）","K","She went out of the room without ( ) by anyone present there.",["being noticed","noticing","to be noticed","noticed"],"pass","元は2択。by anyone（だれによっても）があるので「気づかれること」という受け身の being noticed です。","彼女はそこにいただれにも気づかれずに部屋を出ていきました。"],
+["駿河台大（4択に改題）","K","Janet is preparing ( ) with her aunt.",["to live","living","live","lived"],"tonly","元は2択。prepare to〜 で「〜する準備をする」。これから先のことなので不定詞です。","ジャネットはおばさんと暮らす準備をしています。"],
+["東京電機大（4択に改題）","K","One of these days I hope ( ) a book about my travels.",["to write","writing","write","written"],"tonly","元は2択。hope は不定詞だけをとる動詞です。","いつか自分の旅行について本を書きたいと思っています。"],
+["摂南大（4択に改題）","K","The child denied ( ) the window.",["breaking","to break","break","broke"],"gonly","元は2択。deny（否定する）は動名詞だけをとる動詞です。","その子は窓を割ったことを否定しました。"],
+["芝浦工大（4択に改題）","K","Are you going to postpone ( ) to America?",["going","to go","go","gone"],"gonly","元は2択。postpone（延期する）は動名詞だけをとる動詞です。","アメリカに行くのを延期するつもりですか。"],
+["立命館大（4択に改題）","K","He escaped ( ).",["being punished","to being punished","to be punished","punishing"],"gonly","元は2択。escape（免れる）は動名詞をとります。「罰せられること」なので受け身の being punished です。","彼は罰を受けずにすみました。"],
+["大阪産業大（4択に改題）","K","I usually avoid ( ) during rush hour.",["traveling","to travel","travel","traveled"],"gonly","元は2択。avoid（さける）は動名詞だけをとる動詞です。","私はふだんラッシュ時に移動するのをさけています。"],
+["関東学院大（4択に改題）","K","I remember ( ) tennis with him two years ago.",["playing","to play","play","played"],"diff","元は2択。two years ago（2年前）なので「したことを覚えている」。remember 〜ing です。","私は2年前に彼とテニスをしたことを覚えています。"],
+["東京電機大（4択に改題）","K","Please remember ( ) me at seven tomorrow morning.",["to call","calling","call","called"],"diff","元は2択。明日の朝のことなので「忘れずに〜する」の remember to〜 です。","明日の朝7時に忘れずに電話してください。"],
+["東邦大","K","Don't forget ( ) an umbrella. The forecast says it will rain in the afternoon.",["to take","take","taken","taking"],"diff","これからのことなので forget to〜「〜するのを忘れる」。forget 〜ing は「（過去に）したことを忘れる」です。","かさを持っていくのを忘れないでね。天気予報では午後に雨が降るそうです。"],
+["沖縄国際大（4択に改題）","K","When the teacher entered the room, the students stopped ( ).",["talking","to talk","talk","talked"],"diff","元は2択。stop 〜ing で「〜するのをやめる」。stop to talk は「話すために立ち止まる」になります。","先生が教室に入ってくると、生徒たちは話すのをやめました。"],
+["早大（4択に改題）","K","I don't feel ( ) waiting any longer.",["like","necessary","after","for"],"idiom","元は5択。feel like 〜ing で「〜したい気がする」。like は前置詞です。","もうこれ以上待つ気になれません。"],
+["センター試験","K","It was nice to see you, and I look forward to ( ) from you.",["hearing","be heard","having heard","hear"],"to","look forward to の to は前置詞なので動名詞 hearing。hear from〜 で「〜から連絡をもらう」。","お会いできてよかったです。お便りを楽しみにしています。"],
+["日本大（4択に改題）","K","This computer needs ( ) at once.",["repairing","to repair","repaired","being repaired"],"pass","元は2択。物が主語の need 〜ing は「〜される必要がある」。needs repairing ＝ needs to be repaired です。","このコンピューターはすぐに修理する必要があります。"],
+["創価大","K","It's no use ( ) with her ... she won't listen.",["arguing","argue","to arguing","argued"],"nouse","It is no use 〜ing で「〜してもむだだ」。","彼女と言い争ってもむだです…聞こうとしないのですから。"],
+["上智大","K","Since Ann started to live alone, she had to get used ( ) by herself.",["to cooking","cooking","to cook","cook"],"dist","get used to 〜ing で「〜することに慣れる」。to は前置詞なので to cook は×です。","アンはひとり暮らしを始めてから、自分で料理することに慣れなければなりませんでした。"],
+["創価大（4択に改題）","K","I'm not accustomed ( ) up so early.",["to getting","getting","to get","get"],"to","元は2択。be accustomed to 〜ing で「〜することに慣れている」。","私はそんなに早く起きることに慣れていません。"],
+["東京家政大（4択に改題）","K","This novel is worth ( ).",["reading","to read","to be read","read"],"idiom","元は2択。be worth 〜ing で「〜する価値がある」。","この小説は読む価値があります。"],
+["拓殖大（4択に改題）","K","She couldn't ( ) laughing at his awful clothes.",["help","but","stop to","avoid to"],"nouse","元は2択。cannot help 〜ing で「〜せずにはいられない」。but なら could not but laugh（原形）になります。","彼女は彼のひどい服を見て笑わずにはいられませんでした。"],
+["立命館大","K","On ( ) the classroom, I asked my friend what was going on.",["entering","enter","entered","entrance"],"idiom","on 〜ing で「〜するとすぐに」。on は前置詞なので動名詞 entering です。","教室に入るとすぐに、私は友達に何が起きているのかたずねました。"],
+["札幌大（4択に改題）","K","Would you mind ( ) me your bicycle?",["lending","to lend","to lending","lend"],"gonly","元は3択。mind は動名詞をとる動詞。Would you mind 〜ing? で「〜していただけませんか」。","自転車を貸していただけませんか。"],
+["足利工大（4択に改題）","K","Do you mind if I open the door? = Do you mind ( ) ( ) the door?",["my - opening","I - opening","me - to open","my - to open"],"subj","元は書きかえ問題。「私が開けること」は意味上の主語 my（me）＋動名詞 opening です。","ドアを開けてもいいですか。"],
+["富山医科大（4択に改題）","K","How about going on a picnic tomorrow? = What would you ( ) to going on a picnic tomorrow?",["say","think","tell","talk"],"to","元は書き込み問題。What do［would］you say to 〜ing? ＝ How about 〜ing? で「〜するのはどうですか」。","明日ピクニックに行くのはどうですか。"],
+["日本工大（4択に改題）","K","The woman doctor was beautiful besides ( ) kind.",["being","she is","to be","be"],"prep","元は2択。besides（〜のうえに）は前置詞なので、後ろは動名詞 being です。","その女医さんは親切なうえに美しかった。"],
+["大阪学院大","K","I'm proud of ( ) a civil servant.",["being","to be","to have been","be"],"prep","of は前置詞なので動名詞 being。前置詞の後ろに不定詞は置けません。civil servant は「公務員」。","私は公務員であることを誇りに思っています。"],
+["玉川大","K","As is usual, Ken objected to ( ) what he was told.",["doing","do","did","done"],"to","object to 〜ing で「〜することに反対する」。to は前置詞なので後ろは動名詞です。","いつものように、ケンは言われたことをするのをいやがりました。"],
+["近畿大","K","Many people are claiming ( ) the Internet.",["to have invented","having invented","inventing","to invent"],"tonly","claim（主張する）はふつう不定詞をとります。発明したのは主張している今より前なので、完了不定詞 to have invented です。","多くの人が、インターネットを発明したのは自分だと主張しています。"],
+["日本女子大","K","I do not like ( ) those things by him in such a rude manner.",["being told","having told","telling","to tell"],"pass","by him（彼によって）があるので「言われること」。受け身の動名詞 being told です。","私はあんなに無礼なやり方で彼にそんなことを言われるのは好きではありません。"],
+["センター試験","K","\"Haven't we met somewhere before?\" \"Yes, I remember ( ) you at the party last week.\"",["meeting","of meeting","to meet","to meeting"],"diff","last week（先週）のことなので「会ったことを覚えている」。remember 〜ing です。","「以前どこかでお会いしませんでしたか」「ええ、先週パーティーでお会いしたのを覚えています」"],
+["日本文理大（4択に改題）","K","After you finish writing, remember ( ) over your answers to make sure there are no mistakes.",["to look","looking","look","looked"],"diff","元は2択。これからのことなので「忘れずに〜する」の remember to〜。look over〜 で「〜に目を通す」。","書き終えたら、間違いがないか忘れずに答えを見直しなさい。"],
+["城西大（4択に改題）","K","Almost everybody fails ( ) the driver's test on the first try.",["to pass","passing","pass","passed"],"tonly","元は2択。fail to〜 で「〜しそこなう・〜できない」。fail は不定詞をとります。","ほとんどの人が運転免許の試験に1回目では合格できません。"],
+["東海大（4択に改題）","K","We are going to play tennis tomorrow if it ( ).",["stops raining","stops to rain","stop raining","stopped to rain"],"diff","元は2択。stop 〜ing で「〜するのをやめる」→「雨がやむ」。stop to rain は「雨が降るために立ち止まる」になってしまいます。","雨がやめば、明日テニスをする予定です。"],
+["上智短大","K","He stopped ( ) someone the way, but no one paid attention to him.",["to ask","for asking","to asking","to have asked"],"diff","stop to〜 で「〜するために立ち止まる」。to ask は目的を表す不定詞です。","彼は道をたずねようと立ち止まりましたが、だれも彼に気をとめませんでした。"],
+["東京工芸大","K","This typewriter wants ( ).",["repairing","to repair","of repair","repaired"],"pass","物が主語の want［need］〜ing は「〜される必要がある」。wants repairing ＝ needs to be repaired です。","このタイプライターは修理する必要があります。"],
+["昭和女子大","K","I got nervous because I was not used to ( ) to a large audience.",["speaking","have spoken","be spoken","speak"],"to","be used to 〜ing で「〜することに慣れている」。to は前置詞です。","私はたくさんの聴衆に話すことに慣れていなかったので、緊張しました。"],
+["東北学院大","K","Three years have passed since I came here, so I got accustomed ( ) alone.",["to living","live","living","to live"],"to","get accustomed to 〜ing で「〜することに慣れる」。to は前置詞なので to live は×です。","ここに来て3年たったので、私はひとり暮らしに慣れました。"],
+["南山大","K","Your father's advice is really worth ( ).",["listening to","to listen to","listening","being listened"],"idiom","be worth 〜ing。listen to your father's advice（お父さんの助言に耳を傾ける）なので、最後の to を忘れないようにします。","お父さんの助言は本当に耳を傾ける価値があります。"],
+["近畿大","K","Few works in this art museum are ( ) of admiration.",["worthy","proud","aware","rich"],"idiom","be worthy of〜 で「〜に値する」。worth 〜ing と同じく「〜の価値がある」を表します。","この美術館には、称賛に値する作品はほとんどありません。"],
+["上智短大","K","I don't mind ( ) my car.",["his using","him to use","for him to use","for his using"],"subj","mind は動名詞をとる動詞。「彼が使うこと」は意味上の主語 his（him）＋using です。","彼が私の車を使ってもかまいません。"],
+["中央大","K","間違うのを恐れずに英語を話すようにしたらよい。 I advise you to speak [ ] mistakes.","O","prep","without 〜ing（〜しないで）の後ろに being afraid of（〜を恐れる）を置き、of の後ろも動名詞 making にします。","間違うのを恐れずに英語を話すようにしたらよいですよ。",["English","without","being","afraid","of","making"]],
+["立正大","K","私は宿題をしなかったことに言いわけができない。 I have [ ].","O","perf","have no excuse for〜 で「〜の言いわけができない」。しなかったのは過去なので完了動名詞の否定 not having done です。","私は宿題をしなかったことに言いわけができません。",["no","excuse","for","not","having","done","my","homework"]],
+["東北学院大","K","彼女の説明が説得力のあるものだったので、我々としては彼女を信じるしかなかった。 Her explanation was so convincing [ ] her.","O","nouse","cannot but＋原形 ＝ cannot help 〜ing で「〜せずにはいられない・〜するしかない」。so … that〜 の that の後に続けます。","彼女の説明は説得力があったので、私たちは彼女を信じるしかありませんでした。",["that","we","could","not","but","believe"]],
+["東京工科大","K","散歩でもしてみてはいかがですか。 What [ ] a walk?","O","to","What do you say to 〜ing? で「〜してはいかがですか」。go for a walk は「散歩に行く」。","散歩でもしてみてはいかがですか。",["do","you","say","to","going","for"]],
+["足利工大（4択に改題）","K","He insisted that I should attend the meeting. = He insisted ( ) ( ) attending the meeting.",["on - my","on - I","in - my","to - me"],"subj","元は書きかえ問題。insist on 〜ing（〜を主張する）。「私が出席すること」は意味上の主語 my（me）＋attending です。","彼は、私がその会議に出席すべきだと主張しました。"],
+["中央大（4択に改題）","K","私はパーティーで彼女に紹介されたのを覚えています。 I remember ( ) ( ) to her at a party.",["being - introduced","having - introduce","been - introduced","to - introduce"],"pass","元は書き込み問題。remember 〜ing（〜したことを覚えている）。「紹介されたこと」は受け身の動名詞 being introduced です。","私はパーティーで彼女に紹介されたのを覚えています。"],
+["福島大（4択に改題）","K","It is impossible to know what she will do next. = There is ( ) ( ) what she will do next.",["no - knowing","not - knowing","no - know","nothing - knowing"],"nouse","元は書きかえ問題。It is impossible to〜 ＝ There is no 〜ing で「〜することはできない」。","彼女が次に何をするかはわかりません。"]
+];
+const O=[
+["( ) English every day is important.",["Studying","Study","Studied","Studies"],"noun","文の主語には動名詞 Studying を使います。動詞は単数あつかいの is です。","毎日英語を勉強することは大切です。"],
+["My job is ( ) care of the animals in this zoo.",["taking","took","taken","takes"],"noun","is の後ろで「世話をすること」という補語になる動名詞 taking です。","私の仕事はこの動物園の動物の世話をすることです。"],
+["Reading books ( ) me happy.",["makes","make","making","are making"],"noun","主語 Reading books は「本を読むこと」という1つのことなので、単数の makes です。","本を読むことは私を幸せにします。"],
+["It's nice ( ) you.",["meeting","to meeting","met","meets"],"noun","It は形式主語で、中身は meeting you です。It's nice meeting you. は別れるときのあいさつ。","お会いできてよかったです。"],
+["Seeing is ( ).",["believing","believe","to believing","believed"],"noun","「見ることは信じることだ（百聞は一見にしかず）」。主語と補語をそろえて動名詞にします。","百聞は一見にしかず。"],
+["His favorite activity is ( ) novels.",["reading","read","to reading","reads"],"noun","is の後ろの補語として動名詞 reading を使います。","彼が何より好んで行うことは小説を読むことです。"],
+["I like ( ) pictures of flowers.",["taking","took","taken","takes"],"noun","like の目的語として動名詞 taking を使います（to take も可）。","私は花の写真を撮るのが好きです。"],
+["Brush your teeth before ( ) to bed.",["going","go","to go","went"],"prep","before は前置詞なので、後ろは動名詞 going です。","寝る前に歯をみがきなさい。"],
+["Alice has a habit of ( ) her nails.",["biting","bite","to bite","bit"],"prep","of は前置詞なので動名詞 biting。a habit of 〜ing で「〜する癖」。","アリスには爪をかむ癖があります。"],
+["Yuji is good at ( ) English.",["speaking","speak","to speak","spoke"],"prep","be good at 〜ing で「〜するのが得意だ」。at は前置詞です。","ユウジは英語を話すのが得意です。"],
+["I'm tired of ( ) her long talks.",["hearing","hear","to hear","heard"],"prep","be tired of 〜ing で「〜するのにうんざりしている」。","私は彼女の長話を聞くのにうんざりしています。"],
+["I'm fond of ( ) pictures.",["taking","take","to take","took"],"prep","be fond of 〜ing で「〜するのが好きだ」。of の後ろは動名詞です。","僕は写真を撮るのが好きです。"],
+["She left without ( ) goodbye.",["saying","say","to say","said"],"prep","without 〜ing で「〜しないで」。","彼女はさよならを言わずに去りました。"],
+["Ben left the room without ( ) a word.",["saying","to say","said","say"],"prep","without saying a word で「一言も言わずに」。","ベンは一言も言わずに部屋を出ました。"],
+["Excuse me for ( ) on time.",["not coming","coming not","not come","not to come"],"neg","for の後ろは動名詞。否定は not を動名詞の直前に置きます。","時間どおりに来なくてごめんなさい。"],
+["I regret ( ) to the party.",["not going","going not","not go","to not go"],"neg","「行かなかったことを後悔している」は regret not going です。","私はパーティーに行かなかったことを後悔しています。"],
+["( ) your bad habit.",["Not coming on time is","Coming not on time is","Not to coming on time is","Not come on time is"],"neg","「時間どおりに来ないこと」は Not coming on time。これが主語です。","時間どおりに来ないのは君の悪い癖だ。"],
+["He is afraid of ( ) new friends.",["not making","making not","not make","to not make"],"neg","be afraid of の後ろは動名詞。否定は not making です。","彼は新しい友達ができないのではないかと心配しています。"],
+["She insisted on ( ) the work by herself.",["not doing","doing not","not to do","to not do"],"neg","insist on の後ろは動名詞。否定は not doing です。","彼女はその仕事を一人でしないと言いはりました。"],
+["I'm sorry for ( ) you.",["never writing to","writing never to","never to write","not write to"],"neg","never も not と同じく動名詞の直前に置きます。","一度もお便りしなくてごめんなさい。"],
+["I'm happy about ( ) the volleyball team.",["not joining","joining not","not join","to not join"],"neg","about の後ろは動名詞。否定は not joining です。","私はバレーボール部に入らないことを喜んでいます。"],
+["Ann is proud of ( ) being a lawyer.",["her father","she father","her father is","father of her"],"subj","「父親が弁護士であること」。意味上の主語 her father を動名詞 being の前に置きます。","アンは父親が弁護士であることを誇りに思っています。"],
+["Jack insists on ( ) attending the meeting in his place.",["my","I","mine","to me"],"subj","意味上の主語は所有格 my（目的格 me）です。","ジャックは、彼の代わりに私がその会に出席するようにと言ってききません。"],
+["I object to ( ) keeping company with Bill.",["your","you are","yours","to you"],"subj","「君がビルと付き合うこと」。意味上の主語は所有格 your（目的格 you）です。","私は君がビルと付き合うのは反対だ。"],
+["Sam often complains of ( ) being too small.",["his room","his room is","he room","room his"],"subj","意味上の主語が物（his room）のときは、そのままの形を動名詞の前に置きます。","サムは自分の部屋が狭すぎるとよく不平を言っています。"],
+["I hate ( ) listening when I'm telephoning.",["anyone","anyone's are","anyone is","for anyone"],"subj","anyone のように 's をとらない語は、そのまま意味上の主語にします。","私は電話をかけているとき、ほかの人に聞かれるのが嫌いです。"],
+["Would you mind ( ) opening the window?",["my","I","mine","for me"],"subj","「私が窓を開けること」。意味上の主語 my（me）を opening の前に置きます。","窓を開けてもかまいませんか。"],
+["Thank you ( ) me tonight.",["for calling","to call","for call","calling for"],"subj","お礼を言う相手 you が電話をした人なので、意味上の主語は書きません。for calling で「電話をくれて」。","今夜は電話をくれてありがとう。"],
+["Meg is proud of ( ) a regular player on the team.",["having been","to have been","have been","had been"],"perf","「（以前に）レギュラー選手だった」ことを今誇りに思っています。前のことなので完了動名詞 having been。","メグはチームのレギュラー選手だったことを誇りに思っています。"],
+["He denies that he broke the window. = He denies ( ) the window.",["having broken","to have broken","having break","broken"],"perf","否定しているのは今、割ったのは過去。時のずれがあるので having broken です。","彼は窓を割ったことを否定しています。"],
+["Jim was ashamed of ( ) such a silly question.",["having asked","to have asked","ask","have asked"],"perf","恥ずかしく思った（過去）より前に質問したので、完了動名詞 having asked です。","ジムはそんなばかげた質問をしたことが恥ずかしかった。"],
+["My brother is angry at ( ) in the game.",["having been beaten","having beaten","being beat","to have beaten"],"perf","「負かされた」のは前のことで、しかも受け身。having been＋過去分詞です。","弟は試合に負けたことに腹をたてています。"],
+["I admitted ( ) him.",["meeting","to meet","to have met","met"],"perf","admit（認める）は動名詞をとります。admit は前のことを認める動詞なので、単純形 meeting でも「会った」の意味になります（having met も可）。","私は彼に会ったことを認めました。"],
+["She regrets that she didn't study harder. = She regrets ( ) harder.",["not having studied","having not study","not to have studied","not studied"],"perf","後悔しているのは今、勉強しなかったのは過去。not having studied です。","彼女はもっと一生けんめい勉強しなかったことを後悔しています。"],
+["He was proud that he had won the prize. = He was proud of ( ) the prize.",["having won","winning to","to have won","had won"],"perf","誇りに思った（過去）より前に賞をとったので、完了動名詞 having won です。","彼はその賞をとったことを誇りに思っていました。"],
+["I hate ( ) like a child.",["being treated","treating","to treating","treated"],"pass","「子ども扱いされること」は受け身の動名詞 being treated です。","私は子ども扱いされるのは大嫌いです。"],
+["The wall wants ( ).",["painting","to paint","painted","being painted"],"pass","物＋want〜ing で「〜される必要がある」。wants painting ＝ needs to be painted。","その壁はペンキを塗る必要があります。"],
+["Your hair needs cutting. = Your hair needs ( ).",["to be cut","to cut","being cut","be cut"],"pass","need 〜ing ＝ need to be＋過去分詞。cut の過去分詞は cut です。","君の髪は切る必要がありますね。"],
+["I like ( ) by many people.",["being watched","watching","to watching","watched"],"pass","by many people があるので「見られること」。being watched です。","私はたくさんの人に見られるのが好きです。"],
+["She narrowly escaped ( ) in the accident.",["being killed","killing","to be killed","killed"],"pass","escape は動名詞をとります。「殺されること」なので受け身の being killed です。","彼女はその事故であやうく死を免れました。"],
+["He was afraid of ( ) by his teacher.",["being scolded","scolding","to scold","scolded"],"pass","by his teacher があるので「しかられること」。being scolded です。","彼は先生にしかられるのをこわがっていました。"],
+["My bag needs mending. = My bag needs ( ).",["to be mended","to mend","being mended","mend"],"pass","need 〜ing ＝ need to be＋過去分詞で「〜される必要がある」。","私のかばんは修理する必要があります。"],
+["I finished ( ) the report.",["writing","to write","write","written"],"gonly","finish（終える）は動名詞だけをとる動詞です。","私はレポートを書き終えました。"],
+["I missed ( ) my e-mail for a few days.",["checking","to check","check","checked"],"gonly","miss（しそこなう）は動名詞をとります。","私は2、3日メールのチェックができませんでした。"],
+["You should avoid ( ) a person after ten at night.",["calling","to call","call","called"],"gonly","avoid（さける）は動名詞だけをとる動詞です。","夜10時以降に人に電話するのはさけるべきです。"],
+["Would you mind opening the window? — ( )",["No, not at all.","Yes, I mind.","Yes, please.","No, I mind."],"gonly","mind は「いやがる」なので、「いいですよ」と答えるときは No, not at all. や Certainly not. と否定で答えます。","窓を開けていただけませんか。—ええ、いいですよ。"],
+["I'm considering ( ) a new car.",["buying","to buy","buy","bought"],"gonly","consider（よく考える）は動名詞をとります。","私は新しい車を買うことを考えています。"],
+["She suggested ( ) a break.",["taking","to take","take","took"],"gonly","suggest（提案する）は動名詞をとります。","彼女は休憩をとることを提案しました。"],
+["You should practice ( ) the piano every day.",["playing","to play","play","played"],"gonly","practice（練習する）は動名詞をとります。","毎日ピアノを弾く練習をするべきです。"],
+["Bob offered ( ) me to lunch.",["to treat","treating","treat","treated"],"tonly","offer（申し出る）は不定詞だけをとる動詞です。","ボブは私に昼食をおごってあげようと言ってくれました。"],
+["I didn't mean ( ) that.",["to say","saying","say","said"],"tonly","mean to〜 で「〜するつもりである」。不定詞をとります。","そんなことを言うつもりはなかったのです。"],
+["I don't care ( ) to such a place alone.",["to go","going","go","gone"],"tonly","care to〜 で「〜したいと思う（否定・疑問文で）」。不定詞をとります。","私はそんな場所にひとりで行きたくありません。"],
+["He managed ( ) the last train.",["to catch","catching","catch","caught"],"tonly","manage to〜 で「なんとか〜する」。","彼はなんとか終電に間に合いました。"],
+["She pretended ( ) asleep.",["to be","being","be","been"],"tonly","pretend to〜 で「〜するふりをする」。","彼女は眠っているふりをしました。"],
+["It began ( ).",["raining","rain","rained","rains"],"tonly","begin は不定詞も動名詞もとります。began raining ＝ began to rain。","雨が降り始めました。"],
+["We can't afford ( ) a new house.",["to buy","buying","buy","bought"],"tonly","can't afford to〜 で「〜する余裕がない」。不定詞をとります。","私たちには新しい家を買う余裕がありません。"],
+["I'll never forget ( ) a nice trip with you.",["having","to have","have","had"],"diff","「（過去に）したことを忘れない」は forget 〜ing です。","あなたと楽しい旅をしたことを私は決して忘れません。"],
+["Don't forget ( ) the flowers.",["to water","watering","water","watered"],"diff","これからのことなので forget to〜「〜するのを忘れる」。＝Remember to water〜。","花に水をやるのを忘れないでね。"],
+["I tried ( ), but I couldn't.",["to smile","smiling","smile","smiled"],"diff","try to〜 は「〜しようとする」。実際にできたかは不明なので but I couldn't と続けられます。","私は笑おうとしましたが、笑えませんでした。"],
+["I regret ( ) the club.",["quitting","to quit","quit","to quitting"],"diff","regret 〜ing で「〜したことを後悔する」。","私はクラブを辞めたことを後悔しています。"],
+["I regret ( ) I can't attend the meeting tomorrow.",["to say","saying","say","said"],"diff","regret to〜 で「残念ながら〜する」。相手に残念なことを伝える表現です。","残念ながら明日その会に出席できません。"],
+["She stopped ( ) to me.",["to talk","talking","talk","talked"],"diff","「話をするために立ち止まった」。stop to〜 は目的を表す不定詞です。","彼女は私と話すために立ち止まりました。"],
+["I don't remember ( ) me any money.",["you lending","you to lend","your lend","to you lending"],"diff","remember 〜ing（〜したことを覚えている）。you は意味上の主語です。","あなたが私にお金を貸してくれたという記憶はありません。"],
+["Did you remember ( ) the alarm clock?",["to set","setting","set","to setting"],"diff","「忘れずにセットしたか」なので remember to〜 です。","忘れずに目覚まし時計をセットしましたか。"],
+["I am used to ( ) alone.",["living","live","lived","be living"],"to","be used to 〜ing で「〜することに慣れている」。","私はひとり暮らしに慣れています。"],
+["I'm looking forward to ( ) you.",["seeing","see","saw","be seeing"],"to","look forward to の to は前置詞なので seeing です。","お会いするのを楽しみにしています。"],
+["I got accustomed to ( ) alone.",["living","live","lived","be lived"],"to","get accustomed to 〜ing で「〜することに慣れる」。","私はひとり暮らしに慣れました。"],
+["How about ( ) a cup of tea?",["having","have","to have","had"],"to","How about 〜ing? で「〜してはどうですか」。about は前置詞です。","お茶を1杯いかがですか。"],
+["When it comes to ( ), he is the best in our class.",["cooking","cook","cooked","be cooking"],"to","when it comes to 〜ing で「話が〜することになると」。","料理のこととなると、彼はクラスでいちばんです。"],
+["She devoted herself to ( ) the poor.",["helping","help","helped","be helping"],"to","devote oneself to 〜ing で「〜に打ち込む」。to は前置詞です。","彼女は貧しい人々を助けることに身をささげました。"],
+["He went to London with a view to ( ) music.",["studying","study","studied","be studying"],"to","with a view to 〜ing で「〜するために」。to は前置詞です。","彼は音楽を学ぶためにロンドンに行きました。"],
+["He spent all his money ( ) books.",["on","for","in","to"],"inom","spend A on B で「AをBに使う」。後ろが名詞なら on です。","彼は持っているお金を全部本に使いました。"],
+["She had trouble ( ) asleep last night.",["falling","to fall","fall","fell"],"inom","have trouble (in) 〜ing で「〜するのに苦労する」。","彼女は昨夜なかなか寝つけませんでした。"],
+["He is busy ( ) his homework.",["with","in","to","for"],"inom","be busy の後ろが名詞（his homework）のときは with を使います。","彼は宿題で忙しい。"],
+["I had great difficulty ( ) the question.",["answering","to answer","answer","answered"],"inom","have great difficulty (in) 〜ing で「〜するのにとても苦労する」。","私はその質問に答えるのにとても苦労しました。"],
+["She spent two hours ( ) for the bus.",["waiting","to wait","wait","waited"],"inom","spend 時間 (in) 〜ing で「〜して時間を過ごす」。","彼女はバスを2時間待ちました。"],
+["They were busy ( ) the party.",["preparing for","to prepare for","prepare for","prepared for"],"inom","be busy (in) 〜ing で「〜するのに忙しい」。","彼らはパーティーの準備で忙しかった。"],
+["I had no difficulty ( ) his house.",["finding","to find","find","found"],"inom","have no difficulty (in) 〜ing で「〜するのに苦労しない」→「簡単に〜できる」。","私は彼の家を簡単に見つけられました。"],
+["It is no use ( ) over spilt milk.",["crying","cry","to crying","cried"],"nouse","It is no use 〜ing で「〜してもむだだ」。","こぼれたミルクを嘆いてもむだです。"],
+["There is no ( ) the truth.",["knowing","know","to know","known"],"nouse","There is no 〜ing で「〜することはできない」。","真実を知ることはできません。"],
+["We cannot help ( ) his talent.",["admiring","admire","to admire","admired"],"nouse","cannot help 〜ing で「〜せずにはいられない」。","私たちは彼の才能に感嘆せずにはいられません。"],
+["I couldn't help ( ) away from the scene.",["looking","look","to look","looked"],"nouse","cannot help 〜ing。＝I could not but look away from the scene.","私はその光景から顔をそむけずにはいられませんでした。"],
+["We cannot help admiring his talent. = We cannot ( ) admire his talent.",["help but","but to","help to","stop but"],"nouse","cannot help 〜ing ＝ cannot (help) but＋原形。but の後ろは原形の admire です。","私たちは彼の才能に感嘆せずにはいられません。"],
+["It is no ( ) asking him for help.",["good","well","better","best"],"nouse","It is no good 〜ing ＝ It is no use 〜ing で「〜してもむだだ」。good は use より口語的です。","彼に助けを求めてもむだです。"],
+["There is no ( ) in waiting any longer.",["sense","reason to","way to","means"],"nouse","There is no sense (in) 〜ing で「〜してもむだだ」。","これ以上待っても意味がありません。"],
+["I don't feel like ( ) today.",["studying","study","to study","studied"],"idiom","feel like 〜ing で「〜したい気がする」。","今日は勉強する気になれません。"],
+["I feel like ( ).",["a cup of coffee","drink a cup of coffee","to drink coffee","drank coffee"],"idiom","like は前置詞なので、後ろに名詞 a cup of coffee を置くこともできます。","コーヒーが1杯飲みたい気がします。"],
+["The old castle is worth ( ).",["visiting","to visit","visited","being visited"],"idiom","be worth 〜ing で「〜する価値がある」。","その古城は訪ねる価値があります。"],
+["This book is worth reading. = It is ( ) reading this book.",["worthwhile","worthy","worth of","worth to"],"idiom","It is worthwhile 〜ing［to〜］で「〜する価値がある」。","この本は読む価値があります。"],
+["We must be careful ( ) secondhand goods.",["in buying","on buying","to buying","for buy"],"idiom","in 〜ing で「〜するときに」。on 〜ing（〜するとすぐに）と区別しましょう。","中古品を買う場合には気をつけなければいけません。"],
+["( ) hearing the news, she turned pale.",["On","In","For","With"],"idiom","on 〜ing で「〜するとすぐに・〜するやいなや」。","その知らせを聞くやいなや、彼女は青くなりました。"],
+["Needless to say, health is important. = It goes without ( ) that health is important.",["saying","say","to say","said"],"idiom","It goes without saying that〜 で「〜は言うまでもない」。without の後ろは動名詞 saying。","健康が大切なのは言うまでもありません。"],
+["We went to the ( ) pool.",["swimming","swim","swam","swum"],"dist","「泳ぐためのプール」は動名詞を名詞の前に置いて a swimming pool。","私たちは水泳用プールに行きました。"],
+["Look at the ( ) baby.",["sleeping","sleep","slept","to sleep"],"dist","「眠っている赤ちゃん」。この sleeping は「〜している」を表す現在分詞です。","眠っている赤ちゃんを見て。"],
+["I am sure of ( ) the exam.",["passing","pass","to pass","passed"],"dist","be sure of 〜ing で「（自分が）〜すると確信している」。","私には試験に合格する自信があります。"],
+["There is little hope of ( ) coming.",["his","he","him to","he is"],"dist","of の後ろは動名詞。「彼が来ること」は意味上の主語 his を前に置きます。","彼が来るという見込みはほとんどありません。"],
+["I used to ( ) to the park every Sunday.",["go","going","went","gone"],"dist","used to＋原形で「以前は〜したものだ」。","私は以前は毎週日曜日に公園へ行ったものです。"],
+["She is afraid ( ) the truth.",["to tell","to telling","tell","told"],"dist","be afraid to〜 で「こわくて〜できない」（of telling も可）。","彼女はこわくて本当のことが言えません。"],
+["He wrote his name in the ( ) room.",["waiting","wait","waited","to wait"],"dist","「待つための部屋（待合室）」は a waiting room。動名詞が名詞の目的・用途を表します。","彼は待合室で名前を書きました。"]
+];
+const P={noun:["動名詞の基本（主語・補語・目的語）",0],prep:["前置詞＋動名詞（by／without／after 〜ing）",1],neg:["動名詞の否定（not 〜ing）",2],subj:["意味上の主語（my［me］〜ing）",3],perf:["完了動名詞（having done）",4],pass:["受動態の動名詞・need 〜ing（being done）",5],gonly:["動名詞だけをとる動詞（enjoy／avoid／mind）",6],tonly:["不定詞だけをとる動詞（hope／promise／fail to）",7],diff:["意味が変わる動詞（remember／forget／stop）",8],to:["to＋動名詞（look forward to 〜ing）",9],inom:["in の省略（have difficulty (in) 〜ing）",10],nouse:["むだだ・できない（It is no use／There is no 〜ing）",11],idiom:["慣用表現（feel like／be worth／on 〜ing）",12],dist:["動名詞と現在分詞・不定詞の区別（used to）",13]};
+
+
+
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,"")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],src:SRC[r[1]],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="domeishi-master-v1";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>動名詞 文法チェック表</h2><p class="lead">入試問題に入る前に、14の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="動名詞の文法まとめ"><div class="mhead"><h2>動名詞の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","動名詞の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}</div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名は、実際にその問題が出題された大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">実際の大学入試で出された問題です。同じ問題は1問にまとめました。1問ごとに正解・和訳・解説が出ます。形式目的語の it、so as not to、for と of の区別など大切なポイントは、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
