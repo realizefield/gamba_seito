@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>比較マスター</title>
+<meta name="claude:search" content="英文法の比較（as〜as の原級比較、not as〜as、倍数表現 twice as〜as・X times the size of、比較級と less〜than、不規則変化、比較の対象 that of、much・far・by far による強調、最上級と one of the・the second、the＋比較級＋of the two、No other〜than・than any other など最上級の意味を表す原級・比較級、The＋比較級〜, the＋比較級…、all the better for・none the worse for、no more than・no less than・not more than・not less than、クジラの公式 no more A than B、much less・not so much A as B・without so much as、as〜as possible・as〜as any・as〜as ever lived・as long as・as far as、superior to・senior to・prefer A to B、know better than to・比較級 and 比較級・no longer・would rather）を学ぶ学習アプリです。チェック表で16単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試問題203問とオリジナル演習96問に挑戦できます。1問ごとに正解・不正解と和訳・解説が表示され、間違えた問題だけの復習テスト、単語帳、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}
+.rank button,.rank .v{grid-column:1/-1}
+.rank .v{text-align:left;margin:-2px 0 0;color:var(--sub)}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>比較マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"原級比較の基本（as〜as／not as〜as）",k:"as＋原級＋as〜＝〜と同じくらい…／not as［so］＋原級＋as〜＝〜ほど…ではない",d:["形容詞・副詞には<mark>原級</mark>（もとの形）・<mark>比較級</mark>（〜er／more〜）・<mark>最上級</mark>（〜est／most〜）の3つの形があります。この単元は原級を使う比較です。","<mark>as＋原級＋as〜</mark>で「〜と<mark>同じくらい</mark>…」。Tom is <mark>as tall as</mark> Ken.（トムはケンと同じくらいの背の高さだ）。as と as の間には<mark>原級</mark>を入れます。as taller as とはしません。","否定の <mark>not as［so］＋原級＋as〜</mark> は「〜<mark>ほど</mark>…ではない」。It isn't <mark>so cold as</mark> it was last week.（先週ほど寒くない）。「同じくらいではない」ではなく「〜ほどではない（〜より下）」の意味になるのがポイントです。","名詞の量や数を比べるときは、<mark>as much＋数えられない名詞＋as</mark>／<mark>as many＋複数名詞＋as</mark> のように、名詞もいっしょに as と as の間にはさみます。I don't have <mark>as much money as</mark> you do. また、後ろの as の後は同じ語句が<mark>省略</mark>されることがよくあります。"],x:[["Dick is as old as my brother.","ディックは私の兄と同じ年です。"],["In those days sugar was not as valuable as salt.","当時、砂糖は塩ほど価値がありませんでした。"]],m:[["Ken is as ( ) as his father.",["tall","taller","tallest","more tall"],"as と as の間は原級。as tall as で「同じくらいの背の高さ」です。","ケンは父親と同じくらいの背の高さです。"],["This book is not ( ) interesting as that one.",["so","such","more","very"],"not so［as］＋原級＋as で「〜ほど…ではない」。","この本はあの本ほど面白くありません。"],["I haven't read ( ) as you have.",["as many books","as many book","as much books","books as many"],"books は数えられる名詞の複数形なので as many books as。名詞も as と as の間に入れます。","私はあなたほど多くの本を読んでいません。"],["He can swim as fast as ( ).",["I can","me can","I am","my"],"比べるのは「彼が泳げる速さ」と「私が泳げる速さ」。as I can（I can swim の swim を省略）です。","彼は私と同じくらい速く泳げます。"]]},
+{t:"倍数表現（twice as〜as／X times as〜as）",k:"X times as＋原級＋as〜＝〜のX倍…／twice（2倍）・half（半分）／X times the size of〜",d:["「〜の<mark>X倍</mark>…」は <mark>X times as＋原級＋as〜</mark>。This room is <mark>three times as large as</mark> mine.（この部屋は私の部屋の3倍の広さだ）。as〜as の前に「〜倍」を置くだけです。","「<mark>2倍</mark>」は two times ではなく <mark>twice</mark>、「<mark>半分</mark>」は <mark>half</mark>、「3分の1」は <mark>one-third</mark> を使います。He has <mark>twice as many books as</mark> I have.（彼は私の2倍の本を持っている）。many books をいっしょにはさむ語順に注意します。","<mark>X times the＋名詞＋of〜</mark> でも倍数を表せます。twice <mark>the size of</mark>〜（〜の2倍の大きさ）、three times <mark>the length of</mark>〜（〜の3倍の長さ）、twice <mark>the number of</mark>〜（〜の2倍の数）。size・length・weight・number などの名詞が入ります。","3倍以上なら <mark>X times＋比較級＋than〜</mark> も使えます（three times larger than〜）。ただし twice・half は比較級といっしょに使いません（twice larger ×）。また、動詞 <mark>double</mark> は「2倍になる」です。"],x:[["I have three times as many books as Tom.","私はトムの3倍の本を持っています。"],["Britain is about the size of Japan.","イギリスは日本とほぼ同じ大きさです。"]],m:[["My room is twice ( ) yours.",["as large as","larger than","as larger as","large as"],"「2倍」は twice as＋原級＋as。twice＋比較級とは言いません。","私の部屋はあなたの部屋の2倍の広さです。"],["This river is three times ( ) of that one.",["the length","as long","long","longer"],"X times the length of〜 で「〜のX倍の長さ」。of があるので名詞 the length。","この川はあの川の3倍の長さです。"],["She has ( ) as I have.",["twice as many CDs","twice many CDs as","as twice many CDs","many CDs twice"],"twice as many＋複数名詞＋as〜 の語順です。","彼女は私の2倍のCDを持っています。"],["The price of oil has ( ) in two years.",["doubled","twice","double as","two times"],"double は動詞で「2倍になる」。has doubled（現在完了）です。","石油の値段は2年で2倍になりました。"]]},
+{t:"比較級の基本（〜er than／less〜than／不規則変化）",k:"比較級＋than〜＝〜より…／less＋原級＋than〜＝〜ほど…でない／good-better-best など",d:["2つを比べて「〜<mark>より</mark>…」は <mark>比較級＋than〜</mark>。短い語は <mark>-er</mark>（taller・bigger・easier）、長い語は <mark>more</mark>＋原級（more difficult・more important）にします。more taller のように両方つけてはいけません。","不規則に変化する語は覚えましょう。<mark>good／well－better－best</mark>、<mark>bad／ill－worse－worst</mark>、<mark>many／much－more－most</mark>、<mark>little－less－least</mark>。数えられる名詞の「より少ない」は <mark>few－fewer</mark> です（fewer students／less money）。","<mark>late</mark> は時間なら later－<mark>latest</mark>（最新の）、順序なら <mark>latter</mark>（後者の）－last（最後の）。<mark>far</mark> は距離なら farther－farthest、程度なら <mark>further</mark>（さらに進んだ）－furthest。the latest news（最新のニュース）／further information（詳しい情報）。","<mark>less＋原級＋than〜</mark> は「〜<mark>ほど…でない</mark>」で、not as［so］〜as と同じ意味です。less の後ろは<mark>原級</mark>（less difficult）。また、同じ人の2つの性質を比べて「AというよりB」は、短い語でも <mark>more B than A</mark>（He is <mark>more wise than</mark> clever.）とします。"],x:[["Shelly speaks better Japanese than her husband.","シェリーは夫よりも上手な日本語を話します。"],["This book is less difficult than that book.","この本はあの本ほど難しくありません。"]],m:[["This question is ( ) than that one.",["easier","more easy","easyer","more easier"],"easy の比較級は y を i にかえて easier です。","この問題はあの問題より簡単です。"],["I feel ( ) today than yesterday.",["better","gooder","more good","best"],"good・well の比較級は better。","今日は昨日より体調がいいです。"],["There are ( ) students in this class than in that one.",["fewer","less","little","few"],"students は数えられるので few の比較級 fewer。","このクラスはあのクラスより生徒が少ないです。"],["Please send me the ( ) catalog.",["latest","latter","last","later"],"「最新の」は late の時間の最上級 latest です。","最新のカタログを送ってください。"]]},
+{t:"比較の対象をそろえる（that of／those of／his）",k:"比べるものは同じ種類どうし。the climate of A＝that of A／複数なら those of／his English＝his",d:["比較の文では「<mark>何と何</mark>を比べているか」をはっきりさせることが大切です。比べるものは必ず<mark>同じ種類</mark>どうしです。","The population of China is larger than <mark>that of</mark> Japan.（中国の人口は日本の人口より多い）。比べるのは「中国の人口」と「日本の人口」なので、the population のくり返しをさけて <mark>that of</mark> を使います。than Japan だと「人口」と「日本」を比べてしまうので誤りです。","くり返す名詞が複数なら <mark>those of</mark> です。The ears of a rabbit are longer than <mark>those of</mark> a cat.（ウサギの耳はネコの耳より長い）。","持ち主を比べるときは<mark>所有代名詞</mark>を使います。Her English is as good as <mark>his</mark>.（彼女の英語は彼の英語と同じくらいよい）。his＝his English、mine＝my〜 です。he や him を入れるひっかけに注意しましょう。"],x:[["The climate of England is not so mild as that of Japan.","英国の気候は日本の気候ほど温暖ではありません。"],["His paper is superior to mine.","彼のレポートは私のレポートよりすぐれています。"]],m:[["The population of Tokyo is larger than ( ) of Osaka.",["that","it","this","one"],"「東京の人口」と「大阪の人口」を比べるので that of。","東京の人口は大阪の人口より多いです。"],["My bag is bigger than ( ).",["yours","you","your","you're"],"「私のバッグ」と「あなたのバッグ」を比べるので所有代名詞 yours。","私のバッグはあなたのバッグより大きいです。"],["The prices here are higher than ( ) in my town.",["those","that","it","them"],"くり返すのは複数の prices なので those。","ここの物価は私の町の物価より高いです。"],["Her voice is as beautiful as ( ).",["her mother's","her mother","she","mother"],"「彼女の声」と「お母さんの声」を比べるので her mother's（＝her mother's voice）。","彼女の声はお母さんの声と同じくらい美しいです。"]]},
+{t:"比較級・最上級の強調（much／far／even／by far／the very）",k:"比較級の強調＝much・far・even・still・a lot／最上級の強調＝by far・much・the very／very は比較級に使えない",d:["比較級を強めて「<mark>はるかに</mark>〜」というときは <mark>much</mark>・<mark>far</mark>・<mark>a lot</mark>・<mark>by far</mark> を前に置きます。He is <mark>much taller</mark> than me. <mark>very</mark> は比較級を強められません（very taller ×）。","<mark>even</mark>・<mark>still</mark>＋比較級は「<mark>さらに</mark>〜」。Tom is very tall, and John is <mark>even</mark> taller.（トムは背が高いが、ジョンはさらに高い）。もともと〜なのに、それ以上だという意味です。","more の後ろが<mark>数えられる名詞の複数形</mark>なら <mark>many more</mark>＋名詞（many more books）、数えられない名詞なら <mark>much more</mark>＋名詞（much more money）です。比べる差は数字でも表せます。He is <mark>three years older</mark> than I.","最上級を強めて「<mark>ずば抜けて</mark>〜」は <mark>by far the</mark>＋最上級／<mark>much the</mark>＋最上級。very を使うときは <mark>the very</mark>＋最上級（the very best）の語順です。very the best・much best は誤りです。"],x:[["Tom is much taller than me.","トムは私よりはるかに背が高いです。"],["She is by far the best singer in her class.","彼女はクラスでずば抜けて歌がうまいです。"]],m:[["This car is ( ) more expensive than that one.",["much","very","so","too"],"比較級を強めるのは much。very は使えません。","この車はあの車よりはるかに高いです。"],["Yesterday was cold, but today it is ( ) colder.",["even","very","more","so"],"even＋比較級で「さらに〜」。","昨日は寒かったけれど、今日はさらに寒いです。"],["There are ( ) people here than I expected.",["many more","much more","very more","more many"],"people は数えられる名詞の複数なので many more。","ここには思っていたよりはるかに多くの人がいます。"],["This is ( ) best pizza I have ever eaten.",["the very","very the","much","by"],"the very＋最上級で「まさに最高の」。","これは私が今まで食べた中でまさに最高のピザです。"]]},
+{t:"最上級の基本（the＋最上級＋in／of）",k:"the＋最上級＋in（場所・範囲）／of（仲間・複数）／one of the＋最上級＋複数名詞／the second＋最上級",d:["3つ以上の中で「<mark>最も</mark>〜」は <mark>the＋最上級</mark>。「〜の中で」は、場所や範囲なら <mark>in</mark>（in his class・in Japan）、同じ仲間の集まりや数なら <mark>of</mark>（of the three・of all）を使います。","「<mark>最も〜なものの1つ</mark>」は <mark>one of the＋最上級＋複数名詞</mark>。One of the most famous painters（最も有名な画家の1人）。名詞を<mark>複数形</mark>にするのを忘れないように。","「<mark>〜番目に…</mark>」は <mark>the＋序数＋最上級</mark>。the second largest city（2番目に大きな都市）。2番目でも比較級は使いません。また <mark>the least＋原級</mark>は「最も〜でない」です。","<mark>the＋最上級＋名詞＋(that) S have ever done</mark> で「Sが今までに〜した中で一番…」。This is the best movie (that) I have ever seen. なお、同じ人・物の中で「〜のときが一番…」は the をつけません（Jane is happiest when she is with her friends.）。"],x:[["Tom is the tallest of the three boys.","トムは3人の少年の中で一番背が高いです。"],["He is one of the most famous painters in Japan.","彼は日本で最も有名な画家の1人です。"]],m:[["Mt. Fuji is the highest mountain ( ) Japan.",["in","of","at","on"],"Japan は場所・範囲なので in。","富士山は日本で一番高い山です。"],["She is the youngest ( ) the five.",["of","in","at","than"],"the five（5人）は仲間の数なので of。","彼女は5人の中で一番年下です。"],["Kyoto is one of the most beautiful ( ) in Japan.",["cities","city","a city","the city"],"one of the＋最上級＋複数名詞なので cities。","京都は日本で最も美しい都市の1つです。"],["This is the most exciting game I have ( ) seen.",["ever","never","yet","already"],"the＋最上級＋名詞＋S have ever done の形。","これは私が今まで見た中で一番わくわくする試合です。"]]},
+{t:"the＋比較級＋of the two",k:"2つ［2人］の中で「〜なほう」＝the＋比較級＋of the two／2つの中では最上級を使わない",d:["比較級には普通 the はつきませんが、<mark>2つ［2人］の中で「〜なほう」</mark>というときは <mark>the＋比較級＋of the two</mark> の形にします。Meg is <mark>the brighter of the two</mark> girls.（その2人の中でメグのほうが賢い）。","2つの中で「より〜なほう」といえば1つに決まるので、特定のものを表す <mark>the</mark> がつく、と考えると覚えやすいです。","3つ以上なら最上級です。He is the tallest <mark>of the three</mark>. と He is <mark>the taller of the two</mark>. を比べてみましょう。","入試では「2つの中で」に最上級を入れるひっかけがよく出ます。<mark>of the two</mark>・<mark>of the two＋複数名詞</mark> を見たら <mark>the＋比較級</mark>を選びましょう。Which is <mark>the warmer</mark> of the two countries?"],x:[["He is the taller of the two.","彼は2人のうちで背が高いほうです。"],["She bought the cheaper of the two books.","彼女は2冊の本のうち安いほうを買いました。"]],m:[["Ken is ( ) of the two boys.",["the taller","the tallest","taller","tallest"],"of the two なので the＋比較級。","ケンは2人の少年のうち背が高いほうです。"],["Which is ( ) of the two bags?",["the heavier","the heaviest","heavier","most heavy"],"2つの中で「重いほう」は the heavier。","2つのかばんのうち、どちらが重いですか。"],["I'll take ( ) of the two.",["the smaller","the smallest","smaller","a smaller"],"2つの中から「小さいほう」なので the smaller。","2つのうち小さいほうをもらいます。"],["Mary is the ( ) of the two sisters.",["older","oldest","more old","most old"],"of the two sisters なので比較級 older。","メアリーは2人の姉妹のうち年上のほうです。"]]},
+{t:"最上級の意味を表す原級・比較級（No other／than any other）",k:"No other＋単数名詞〜as［so］＋原級＋as A／〜比較級＋than A／A〜比較級＋than any other＋単数名詞／Nothing is〜",d:["「Aが一番〜だ」という最上級の意味は、原級や比較級でも表せます。言いかえ問題でよく出るので、セットで覚えましょう。","<mark>No other＋単数名詞〜as［so］＋原級＋as A</mark>（Aほど〜なものは他にない）。<mark>No other</mark> mountain in Japan is <mark>so high as</mark> Mt. Fuji.","<mark>No other＋単数名詞〜比較級＋than A</mark>（Aより〜なものは他にない）。<mark>A〜比較級＋than any other＋単数名詞</mark>（Aは他のどの〜よりも…）。Mt. Fuji is higher than <mark>any other mountain</mark> in Japan. any other の後は<mark>単数形</mark>です。","人や物全体と比べるときは <mark>nothing</mark>・<mark>no one</mark>・<mark>anything else</mark>・<mark>anyone else</mark> を使います。<mark>Nothing is</mark> as precious as time.／Nothing is more precious than time.／Time is more precious <mark>than anything else</mark>."],x:[["No other mountain in Japan is as high as Mt. Fuji.","日本には富士山ほど高い山は他にありません。"],["Time is more precious than anything else.","時間は他の何よりも貴重です。"]],m:[["Tom is taller than any other ( ) in his class.",["boy","boys","the boys","a boy"],"than any other の後は単数名詞。","トムはクラスの他のどの男の子よりも背が高いです。"],["No other student in the class is ( ) Ken.",["as clever as","cleverer as","the cleverest","so clever than"],"No other〜as［so］＋原級＋as A。","クラスにケンほど賢い生徒は他にいません。"],["( ) is more important than health.",["Nothing","Something","Anything","Everything"],"Nothing is＋比較級＋than A で最上級の意味。","健康より大切なものはありません。"],["Mt. Fuji is higher than ( ) other mountain in Japan.",["any","all","no","some"],"比較級＋than any other＋単数名詞。","富士山は日本の他のどの山よりも高いです。"]]},
+{t:"The＋比較級〜, the＋比較級…",k:"The＋比較級 S＋V, the＋比較級 S＋V＝〜すればするほど…／The more books you read, the more you know.",d:["<mark>The＋比較級 S＋V〜, the＋比較級 S＋V…</mark> で「<mark>〜すればするほど、ますます…</mark>」。<mark>The higher</mark> you go up, <mark>the more</mark> you can see.（高く上がれば上がるほど、多くのものが見える）","もとの文から比較級を前に出した形と考えます。I became more certain → <mark>the more certain I became</mark>。形容詞が名詞といっしょなら名詞もいっしょに前へ出します。<mark>The more books</mark> you read, the more you'll know.","前半（the＋比較級の最初の部分）は「時・条件」を表すので、未来のことでも<mark>現在形</mark>を使います。また、be 動詞が<mark>省略</mark>されることがあります。The more precise a writer's words (are), the more effective the communication (is).","形が決まっているので、2つ目の the を落とさないこと、比較級を使うこと（the best ×、the more better ×）に気をつけましょう。The faster we finish, <mark>the sooner</mark> we can leave."],x:[["The more he gets, the more he wants.","彼は持てば持つほど、ますます欲しがります。"],["The higher we went up, the better our view became.","高く登れば登るほど、眺めはよくなりました。"]],m:[["The more you practice, ( ) you will become.",["the better","the best","better","more better"],"後半も the＋比較級。good の比較級 better。","練習すればするほど上手になります。"],["The ( ) you start, the sooner you'll finish.",["earlier","earliest","early","more early"],"The＋比較級なので earlier。","早く始めれば始めるほど早く終わります。"],["The older he grew, ( ) he became.",["the wiser","wiser","the wisest","wisest"],"後半も the＋比較級。","彼は年をとるにつれてますます賢くなりました。"],["The ( ) books you read, the more you will learn.",["more","most","many","much"],"「本が多ければ多いほど」なので the more books。","たくさん本を読めば読むほど多くを学べます。"]]},
+{t:"all the＋比較級／none the＋比較級（＋for／because）",k:"all the＋比較級＋for［because］〜＝〜なのでそれだけいっそう…／none the＋比較級＋for〜＝〜だからといって少しも…ない",d:["この形の <mark>the</mark> は「<mark>その分だけ</mark>」という意味で、理由を表す <mark>for＋名詞</mark>・<mark>because S＋V</mark> と組み合わせて使います。","<mark>all the＋比較級＋for［because］〜</mark> で「〜なので<mark>それだけいっそう</mark>…」。I like him <mark>all the better for</mark> his faults.（欠点があるので、よけいに彼が好きだ）。all は省略されることもあります。","<mark>none the＋比較級＋for〜</mark> で「〜だからといって<mark>少しも…ない</mark>」。He is <mark>none the happier for</mark> his wealth.（お金があるからといって少しも幸せではない）。<mark>none the less for</mark>〜 は「〜にもかかわらず（それでも）」になります。","よく出るのは none the worse for〜（〜だからといって少しも悪くならない）。A good tale is <mark>none the worse for</mark> being twice told. the を忘れる・for を than にするひっかけに注意しましょう。"],x:[["I like her all the better for her weak points.","彼女に弱点があるので、よけいに好きです。"],["He is none the happier for his wealth.","彼はお金があるからといって少しも幸せではありません。"]],m:[["I love him all ( ) for his honesty.",["the more","more","the most","much"],"all the＋比較級＋for〜。the を忘れずに。","正直なので、私はいっそう彼が好きです。"],["She worked all the harder ( ) she was praised.",["because","though","unless","than"],"all the＋比較級＋because S＋V。","ほめられたので、彼女はいっそう一生懸命働きました。"],["He is none ( ) wiser for his long experience.",["the","a","so","too"],"none the＋比較級＋for〜 の形。","彼は長い経験があっても少しも賢くなっていません。"],["I like him none the ( ) for his faults.",["less","least","fewer","little"],"none the less for〜 で「〜にもかかわらず」。","欠点があっても、私は彼が好きです。"]]},
+{t:"no more than／no less than／not more than／not less than",k:"no more than＝only（〜しか）／no less than＝as many［much］as（〜も）／not more than＝at most（せいぜい）／not less than＝at least（少なくとも）",d:["数量を表す4つの表現です。まず <mark>more than〜</mark>（〜より多い）・<mark>less than〜</mark>（〜足らず）の基本を確認しましょう。more than half of〜（〜の半分以上）、in less than an hour（1時間足らずで）。","<mark>no</mark> は「差がゼロ」で、強い気持ちが入ります。<mark>no more than</mark>〜＝「<mark>〜しか</mark>」（＝only、少ないと強調）。<mark>no less than</mark>〜＝「<mark>〜も</mark>」（＝as many［much］as、多いと強調）。I have no more than 1,000 yen.（千円しか持っていない）／I have no less than 1,000 yen.（千円も持っている）","<mark>not</mark> は普通の否定です。<mark>not more than</mark>〜＝「〜より多くない」＝<mark>せいぜい</mark>（＝at most）。<mark>not less than</mark>〜＝「〜より少なくない」＝<mark>少なくとも</mark>（＝at least）。","言いかえの <mark>at most</mark>（せいぜい）・<mark>at least</mark>（少なくとも）もいっしょに覚えましょう。no と not のどちらか、more と less のどちらかを、文の意味（多い・少ない）から選ぶ問題がよく出ます。"],x:[["I have no more than 1,000 yen.","私は千円しか持っていません。"],["He has not less than 1,000 yen.","彼は少なくとも千円は持っています。"]],m:[["I have ( ) 500 yen. I can't buy the book.",["no more than","no less than","not less than","as much as"],"本が買えないので「500円しか」no more than。","私は500円しか持っていません。その本は買えません。"],["( ) 30,000 people came to the concert. It was a great success.",["No less than","No more than","Not more than","At most"],"大成功なので「3万人も」no less than。","3万人もの人がコンサートに来ました。大成功でした。"],["It will take not more than ten minutes. = It will take ten minutes ( ).",["at most","at least","at last","at first"],"not more than＝at most（せいぜい）。","せいぜい10分しかかかりません。"],["You should sleep ( ) seven hours a day.",["at least","at most","no more than","at last"],"「少なくとも7時間」は at least。","1日に少なくとも7時間は寝るべきです。"]]},
+{t:"クジラの公式（A is no more B than C is D）",k:"A is no more B than C is D＝CがDでないのと同様にAもBでない／A is no less B than C is D＝CがDであるのと同様にAもBだ",d:["<mark>A is no more B than C is D</mark> で「<mark>CがDでないのと同様に、AもBでない</mark>」。A whale is <mark>no more</mark> a fish <mark>than</mark> a horse is.（馬が魚でないのと同様に、クジラも魚ではない）。than の後ろに否定語がなくても、両方とも<mark>否定</mark>の意味になるのがポイントです。","<mark>not〜any more than</mark> も同じ意味です。no を not と any に分けた形です。You're <mark>not</mark> an expert <mark>any more than</mark> I am.（私と同様、あなたも専門家ではない）","助動詞でも使えます。Tom can <mark>no more</mark> swim <mark>than</mark> Mary can.（メアリー同様トムも泳げない）＝Neither Mary nor Tom can swim.","反対に <mark>A is no less B than C is D</mark> は「<mark>CがDであるのと同様に、AもBだ</mark>」と両方とも<mark>肯定</mark>です。She is <mark>no less</mark> beautiful <mark>than</mark> her sister.（姉に負けず劣らず美しい）。no more は否定、no less は肯定とおさえましょう。"],x:[["A whale is no more a fish than a horse is.","馬が魚でないのと同様に、クジラも魚ではありません。"],["Making good friends is no less important than making money.","よい友人を作ることは、お金を稼ぐことと同じくらい大切です。"]],m:[["He can no ( ) speak French than I can.",["more","less","longer","better"],"「私と同様、彼もフランス語が話せない」は no more〜than。","私と同じで、彼もフランス語が話せません。"],["I am not a genius any more ( ) you are.",["than","as","that","then"],"not〜any more than の形。","あなたと同じで、私も天才ではありません。"],["She is no ( ) kind than her mother.",["less","more","fewer","better"],"「母親に負けず劣らず親切」は no less〜than（肯定）。","彼女は母親に負けず劣らず親切です。"],["A bat is no more a bird than a rat ( ).",["is","isn't","does","doesn't"],"than の後ろは否定語のない is。意味は否定になります。","ネズミが鳥でないのと同様に、コウモリも鳥ではありません。"]]},
+{t:"much less／not so much A as B／not so much as",k:"否定文, much［still］less〜＝ましてや〜ない／not so much A as B＝B rather than A／not so much as do＝〜さえしない",d:["否定の文の後に <mark>, much less〜</mark>／<mark>, still less〜</mark> を続けると「<mark>ましてや〜ない</mark>」。He can't read French, <mark>still less</mark> speak it.（フランス語が読めない。ましてや話すことなどできない）。肯定の文の後なら much more〜（まして〜はなおさらだ）です。","<mark>not so much A as B</mark> で「<mark>AというよりむしろB</mark>」。He is <mark>not so much</mark> a scholar <mark>as</mark> a writer.（学者というよりむしろ作家だ）。not A so much as B の形もあります。","同じ意味は <mark>B rather than A</mark>。He is a writer <mark>rather than</mark> a scholar. <mark>A と B の位置が逆</mark>になることに注意しましょう。more B than A でも表せます。","<mark>not so much as＋動詞の原形</mark>は「<mark>〜さえしない</mark>」（＝not even）。He cannot <mark>so much as</mark> write his own name. <mark>without so much as 〜ing</mark> は「〜さえしないで」です。He left <mark>without so much as</mark> saying good-bye."],x:[["He is not so much a scholar as a writer.","彼は学者というよりむしろ作家です。"],["She went away without so much as saying good-bye.","彼女はさよならも言わずに行ってしまいました。"]],m:[["I can't ride a bicycle, ( ) drive a car.",["much less","much more","no less","more or less"],"否定の文の後の「ましてや〜ない」は much less。","私は自転車に乗れないし、ましてや車の運転なんてできません。"],["He is not so much a singer ( ) an actor.",["as","than","but","so"],"not so much A as B。","彼は歌手というよりむしろ俳優です。"],["He is an actor ( ) than a singer.",["rather","more","much","better"],"B rather than A（AというよりむしろB）。","彼は歌手というよりむしろ俳優です。"],["She didn't so much ( ) look at me.",["as","than","so","even"],"not so much as＋原形で「〜さえしない」。","彼女は私を見ることさえしませんでした。"]]},
+{t:"as〜as を使った重要表現（as〜as possible／as〜as any）",k:"as〜as possible＝as〜as S can（できるだけ）／as〜as any（どれにも劣らず）／as〜as ever lived／as many as＋数（〜も）／as long as・as far as／A as well as B",d:["<mark>as〜as possible</mark>＝<mark>as〜as S can</mark>（<mark>できるだけ〜</mark>）。過去の文なら could にします。He ran <mark>as fast as he could</mark>.／Come home <mark>as soon as possible</mark>.","<mark>as〜as any</mark>（<mark>どの…にも劣らず〜</mark>）、<mark>as〜as ever lived</mark>（<mark>古来まれに見る〜</mark>）は最上級に近い意味です。名詞が入るときは as＋形容詞＋<mark>a</mark>＋名詞＋as の語順になります（as great a scholar as ever lived）。","<mark>as many as＋数</mark>・<mark>as much as＋量</mark>は「<mark>〜も</mark>（多くの）」。as early as（早くも〜に）、as recently as（つい〜に）、as little as（わずか〜しか）なども同じ考え方です。<mark>as good as</mark>〜 は「〜も同然」（＝almost）。","接続詞の <mark>as long as S＋V</mark>（〜しさえすれば：条件）と <mark>as far as S＋V</mark>（〜する範囲では：範囲）を区別しましょう。as far as I know（私の知る限り）・as far as I am concerned（私に関する限り）。<mark>B as well as A</mark> は「AだけでなくBも」で、主語のときは動詞を B に合わせます。"],x:[["He ran as fast as he could.","彼はできるだけ速く走りました。"],["As many as fifty students agreed to the plan.","50人もの生徒がその計画に賛成しました。"]],m:[["Please come back as soon as ( ).",["possible","you could","can","able"],"as soon as possible で「できるだけ早く」。","できるだけ早く戻ってきてください。"],["She is as kind as ( ) girl in our class.",["any","no","some","every"],"as〜as any で「どの…にも劣らず」。","彼女はクラスのどの女の子にも劣らず親切です。"],["You can use my bike as ( ) as you return it by Friday.",["long","far","soon","well"],"「金曜までに返しさえすれば」という条件なので as long as。","金曜日までに返してくれさえすれば、私の自転車を使っていいですよ。"],["( ) as I know, he is still in London.",["As far","As long","As soon","As well"],"「私の知る限りでは」は as far as I know（範囲）。","私の知る限りでは、彼はまだロンドンにいます。"]]},
+{t:"ラテン比較級（superior to／prefer A to B）",k:"be superior［inferior］to〜＝〜よりすぐれて［劣って］いる／be senior［junior］to〜＝〜より年上［年下］／prefer A to B＝BよりAを好む",d:["ラテン語から来た形容詞は、比較の相手を <mark>than</mark> ではなく <mark>to</mark> で表します。ここが一番のポイントです。","<mark>be superior to〜</mark>（〜よりすぐれている）／<mark>be inferior to〜</mark>（〜より劣っている）。He is <mark>superior to</mark> me in ability.（能力で私よりすぐれている）。superior more than のように more をつけません。","<mark>be senior to〜</mark>（〜より年上だ）／<mark>be junior to〜</mark>（〜より年下だ）。差は <mark>by＋数</mark>か、数を前に置きます。He is <mark>three years senior to</mark> me.＝He is senior to me <mark>by three years</mark>.＝He is three years <mark>my senior</mark>.","動詞 <mark>prefer A to B</mark>（<mark>BよりAを好む</mark>）も to を使います。A・B に動詞を入れるときは<mark>動名詞</mark>です。I prefer <mark>walking to riding</mark>. ほかに be preferable to〜（〜より好ましい）もあります。"],x:[["He is superior to me in ability.","彼は能力において私よりすぐれています。"],["I prefer spring to fall.","私は秋より春のほうが好きです。"]],m:[["This camera is superior ( ) that one.",["to","than","for","at"],"superior の後は than ではなく to。","このカメラはあのカメラよりすぐれています。"],["He is two years senior ( ) me.",["to","than","for","by"],"be senior to〜 で「〜より年上」。","彼は私より2歳年上です。"],["I prefer tea ( ) coffee.",["to","than","from","for"],"prefer A to B。","私はコーヒーより紅茶が好きです。"],["Our team is ( ) to theirs in skill.",["inferior","worse","lower","less"],"後ろに to があるので inferior（劣っている）。","私たちのチームは技術で彼らのチームより劣っています。"]]},
+{t:"比較の慣用表現（比較級 and 比較級／know better than to／no longer）",k:"比較級 and 比較級＝ますます／more or less＝だいたい／know better than to do＝〜するほど愚かではない／no longer＝もはや〜ない／would rather A than B",d:["<mark>比較級＋and＋比較級</mark>で「<mark>ますます〜</mark>」。The tree grew <mark>taller and taller</mark>.／I became <mark>more and more</mark> interested in history. more をつける語は more and more＋原級にします。","<mark>more or less</mark>（<mark>だいたい・多かれ少なかれ</mark>）、<mark>sooner or later</mark>（<mark>遅かれ早かれ</mark>）、<mark>no longer</mark>（<mark>もはや〜ない</mark>＝not〜any longer）。","<mark>know better than to＋原形</mark>で「<mark>〜するほど愚かではない</mark>」。I <mark>know better than to</mark> do such a thing. もともと否定の意味を含むので、don't などはつけません。","<mark>would rather A than B</mark>（<mark>BするよりむしろAしたい</mark>：A・B は原形）。最上級を使った表現も覚えましょう。<mark>make the most of</mark>〜（〜を最大限に利用する）、<mark>at least</mark>（少なくとも）、<mark>not〜in the least</mark>（少しも〜ない）、<mark>to the best of my knowledge</mark>（私の知る限り）。"],x:[["The tree grew taller and taller.","その木はますます高く成長しました。"],["I know better than to do such a thing.","私はそんなことをするほど愚かではありません。"]],m:[["It is getting ( ) and ( ).",["colder - colder","cold - cold","colder - coldest","more cold - cold"],"比較級＋and＋比較級で「ますます〜」。","ますます寒くなってきています。"],["He is ( ) a child. He is an adult now.",["no longer","no more than","not less","any longer"],"「もはや子どもではない」は no longer。","彼はもう子どもではありません。今は大人です。"],["You should know better ( ) to believe such a story.",["than","as","but","that"],"know better than to＋原形。","そんな話を信じるほど愚かであってはいけません。"],["I would rather stay home ( ) go out tonight.",["than","to","as","from"],"would rather A than B。","今夜は出かけるより家にいたいです。"]]}
+];
+const F=[
+{f:[["as＋原級＋as〜","〜と同じくらい…"],["not as［so］＋原級＋as〜","〜ほど…ではない"],["as much＋名詞＋as","〜と同じくらい多くの（量）"],["as many＋複数名詞＋as","〜と同じくらい多くの（数）"],["as〜as の後ろは省略が多い","as I (can)／as I have (learned)"]],n:"as much as money ×／as much money as ○（名詞も as と as の間へ）"},
+{f:[["X times as＋原級＋as〜","〜のX倍…"],["twice as〜as／half as〜as","2倍／半分（two times は使わない）"],["twice as many＋名詞＋as","〜の2倍の数の…"],["X times the size［length／number］of〜","〜のX倍の大きさ［長さ／数］"],["double（動詞）","2倍になる"]],n:"twice larger than ×／twice as large as ○"},
+{f:[["比較級＋than〜","〜より…（-er／more〜）"],["less＋原級＋than〜","〜ほど…でない（＝not as〜as）"],["good・well－better－best／bad・ill－worse－worst","不規則変化"],["few－fewer（数）／little－less（量）","より少ない"],["late－latest（最新の）・latter（後者の）／far－further（さらに）","2通りの変化"]],n:"more taller ×／more kinder ×（-er と more は一緒に使わない）"},
+{f:[["比べるものは同じ種類どうし","何と何を比べているか確認"],["the＋名詞＋of A → that of A","くり返しをさける"],["複数名詞 → those of A","the ears of〜 → those of〜"],["my〜／his〜 → mine／his","所有代名詞で比べる"],["than Japan → than that of Japan","「人口」と「日本」は比べられない"]],n:"Her English is as good as him ×／as his ○"},
+{f:[["much／far／a lot＋比較級","はるかに〜"],["even／still＋比較級","さらに〜"],["many more＋複数名詞／much more＋数えられない名詞","はるかに多くの〜"],["by far／much the＋最上級","ずば抜けて〜"],["the very＋最上級","まさに最高の〜"]],n:"very taller ×／very the best ×（the very best ○）"},
+{f:[["the＋最上級＋in＋場所・範囲","in his class／in Japan"],["the＋最上級＋of＋仲間・数","of the three／of all"],["one of the＋最上級＋複数名詞","最も〜なものの1つ"],["the second＋最上級","2番目に〜"],["the＋最上級＋名詞＋(that) S have ever done","今までに〜した中で一番"]],n:"one of the most expensive car ×／cars ○"},
+{f:[["the＋比較級＋of the two","2つ［2人］の中で〜なほう"],["the＋比較級＋of the two＋複数名詞","the taller of the two boys"],["3つ以上なら the＋最上級＋of","the tallest of the three"],["Which is the＋比較級＋of the two?","2つのうちどちらが〜か"],["1つに決まるから the","比較級でも the がつく"]],n:"the cheapest of the two books ×／the cheaper ○"},
+{f:[["No other＋単数名詞〜as［so］＋原級＋as A","Aほど〜なものは他にない"],["No other＋単数名詞〜比較級＋than A","Aより〜なものは他にない"],["A〜比較級＋than any other＋単数名詞","Aは他のどの〜よりも…"],["Nothing is as［so］〜as A／Nothing is＋比較級＋than A","Aほど〜なものはない"],["A〜比較級＋than anything［anyone］else","Aは他の何［誰］よりも…"]],n:"than any other boys ×／than any other boy ○"},
+{f:[["The＋比較級 S＋V, the＋比較級 S＋V","〜すればするほど…"],["The more＋名詞 S＋V","名詞もいっしょに前へ"],["前半は未来でも現在形","The more you read,〜"],["be 動詞の省略","The more precise his words (are),〜"],["2つ目の the を忘れない","the better／the sooner"]],n:"The more you practice, better you become ×／the better ○"},
+{f:[["all the＋比較級＋for＋名詞","〜なのでそれだけいっそう…"],["all the＋比較級＋because S＋V","〜なのでそれだけいっそう…"],["none the＋比較級＋for〜","〜だからといって少しも…ない"],["none the less for〜","〜にもかかわらず"],["none the worse for〜","〜だからといって少しも悪くならない"]],n:"I like him all better for〜 ×／all the better for〜 ○"},
+{f:[["no more than〜","〜しか（＝only）"],["no less than〜","〜も（＝as many［much］as）"],["not more than〜","せいぜい（＝at most）"],["not less than〜","少なくとも（＝at least）"],["more than〜／less than〜","〜より多い／〜足らず"]],n:"no＝「差ゼロ」で気持ちが入る／not＝ふつうの否定"},
+{f:[["A is no more B than C is D","CがDでないのと同様にAもBでない"],["A is not B any more than C is D","上と同じ意味（no＝not＋any）"],["S can no more do than〜","〜と同じく…できない"],["A is no less B than C is D","CがDであるのと同様にAもBだ"],["than の後ろに否定語は入れない","than a horse is ○"]],n:"no more＝両方否定／no less＝両方肯定"},
+{f:[["否定文, much［still］less〜","ましてや〜ない"],["肯定文, much［still］more〜","まして〜はなおさらだ"],["not so much A as B","AというよりむしろB"],["B rather than A／more B than A","AというよりむしろB（A・B の位置に注意）"],["not so much as do／without so much as doing","〜さえしない／〜さえしないで"]],n:"He can't swim, much more dive ×／much less dive ○"},
+{f:[["as〜as possible＝as〜as S can","できるだけ〜（過去なら could）"],["as〜as any (名詞)","どの…にも劣らず〜"],["as＋形容詞＋a＋名詞＋as ever lived","古来まれに見る〜"],["as many［much］as＋数量","〜も（多くの）"],["as long as（条件）／as far as（範囲）","〜しさえすれば／〜する範囲では"]],n:"as a great scholar as ×／as great a scholar as ○"},
+{f:[["be superior to〜","〜よりすぐれている"],["be inferior to〜","〜より劣っている"],["be senior to〜／be junior to〜","〜より年上／年下"],["three years senior to me＝senior to me by three years","差の表し方"],["prefer A to B","BよりAを好む（動詞は〜ing）"]],n:"superior than ×／superior to ○"},
+{f:[["比較級＋and＋比較級","ますます〜"],["more or less／sooner or later","だいたい／遅かれ早かれ"],["know better than to do","〜するほど愚かではない"],["no longer＝not〜any longer","もはや〜ない"],["would rather A than B／make the most of","BよりAしたい／最大限に利用する"]],n:"You should know better than to don't〜 ×／know better than to＋原形 ○"}
+];
+const EXAM=[
+"as much money as（名詞も as と as の間）、as I have (learned) のような as 以下の省略、not so cold as が出ます。as much as money のような語順のひっかけに注意。",
+"twice as many books as、three times as large as、twice the size［length／number］of の並べかえが定番です。twice larger ×、double（2倍になる）も確認。",
+"better・worse・fewer・less の不規則変化、the latter half・the latest・further information、less＋原級＋than＝not so〜as の書きかえ、more wise than clever がよく出ます。",
+"than that of a taxi driver、as good as his のように、比べるものをそろえる問題です。than a taxi driver・as good as him のひっかけに注意。",
+"much／far で比較級、by far／much the で最上級を強める問題は最頻出です。very は比較級に使えない、many more＋複数名詞、the very best の語順をおさえましょう。",
+"one of the＋最上級＋複数名詞、the second largest、the＋最上級＋that S have ever done の並べかえ、Of all the〜 がよく出ます。",
+"the cheaper of the two、the larger of the two boxes、Which is the warmer of the two? が出ます。2つなのに最上級を入れるひっかけに注意。",
+"No other〜so［as］＋原級＋as、No other〜比較級＋than、than any other＋単数名詞、Nothing is〜 の言いかえ・並べかえが大量に出ます。",
+"The more〜, the more…、The more books you read の名詞の位置、The more precise〜（be 省略）、the sooner we can leave が定番です。",
+"all the better for〜、all the more because〜、none the worse for〜、none the less for〜 が繰り返し出ます。the の入れ忘れに注意。",
+"no less than（〜も）・no more than（〜しか）・not less than（少なくとも）・not more than（せいぜい）の区別と、at least・at most の言いかえが出ます。",
+"Tom can no more swim than Mary can、not〜any more than、no less important than の書きかえ・並べかえが頻出です。no more は両方否定、no less は両方肯定。",
+"much less／still less（ましてや〜ない）、not so much A as B＝B rather than A、cannot so much as、without so much as saying が定番です。",
+"as〜as possible＝as〜as S can（could）、as〜as any、as〜as ever lived、as many as 20、as early as、as long as／as far as の区別が出ます。",
+"superior to・inferior to・senior to（than ×）、junior to me by three years、prefer A to B（〜ing to 〜ing）が頻出です。",
+"know better than to、比較級 and 比較級、more or less、no longer、would rather A than B、make the most of、at least が出ます。"
+];
+const D={"ability":["能力","アビリティ"],"able":["できる（be able to〜）","エイブル"],"accident":["事故","アクシデント"],"according":["（according to〜で）〜によると","アコーディング"],"actor":["俳優","アクター"],"actually":["実際に","アクチュアリ"],"address":["住所","アドレス"],"adult":["大人","アダルト"],"afraid":["こわがって","アフレイド"],"agree":["賛成する・意見が一致する","アグリー"],"almost":["ほとんど","オールモウスト"],"already":["すでに・もう","オールレディ"],"amateur":["アマチュア","アマチュア"],"among":["〜の間で・〜の中で","アマング"],"amusement":["楽しみ（amusement park で遊園地）","アミューズメント"],"answer":["答える・返事をする","アンサー"],"apartment":["アパート","アパートメント"],"artist":["芸術家","アーティスト"],"attractive":["魅力的な","アトラクティヴ"],"auction":["オークション・競売","オークション"],"baby":["赤ちゃん","ベイビ"],"bad":["悪い（bad-worse-worst）","バッド"],"bag":["かばん","バッグ"],"bank":["土手・岸（銀行の意味も）","バンク"],"baseball":["野球","ベイスボール"],"bat":["コウモリ・バット","バット"],"beat":["打ち負かす（beat-beat-beaten）","ビート"],"beautiful":["美しい","ビューティフル"],"beer":["ビール","ビア"],"believe":["信じる","ビリーヴ"],"bicycle":["自転車","バイシクル"],"bike":["自転車","バイク"],"bird":["鳥","バード"],"birth":["誕生（at birth で生まれたとき）","バース"],"blame":["（be to blame で）責任がある","ブレイム"],"book":["本","ブック"],"box":["箱","ボックス"],"boy":["男の子・少年","ボイ"],"bridge":["橋","ブリッジ"],"bright":["賢い・明るい","ブライト"],"brother":["兄・弟","ブラザー"],"build":["建てる（build-built-built）","ビルド"],"businessman":["実業家・会社員","ビズネスマン"],"busy":["忙しい（be busy (in) 〜ingで「〜するのに忙しい」）","ビズィ"],"buy":["買う（buy-bought-bought）","バイ"],"call":["電話する・呼ぶ","コール"],"camera":["カメラ","キャメラ"],"cancel":["中止する・欠航にする","キャンセル"],"car":["車","カー"],"care":["気にする（care how〜で どう〜か気にする）","ケア"],"careful":["注意深い（be careful not to〜で「〜しないよう気をつける」）","ケアフル"],"case":["件・場合","ケイス"],"cat":["ネコ","キャット"],"catalog":["カタログ","キャタログ"],"century":["世紀","センチュリ"],"certain":["確信して","サートゥン"],"chance":["機会・チャンス","チャンス"],"character":["性格・特徴","キャラクター"],"cheap":["安い","チープ"],"child":["子ども（複数 children）","チャイルド"],"chimpanzee":["チンパンジー","チンパンズィー"],"choose":["選ぶ（choose-chose-chosen）","チューズ"],"city":["都市・市","スィティ"],"class":["クラス・授業","クラス"],"clean":["そうじする","クリーン"],"clever":["利口な","クレヴァー"],"climate":["気候","クライメト"],"climb":["登る","クライム"],"clothes":["服","クロウズ"],"coffee":["コーヒー","コーフィ"],"cold":["寒い・冷たい","コウルド"],"college":["大学","カレッジ"],"comic":["マンガの（comic book でマンガ本）","カミック"],"communicate":["伝える","コミューニケイト"],"communication":["伝達・コミュニケーション","コミューニケイション"],"compact":["小型の（compact disc でCD）","コンパクト"],"compare":["比べる（compared with A で「Aと比べると」）","コンペア"],"computer":["コンピューター","コンピューター"],"concern":["心配させる（be concerned about で「〜を心配している」）","コンサーン"],"concert":["コンサート","コンサート"],"conclusion":["結論","コンクルージョン"],"consist":["（consist in〜で）〜にある","コンスィスト"],"contentment":["満足","コンテントメント"],"cost":["費用・コスト","コスト"],"country":["いなか・国","カントリー"],"course":["（of course で）もちろん","コース"],"crime":["犯罪","クライム"],"crop":["作物","クロップ"],"cute":["かわいい","キュート"],"daily":["日常の・毎日の","デイリ"],"dangerous":["危険な","デインジャラス"],"dark":["暗闇","ダーク"],"daughter":["娘","ドーター"],"day":["日","デイ"],"dead":["死んでいる（形容詞）","デッド"],"decision":["決心","ディシジョン"],"design":["デザイン","ディザイン"],"destroy":["こわす・破壊する","ディストロイ"],"detail":["細部（details で詳しいこと）","ディーテイル"],"die":["死ぬ（die-died-died）","ダイ"],"difficult":["難しい","ディフィカルト"],"diligent":["勤勉な","ディリジェント"],"disc":["円盤・ディスク","ディスク"],"discuss":["話し合う・議論する（他動詞）","ディスカス"],"dish":["皿","ディッシュ"],"doctor":["医者","ダクター"],"document":["書類","ダキュメント"],"dog":["犬","ドーグ"],"dollar":["ドル","ダラー"],"double":["2倍になる・2倍の","ダブル"],"dream":["夢","ドリーム"],"dress":["服を着る・ドレス","ドレス"],"drive":["運転する","ドライヴ"],"driver":["運転手","ドライヴァー"],"due":["（due to〜で）〜のために","デュー"],"eager":["〜したがって（be eager to〜）","イーガー"],"early":["早い・早く","アーリ"],"earn":["稼ぐ","アーン"],"earth":["地球","アース"],"earthquake":["地震","アースクウェイク"],"easy":["簡単な","イーズィ"],"eat":["食べる（eat-ate-eaten）","イート"],"economic":["経済の","エコナミック"],"economical":["経済的な・節約になる","エコナミカル"],"education":["教育","エデュケイション"],"effective":["効果的な","イフェクティヴ"],"eighth":["8番目の","エイトス"],"energy":["エネルギー","エナジ"],"english":["英語","イングリッシュ"],"enthusiastic":["熱心な・乗り気の","インスューズィアスティック"],"environmental":["環境の","インヴァイロンメンタル"],"event":["イベント・行事","イヴェント"],"ever":["今までに","エヴァー"],"exceedingly":["非常に","イクスィーディングリ"],"excellence":["すぐれていること","エクセレンス"],"excellent":["すぐれた","エクセレント"],"excite":["わくわくさせる（exciting＝わくわくさせる、excited＝わくわくした）","イクサイト"],"exciting":["わくわくさせる","イクサイティング"],"expect":["予期する（expect 人 to〜で「人が〜すると思う」）","イクスペクト"],"expensive":["高価な","イクスペンスィヴ"],"experience":["経験","イクスピアリエンス"],"expert":["専門家","エクスパート"],"fact":["事実（in fact で実際に）","ファクト"],"factory":["工場","ファクトリ"],"fail":["〜しそこなう（fail to〜）","フェイル"],"failure":["失敗","フェイリャー"],"fall":["落ちる（fall-fell-fallen、fallen leaves で「落ち葉」）","フォール"],"famous":["有名な","フェイマス"],"fantastic":["すばらしい・途方もない","ファンタスティック"],"far":["遠い・はるかに（far-farther／further）","ファー"],"farm":["農場","ファーム"],"fast":["速い・速く","ファスト"],"fat":["太った","ファット"],"father":["父","ファーザー"],"fault":["欠点","フォールト"],"fax":["ファックス","ファクス"],"feel":["感じる・〜な気分だ","フィール"],"few":["少数の（few-fewer-fewest）","フュー"],"find":["見つける・〜とわかる（find-found-found）","ファインド"],"fine":["晴れた・すばらしい","ファイン"],"finish":["終える（finish 〜ing）","フィニッシュ"],"fire":["火事","ファイア"],"fish":["魚","フィッシュ"],"flavor":["味・風味","フレイヴァー"],"flight":["飛行機の便","フライト"],"fly":["飛ぶ","フライ"],"foreign":["外国の","フォーリン"],"former":["前者（the former）・前の","フォーマー"],"found":["創設する（found-founded-founded）／find の過去・過去分詞","ファウンド"],"friend":["友だち","フレンド"],"friendship":["友情","フレンドシップ"],"fruit":["果物","フルート"],"funny":["おかしい","ファニ"],"future":["将来","フューチャー"],"game":["試合・ゲーム","ゲイム"],"genius":["天才","ジーニアス"],"golfer":["ゴルファー","ガルファー"],"good":["よい（good-better-best）","グッド"],"grade":["成績","グレイド"],"great":["偉大な・すばらしい","グレイト"],"grow":["育てる・成長する（grow-grew-grown）","グロウ"],"guitar":["ギター","ギター"],"habit":["癖・習慣","ハビット"],"half":["半分","ハーフ"],"hall":["ホール・会館","ホール"],"handsome":["ハンサムな","ハンサム"],"handy":["便利な","ハンディ"],"happen":["起こる（happen to〜で「たまたま〜する」）","ハプン"],"happiness":["幸福","ハピネス"],"happy":["幸せな","ハピ"],"hard":["一生懸命に・難しい","ハード"],"health":["健康","ヘルス"],"hear":["聞く・聞こえる（hear-heard-heard）","ヒア"],"heavy":["重い","ヘヴィ"],"help":["助ける","ヘルプ"],"high":["高い","ハイ"],"home":["家","ホウム"],"honesty":["正直さ","アネスティ"],"hope":["望む","ホウプ"],"horse":["馬","ホース"],"hospital":["病院","ホスピタル"],"hot":["暑い","ハット"],"hour":["1時間","アウア"],"house":["家","ハウス"],"human":["人間の","ヒューマン"],"hundred":["100","ハンドレッド"],"husband":["夫","ハズバンド"],"idea":["考え","アイディア"],"ill":["病気の・具合が悪い（ill-worse-worst）","イル"],"imagine":["想像する","イマジン"],"important":["大切な","インポータント"],"inferior":["劣った（be inferior to〜）","インフィアリア"],"influence":["影響を与える","インフルエンス"],"information":["情報","インフォメイション"],"instead":["（instead of〜で）〜の代わりに","インステッド"],"intelligent":["頭のいい","インテリジェント"],"interest":["興味を持たせる・興味","インタレスト"],"interesting":["面白い","インタレスティング"],"issue":["問題","イシュー"],"job":["仕事","ジャブ"],"journalist":["ジャーナリスト","ジャーナリスト"],"junior":["年下の（be junior to〜）","ジューニア"],"junk":["がらくた","ジャンク"],"kilogram":["キログラム","キログラム"],"kind":["親切な","カインド"],"kindness":["親切","カインドネス"],"know":["知っている","ノウ"],"knowledge":["知識","ナレッジ"],"lake":["湖","レイク"],"language":["言語・言葉","ラングウィッジ"],"large":["大きい・広い","ラージ"],"late":["遅い（later-latest／latter-last）","レイト"],"lately":["最近","レイトリ"],"latter":["後者（the latter）・後半の","ラター"],"lazy":["怠惰な・なまけた","レイズィ"],"learn":["学ぶ・覚える","ラーン"],"leave":["出発する・去る（leave-left-left）","リーヴ"],"length":["長さ","レングス"],"library":["図書館","ライブラリー"],"lie":["横たわる（lie-lay-lain）","ライ"],"life":["人生・生活・生命（複数 lives）","ライフ"],"like":["好きだ（like A better で Aのほうが好き）","ライク"],"little":["少しの（little-less-least）","リトル"],"live":["生きる・住む","リヴ"],"long":["長い","ローング"],"look":["見る・〜に見える","ルック"],"lot":["（a lot で）たくさん・ずっと","ラット"],"love":["愛する","ラヴ"],"low":["低い","ロウ"],"lucky":["運のいい","ラキ"],"luggage":["荷物","ラギッジ"],"machine":["機械","マシーン"],"mad":["気が狂った","マッド"],"make":["作る・〜にする","メイク"],"man":["人・男性","マン"],"many":["多くの（many-more-most）","メニ"],"marry":["結婚する（get marriedで「結婚する」）","マリィ"],"math":["数学","マス"],"mathematics":["数学","マセマティクス"],"matter":["事態・問題（to make matters worse で「さらに悪いことに」）","マター"],"mayor":["市長","メイア"],"mean":["〜するつもりである（mean to〜）","ミーン"],"medical":["医療の","メディカル"],"medicine":["薬","メディスン"],"merely":["単に","ミアリ"],"method":["方法","メソッド"],"mild":["温暖な","マイルド"],"million":["100万","ミリオン"],"minute":["分","ミニット"],"misunderstand":["誤解する","ミスアンダースタンド"],"modern":["現代の","マダン"],"money":["お金","マニ"],"month":["月（1か月）","マンス"],"mother":["母","マザー"],"mountain":["山","マウンテン"],"move":["引っ越す・動く","ムーヴ"],"movie":["映画","ムーヴィ"],"much":["多くの・ずっと（much-more-most）","マッチ"],"museum":["美術館・博物館","ミューズィアム"],"name":["名前","ネイム"],"nature":["自然","ネイチャー"],"necessary":["必要な","ネセサリー"],"need":["必要とする（物＋need 〜ingで「〜される必要がある」）","ニード"],"never":["一度も〜ない","ネヴァー"],"new":["新しい","ニュー"],"newspaper":["新聞","ニューズペイパー"],"next":["次の","ネクスト"],"nice":["すてきな","ナイス"],"novel":["小説","ノヴェル"],"number":["数","ナンバー"],"object":["物・物体","オブジェクト"],"often":["しばしば","オーフン"],"oil":["石油","オイル"],"old":["年をとった・古い（older／elder）","オウルド"],"once":["1度・かつて","ワンス"],"own":["所有する","オウン"],"paint":["（ペンキを）塗る・（絵を）描く","ペイント"],"painter":["画家","ペインター"],"painting":["絵","ペインティング"],"panther":["ピューマ・ヒョウ","パンサー"],"paper":["書類・紙","ペイパー"],"parent":["親","ペアレント"],"park":["駐車する／公園","パーク"],"past":["過去の","パスト"],"pay":["払う","ペイ"],"people":["人々","ピープル"],"person":["人","パースン"],"personal":["個人的な","パーソナル"],"pianist":["ピアニスト","ピアニスト"],"piano":["ピアノ","ピアノウ"],"picture":["絵・写真","ピクチャー"],"pizza":["ピザ","ピーツァ"],"place":["場所","プレイス"],"plan":["計画","プラン"],"play":["遊ぶ・演奏する・劇","プレイ"],"player":["選手","プレイヤー"],"please":["喜ばせる（be pleased with で「〜を喜ぶ」）","プリーズ"],"poet":["詩人","ポウエット"],"point":["意味・要点（There is no point (in) 〜ing）","ポイント"],"pole":["ポール・棒","ポウル"],"pollution":["汚染・公害","ポルーション"],"poor":["貧しい・へたな","プア"],"popular":["人気のある","パピュラー"],"population":["人口","ポピュレイション"],"possible":["可能な（as〜as possible で できるだけ）","パスィブル"],"potato":["ジャガイモ","ポテイトウ"],"practice":["練習する（practice 〜ing）","プラクティス"],"praise":["ほめる","プレイズ"],"precious":["貴重な","プレシャス"],"precise":["正確な","プリサイス"],"prefer":["〜のほうを好む（prefer A to B）","プリファー"],"pretty":["きれいな","プリティ"],"price":["値段・物価","プライス"],"problem":["問題","プラブレム"],"product":["製品","プラダクト"],"professional":["プロの","プロフェッショナル"],"professor":["教授","プロフェッサー"],"project":["計画","プラジェクト"],"provide":["提供する","プロヴァイド"],"put":["置く・預ける","プット"],"question":["質問","クエスチョン"],"quickly":["すばやく","クウィクリ"],"quiet":["静かな","クワイエット"],"quite":["かなり","クワイト"],"rainy":["雨の","レイニ"],"rare":["珍しい","レア"],"rat":["ネズミ","ラット"],"rather":["むしろ（B rather than A）","ラザー"],"read":["読む（read-read-read）","リード"],"recently":["最近（as recently as で つい〜に）","リースントリ"],"record":["レコード・記録","レコード"],"reduce":["減らす","リデュース"],"rent":["借りる","レント"],"research":["研究","リサーチ"],"respect":["尊重する・尊敬する","リスペクト"],"restaurant":["レストラン","レストラン"],"return":["戻る・返す","リターン"],"rich":["金持ちの","リッチ"],"rid":["（get rid of〜で）〜を取り除く","リッド"],"ride":["乗る","ライド"],"right":["権利・正しい","ライト"],"river":["川","リヴァー"],"road":["道路","ロウド"],"roll":["転がる（roll up で「まくり上げる」）","ロウル"],"room":["部屋","ルーム"],"run":["走る（run-ran-run）","ラン"],"runner":["走者","ラナー"],"salary":["給料","サラリ"],"salt":["塩","ソルト"],"same":["同じ","セイム"],"save":["貯める","セイヴ"],"say":["言う","セイ"],"scene":["光景・場面","シーン"],"scholar":["学者","スカラー"],"scholarship":["奨学金","スカラーシップ"],"school":["学校","スクール"],"scientist":["科学者","サイエンティスト"],"second":["2番目の","セカンド"],"see":["見る・わかる","スィー"],"seem":["〜のようだ（seem to〜）","スィーム"],"send":["送る","センド"],"senior":["年上の（be senior to〜）","スィーニア"],"service":["サービス・業務","サーヴィス"],"severe":["激しい","スィヴィア"],"shelf":["棚","シェルフ"],"short":["短い","ショート"],"shy":["内気な","シャイ"],"shyness":["内気","シャイネス"],"sign":["看板・標識","サイン"],"since":["〜以来","スィンス"],"sing":["歌う（sing-sang-sung）","シング"],"singer":["歌手","スィンガー"],"sister":["姉・妹","スィスター"],"size":["大きさ","サイズ"],"ski":["スキーをする","スキー"],"skill":["技術","スキル"],"sleep":["眠る","スリープ"],"small":["小さい","スモール"],"smart":["頭のいい","スマート"],"snow":["雪が降る","スノウ"],"soccer":["サッカー","サカー"],"solution":["解決策","ソルーション"],"son":["息子","サン"],"song":["歌","ソーング"],"soon":["すぐに（as soon as possible で できるだけ早く）","スーン"],"sooner":["より早く（No sooner〜than…＝〜するとすぐ…）","スーナー"],"space":["宇宙","スペイス"],"speak":["話す（speak-spoke-spoken）","スピーク"],"species":["種（生物の）","スピーシーズ"],"spend":["（時間・お金を）使う（spend-spent-spent）","スペンド"],"sport":["スポーツ","スポート"],"spring":["春","スプリング"],"stadium":["競技場","ステイディアム"],"star":["星","スター"],"start":["始める・始まる","スタート"],"stay":["いる・滞在する","ステイ"],"still":["さらに・まだ","スティル"],"stop":["やめる（stop 〜ing）／立ち止まる（stop to〜）","ストップ"],"storm":["嵐","ストーム"],"story":["話","ストーリ"],"striking":["印象的な","ストライキング"],"strong":["強い","ストローング"],"student":["生徒・学生","ステューデント"],"study":["勉強する","スタディ"],"success":["成功","サクセス"],"sugar":["砂糖","シュガー"],"summer":["夏","サマー"],"sunrise":["日の出","サンライズ"],"superior":["すぐれた（be superior to〜）","スピアリア"],"sure":["確信して（be sure of 〜ing）／きっと（be sure to〜）","シュア"],"surprise":["驚かせる","サプライズ"],"survive":["生き残る","サヴァイヴ"],"swallow":["ツバメ","スワロウ"],"swim":["泳ぐ","スウィム"],"take":["取る・持っていく","テイク"],"tale":["物語","テイル"],"talent":["才能","タレント"],"talented":["才能のある","タレンティド"],"talk":["話す・話し合い","トーク"],"tall":["背が高い","トール"],"taxi":["タクシー","タクスィ"],"tea":["紅茶","ティー"],"teach":["教える","ティーチ"],"teacher":["先生","ティーチャー"],"team":["チーム","ティーム"],"technology":["技術","テクノロジ"],"temple":["寺","テンプル"],"test":["テスト","テスト"],"thank":["感謝する","サンク"],"thing":["もの・こと","スィング"],"think":["思う・考える","スィンク"],"thousand":["1000","サウザンド"],"tie":["ネクタイ","タイ"],"time":["時間・〜倍（times）","タイム"],"tired":["疲れた（be tired of 〜ingで「〜にうんざりしている」）","タイアード"],"tomato":["トマト","トメイトウ"],"tonight":["今夜","トゥナイト"],"tool":["道具","トゥール"],"top":["頂上","タップ"],"tourist":["観光客","トゥアリスト"],"town":["町","タウン"],"tree":["木","トゥリー"],"trip":["旅行","トリップ"],"twice":["2度・2回","トワイス"],"typhoon":["台風","タイフーン"],"uncle":["おじ","アンクル"],"understand":["理解する","アンダースタンド"],"universe":["宇宙","ユーニヴァース"],"university":["大学","ユーニヴァースィティ"],"unless":["〜しない限り","アンレス"],"use":["使う","ユーズ"],"valuable":["貴重な・高価な","ヴァリュアブル"],"variety":["種類・多様さ","ヴァライエティ"],"view":["目的・見方（with a view to 〜ingで「〜するために」）","ヴュー"],"village":["村","ヴィレッジ"],"violin":["バイオリン","ヴァイオリン"],"visit":["訪れる","ヴィズィット"],"voice":["声","ヴォイス"],"walk":["歩く","ウォーク"],"want":["欲しい","ワント"],"warm":["暖かい","ウォーム"],"wash":["洗う","ワッシュ"],"watch":["見る・腕時計","ワッチ"],"water":["水","ウォーター"],"way":["方法・道","ウェイ"],"weak":["弱い（weak points で弱点）","ウィーク"],"wealth":["富","ウェルス"],"weather":["天気","ウェザー"],"website":["ウェブサイト","ウェブサイト"],"week":["週","ウィーク"],"weigh":["重さが〜ある","ウェイ"],"welfare":["幸福・福祉","ウェルフェア"],"well":["上手に（well-better-best）","ウェル"],"wet":["湿った","ウェット"],"whale":["クジラ","ホウェイル"],"whole":["全体の","ホウル"],"wide":["広い（wider variety で より多くの種類）","ワイド"],"wild":["野生の","ワイルド"],"willing":["進んで〜する（be willing to〜）","ウィリング"],"wine":["ワイン","ワイン"],"winter":["冬","ウィンター"],"wise":["賢明な","ワイズ"],"word":["言葉","ワード"],"work":["働く・仕事","ワーク"],"worker":["働く人","ワーカー"],"workplace":["職場","ワークプレイス"],"world":["世界","ワールド"],"worse":["もっと悪い（bad の比較級）","ワース"],"worth":["価値","ワース"],"worthless":["価値のない","ワースレス"],"write":["書く（write-wrote-written）","ライト"],"wrong":["間違った","ローング"],"year":["年","イヤー"],"yen":["円","イェン"],"yesterday":["昨日","イェスタディ"],"yet":["（否定文）まだ／（疑問文）もう","イェット"],"young":["若い","ヤング"]};
+const IRR={"better":"good","best":"good","worse":"bad","worst":"bad","more":"many","most":"many","less":"little","least":"little","farther":"far","farthest":"far","further":"far","furthest":"far","latter":"latter","latest":"late","last":"late","elder":"old","eldest":"old","bought":"buy","grew":"grow","grown":"grow","ran":"run","said":"say","saw":"see","seen":"see","thought":"think","children":"child","found":"find","eaten":"eat","ate":"eat","severest":"severe","lives":"life","paid":"pay","read":"read","put":"put","earlier":"early","earliest":"early","happier":"happy","happiest":"happy"};
+const R=[
+["拓殖大","","I haven't got ( ) I need to help you.",["as much money as","as much as money","much as money as","money as much as"],"as","「〜と同じくらい多くのお金」は as much money as〜。much は名詞 money の前に置き、名詞といっしょに as と as の間にはさみます。money as much as とはしません。","あなたを助けるのに必要なお金を私は持っていません。"],
+["同志社大","","In writing songs I've learned as much from Cezanne ( ) I have from Mozart.",["as","so","than","rather than"],"as","前に as much があるので、後ろも as。as I have (learned) from Mozart の learned が省略されています。as〜as の後ろは同じ語句がよく省略されます。","曲を書くことにおいては、モーツァルトと同じくらい、セザンヌからも学びました。"],
+["神戸国際大","","Reading is a kind of education. You have been influenced by books ( ) by your parents and teachers.",["as much as","best of all","not more","more often"],"as","「両親や先生から（影響を受けたのと）同じくらい本から影響を受けた」。as much as の後ろの you have been influenced が省略されています。","読書は一種の教育です。あなたは両親や先生と同じくらい本からも影響を受けてきたのです。"],
+["立命館大","","In Japan, a beautiful city was built as ( ) as the eighth century.",["early","old","soon","long"],"asid","as early as＋時代・時刻で「早くも〜には」。時期の早さを強調する言い方です。","日本では早くも8世紀には美しい都市が造られていました。"],
+["関西外大","","It isn't ( ) as it was last week.",["so cold","so as cold","colder than","such cold"],"as","not so［as］＋原級＋as〜 で「〜ほど…ではない」。後ろに as があるので so cold を選びます。","先週ほどは寒くありません。"],
+["日本工大","","Chris is not so handsome as Bob. = Chris is ( ) than Bob.",["less handsome","not handsomer","none the less handsome","no less handsome"],"comp","not so〜as は less＋原級＋than と書きかえられます。less の後ろは比較級ではなく原級（handsome）です。","クリスはボブほどハンサムではありません。"],
+["青山学院大","","Even if you are ill, don't take more medicine ( ).",["than is necessary","than necessary is","than necessary it is","than is it necessary"],"comp","more medicine than is necessary で「必要以上の薬」。than の後ろに主語がなく、すぐ is が続く形です（than が主語の働きをしています）。","病気であっても、必要以上に薬を飲んではいけません。"],
+["久留米大","","(a) I haven't had to make such a difficult decision for years. (b) This is ( ) decision I've had to make for years.",["the most difficult","more difficult","less difficult","the least difficult"],"sup","「何年もしなかったほど難しい決定」＝「何年かでいちばん難しい決定」。the＋最上級＋名詞（＋that）S have done〜 の形です。decision の後ろに that が省略されています。","これは何年もの間でしなければならなかった中で最も難しい決定です。"],
+["広島工大","","The Florida panther is ( ) as well as most striking wild-life species in the United States.",["one of the rarest","rare","exceedingly rare","among the rarer"],"sup","one of the＋最上級＋複数名詞で「最も〜なものの1つ」。後ろの species（種）は単数も複数も同じ形です。","フロリダピューマはアメリカで最も印象的で、最も珍しい野生動物の1つです。"],
+["同志社大","","Meg is ( ) of the two girls.",["the brighter","more brighter","brighter","most bright"],"the2","2つ［2人］の中で「〜なほう」は the＋比較級＋of the two。2人のうち1人に決まるので the がつきます。","その2人の女の子の中で、メグのほうが賢いです。"],
+["京都学園大","","No other sport in Brazil is ( ) as soccer.",["so popular","more popular","most popular","the most popular"],"rep","No other＋単数名詞〜 so［as］＋原級＋as A で「Aほど…なものは他にない」。原級を使って最上級の意味を表す形です。","ブラジルのスポーツで、サッカーほど人気があるものは他にありません。"],
+["帝京大","","(a) John runs fastest in his class. (b) ( ) student can run faster than John.",["No other","Some other","Any other","Another"],"rep","No other＋単数名詞〜 比較級＋than A で「Aより…なものは他にない」＝最上級の意味です。","ジョンより速く走れる生徒は他にいません。"],
+["駒澤大","","London beats all other British cities in size. = London is larger than ( ) other city in Britain.",["any","some","no","a"],"rep","比較級＋than any other＋単数名詞で「他のどの〜よりも…」。最上級と同じ意味になります。any other の後ろは単数形（city）です。","ロンドンはイギリスの他のどの都市よりも大きいです。"],
+["日本文化大","","(a) Health is more important than any other thing. (b) ( ) is more important than health.",["Nothing","Anything","Something","Everything"],"rep","Nothing is＋比較級＋than A で「Aより…なものはない」。nothing を主語にして最上級の意味を表します。","健康ほど大切なものはありません。"],
+["桜美林大","","It is ( ) harder for adults to learn a new language than for children.",["much","most","many","very"],"emph","比較級を強めて「はるかに〜」というときは much を使います。very は比較級を強められません。","大人が新しい言語を習得するのは、子どもよりもはるかに難しいです。"],
+["久留米大","","This summer is ( ) hotter but ( ) less wet than last summer.",["much - by far","very - by far","very - much","much - very"],"emph","比較級を強めるのは much・far・by far など。very は比較級の前に置けません。less wet の less も比較級なので by far で強められます。","今年の夏は去年の夏よりもはるかに暑いですが、じめじめした感じはずっと少ないです。"],
+["愛知工大","","There are ( ) good records at home than in our library.",["many more","much more","very much","even many"],"emph","more の後ろが数えられる名詞の複数形（records）なので、強めるのは many。many more＋複数名詞で「はるかに多くの〜」。much more は数えられない名詞に使います。","私たちの図書館よりも自宅のほうがはるかにたくさんのよいレコードがあります。"],
+["同志社大","","Babe Ruth was ( ) the most talented baseball player in those days.",["by far","very","very much","as far as"],"emph","最上級を強めるのは by far（ずば抜けて）。by far the＋最上級の語順です。","ベーブ・ルースは当時、ずば抜けて才能のある野球選手でした。"],
+["共通テスト（センター）","","This is the ( ) best book I've ever read.",["very","far","most","much"],"emph","the very＋最上級で「まさに最高の」。very は the と最上級の間に入ります。far・much なら much the best の語順です。","これは私が今まで読んだ中でまさに最高の本です。"],
+["共通テスト（センター）","","Before you rent an apartment, find out as much about it [ ] misunderstanding.","O","asid","as much as possible で「できるだけ多く」。後ろに in order that S will〜（Sが〜するように）を続け、there will be no misunderstanding（誤解がないように）とします。","アパートを借りる前に、誤解がないよう、できるだけ多くのことを調べておきなさい。",["as possible","in order that","there","will be","no"]],
+["共通テスト（センター）","","Jeff and Jenny saved ( ) they could to visit their uncle in Hawaii.",["as much money as","as a lot of money as","money as a lot as","money as possible as"],"asid","as much＋名詞＋as S can［could］で「できるだけ多くの〜」。a lot of は as〜as の間に入れません。","ジェフとジェニーはハワイのおじさんを訪ねるために、できるだけ多くのお金を貯めています。"],
+["共通テスト（センター）","","Hiroko has seen as many foreign movies ( ) in her class.",["as anybody","as nobody","so anybody","than anybody"],"asid","as〜as any(body) で「どの…にも劣らず〜」。最上級に近い意味になります。前に as many があるので後ろも as です。","ヒロコはクラスのだれにも負けないほどたくさんの外国映画を見ています。"],
+["東京理科大","","It is said that he was ( ) great a scientist as ever lived.",["as","far","same","such"],"asid","as＋形容詞＋a＋名詞＋as ever lived で「古来まれに見る〜」。as great a scientist の語順（形容詞が a の前）に注意します。","彼は古来まれに見る偉大な科学者だったと言われています。"],
+["関東学院大","","We had a long talk and came to ( ) the same conclusion.",["more or less","more and more","less and less","no more than"],"idiom","more or less で「多かれ少なかれ・だいたい」。more or less the same で「だいたい同じ」。","私たちは長い話し合いをして、だいたい同じ結論に達しました。"],
+["佛教大","","地球の将来を心配する人がますます増えるだろう。 [ ] about the future of the earth.","O","idiom","「ますます多くの人々」は more and more people。比較級＋and＋比較級で「ますます〜」です。be concerned about〜 で「〜を心配する」。","地球の将来を心配する人がますます増えるでしょう。",["More and more","people","will be","concerned"]],
+["南山大","","Such a poor country cannot provide good medical services, much ( ) a good education.",["less","few","more","little"],"much","否定の文の後で「ましてや〜ない」は much less〜（still less〜）。前の文が cannot と否定なので less です。","そんなに貧しい国はよい医療を提供できないし、ましてやよい教育など提供できません。"],
+["防衛大","","A man's worth lies ( ) in what he has as in what he is.",["not so much","not only","not just","not merely"],"much","not so much A as B で「AというよりむしろB」。後ろの as in what he is に注目します。not only なら but also が続くはずです。","人の価値は、その人が何を持っているかというよりも、その人がどんな人かにあります。"],
+["中央大","","(a) Neither Mary nor Tom can swim. (b) Tom can ( ) swim than Mary can.",["no more","not more","no less","not less"],"whale","A no more〜than B で「Bと同じようにAも〜ない」（クジラの公式）。「メアリーが泳げないのと同じようにトムも泳げない」。than の後ろに否定語はないのに否定の意味になる点に注意。","メアリーと同じでトムも泳げません。"],
+["北里大","","You're not an expert at skiing ( ) than I am.",["any more","much more","no more","so much"],"whale","not〜any more than＝no more〜than。not がすでにあるので no more ではなく any more を選びます。","私と同じで、あなたもスキーの専門家ではありません。"],
+["明治学院大","","He went out ( ) so much as saying goodbye to me.",["without","doing","even","nothing"],"much","without so much as 〜ing で「〜さえしないで」。","彼は私にさよならさえ言わずに出かけました。"],
+["獨協大","","He cannot ( ) write his own name.",["so much as","more than","any less than","any more than"],"much","cannot so much as＋動詞の原形で「〜さえできない」。","彼は自分の名前さえ書けません。"],
+["京都産業大","","It is ( ) longer a dream to fly to Mars.",["no","any","far","not"],"idiom","no longer で「もはや〜ない」。not〜any longer と同じ意味です。is not a dream any longer とも言えます。","火星に飛んでいくことは、もはや夢ではありません。"],
+["共通テスト（センター）","","\"What did the Mayor think of Harry's new project to build an amusement park?\" \"He liked it a lot. In fact, the more he heard about it, ( ) he got.\"",["the more enthusiastic","enthusiastic","more enthusiastic","the most enthusiastic"],"tt","The＋比較級〜, the＋比較級… で「〜すればするほど…」。前半が the more he heard なので、後半も the＋比較級。enthusiastic（熱心な）の比較級は more enthusiastic です。","「市長は、遊園地を建設するハリーの新しい計画をどう思ったのかな」「とても気に入ったよ。実際、聞けば聞くほど乗り気になっていったんだ」"],
+["中部大","","The more ( ), the more you'll know.",["books you read","book you'll read","you read book","you'll read books"],"tt","「読む本の数が多ければ多いほど」なので、more のすぐ後に名詞 books を置いて The more books you read とします。the 比較級の部分は未来のことでも現在形（read）です。","たくさんの本を読めば読むほど、多くのことを知ることになります。"],
+["会津大","","The more precise ( ), the more effective the communication.",["a writer's words","there are a writer's words","that a writer's words","they are a writer's words"],"tt","The＋比較級 S＋V, the＋比較級 S＋V の形で、be 動詞が省略されることがあります。The more precise a writer's words (are), the more effective the communication (is). です。","書き手の言葉が正確であればあるほど、伝わり方はより効果的になります。"],
+["同志社大","","I like Mike ( ).",["all the better because he is shy","all better because he is shy","none better for his shyness","all better for his shyness"],"allthe","all the＋比較級＋because〜［for〜］で「〜なのでそれだけいっそう…」。the を忘れないように。","マイクは内気なので、よけいに彼のことが好きです。"],
+["同志社大","","Bill said that he loved her ( ) her faults.",["none the less for","all the more because","no more with all","no less than"],"allthe","none the＋比較級＋for〜 で「〜にもかかわらず（それでもやはり）」。none the less for her faults＝「欠点があってもその分少なくなるわけではない」です。","彼女の欠点にもかかわらず彼女を愛している、とビルは言いました。"],
+["共通テスト（センター）","","You ought to ( ) than to go to such a dangerous place.",["know better","have better","make better","turn better"],"idiom","know better than to＋動詞の原形で「〜するほど愚かではない・〜しない分別がある」。","そんな危険な所に行かないくらいの分別を持つべきです。"],
+["静岡県立大","","Happiness consists in contentment rather ( ) in wealth. = Happiness consists not ( ) much in wealth as in contentment.",["than - so","as - much","than - very","to - so"],"much","B rather than A ＝ not so much A as B（AというよりむしろB）。A と B の位置が逆になることに注意します。","幸福は富よりもむしろ満足にあります。"],
+["共通テスト（センター）","","Most young people would rather spend money than ( ) it in the bank.",["put","having put","to put","putting"],"idiom","would rather A than B で「BするよりむしろAしたい」。A も B も動詞の原形です。put は原形も put です。","たいていの若い人は、銀行にお金を預けるよりも使いたいと思っています。"],
+["金城短大","","Shelly speaks ( ) Japanese than her husband.",["better","more good","well","best"],"comp","good（よい）の比較級は better。more good とはしません。than があるので比較級です。","シェリーは夫よりも上手な日本語を話します。"],
+["城西大","","This medicine isn't helping him. Instead of getting better, he's getting ( ).",["worse","more bad","more ill","worst"],"comp","bad・ill の比較級は worse。get worse で「（具合が）より悪くなる」。","この薬は彼に効いていません。良くなるどころか、だんだん具合が悪くなっています。"],
+["東京経済大","","Mary has read more books ( ) in our class.",["than anybody","as anybody","than any","of anybody"],"rep","more books のように比較級があるので than。than anybody (else) で「他のだれよりも」＝最上級の意味です。","メアリーはクラスのだれよりも多くの本を読んできました。"],
+["熊本県立大","","It seems that some universities will have ( ) students.",["fewer","less","little","few"],"comp","students は数えられる名詞なので、「より少ない」は few の比較級 fewer。less は数えられない名詞に使います。","大学によっては、学生がもっと少なくなりそうです。"],
+["城西大","","I have ( ) experience than you do.",["less","fewer","a little","few"],"comp","experience（経験）は数えられない名詞なので、little の比較級 less。than があるので比較級です。","私はあなたほど経験がありません。"],
+["東京電機大","","I found the second half of the play ( ) interesting than the first.",["less","little","fewer","least"],"comp","less＋原級＋than で「〜ほど…でない」（程度が下の比較）。interesting は原級のままです。","その劇の後半は前半ほど面白くないと思いました。"],
+["駿河台大","","This is the ( ) difficult problem of all.",["least","less","little","fewest"],"sup","the least＋原級で「最も〜でない」。of all（すべての中で）があるので最上級です。","これはすべての中で最もやさしい（最も難しくない）問題です。"],
+["北海道情報大","","She is giving away all of her records, tapes and compact discs, so you can take ( ) you want.",["as many as","as much as","so many as","as more as"],"asid","records・tapes・discs は数えられる名詞なので as many as you want（欲しいだけ）。量なら as much as です。","彼女はレコードやテープやCDを全部手放そうとしているので、欲しいだけ持っていっていいですよ。"],
+["東京電機大","","With modern technology, even babies weighing as ( ) as one kilogram at birth can survive.",["little","less","few","fewer"],"asid","as little as＋量で「わずか〜しか」。as few as は数に、as little as は量（重さ・金額など）に使います。as〜as の間は原級です。","現代の技術では、生まれたときにわずか1キロしかない赤ちゃんでも助かります。"],
+["立教大","","( ) I can see, there is no easy solution to this problem.",["As far as","As long as","As soon as","As well as"],"asid","as far as S＋V で「Sが〜する範囲では」。as far as I can see（私にわかる限りでは）。範囲を表します。","私にわかる限りでは、この問題に簡単な解決策はありません。"],
+["法政大","","He doesn't care how he dresses ( ) his clothes are clean.",["as long as","as far as","as soon as","as well as"],"asid","as long as S＋V で「Sが〜しさえすれば（条件）」。「服が清潔でありさえすれば」という条件なので as long as です。","服が清潔でありさえすれば、彼はどんな服装をするかを気にしません。"],
+["大阪産業大","","As far as I ( ), I have nothing to do with the matter.",["am concerned","am concerning","am to concern","concern"],"asid","as far as I am concerned で「私に関する限りでは」。決まった言い方として覚えましょう。","私に関する限り、私はその件とは無関係です。"],
+["城西大","","彼は私の10倍の本を持っている。 He has [ ].","O","times","「〜のX倍の…」は X times as many＋名詞＋as〜。many books を as と as の間にはさみます。","彼は私の10倍の本を持っています。",["ten","times","as","many","books","as","I","have"]],
+["関西学院大","","日本のビールはドイツのビールより3倍高い。 Japanese beer is [ ].","O","times","倍数は X times＋比較級＋than〜 でも表せます。three times more expensive than〜。","日本のビールはドイツのビールより3倍高いです。",["three times","more","expensive","than","German beer"]],
+["明治短大","","His luggage is twice the ( ) of mine.",["size","heavy","large","small"],"times","twice the size of〜 で「〜の2倍の大きさ」。the の後ろなので名詞 size。length（長さ）・weight（重さ）・number（数）なども入ります。","彼の荷物は私の荷物の2倍の大きさです。"],
+["会津大","","The number of computer crime cases has ( ) since 1998.",["doubled","double","doubling","been doubled"],"times","double は動詞で「2倍になる」。has があるので過去分詞 doubled（現在完了）。自動詞なので受け身にはしません。","コンピューター犯罪の件数は1998年以来2倍になりました。"],
+["北海道学園大","","公害を減らす効果的な方法を早急に見つけなければならない。 [ ] as possible.","O","asid","as〜as possible で「できるだけ〜」。主語は effective methods of reducing pollution（公害を減らす効果的な方法）で、must be found（見つけられなければならない）と受け身にします。","公害を減らす効果的な方法をできるだけ早く見つけなければなりません。",["Effective methods","of","reducing pollution","must","be","found","as quickly"]],
+["駒澤大","","He is not a scholar so ( ) as a writer.",["much","far","long","more"],"much","not so much A as B を not A so much as B と分けた形です。「学者というよりむしろ作家」。","彼は学者というよりむしろ作家です。"],
+["日本文理大","","He is not only a scholar but also a poet. = He is a poet ( ) a scholar.",["as well as","so good as","as long as","as far as"],"asid","B as well as A で「AだけでなくBも」＝not only A but also B。A と B の順番が逆になることに注意。","彼は学者であるだけでなく詩人でもあります。"],
+["関西学院大","","That boy is ( ) than good.",["more kind","kinder","more kinder","kind"],"comp","同じ人の2つの性質をくらべて「〜というよりむしろ…」というときは、1音節の語でも more＋原級＋than を使います。kinder とはしません。","あの少年はよい子というより親切な子です。"],
+["日本大","","私にはその仕事がますますつまらないものに思えてきた。 I [ ].","O","idiom","比較級＋and＋比較級で「ますます〜」。less and less attractive で「ますます魅力がなくなる」。find O C（OをCと思う）の形です。","私にはその仕事がますますつまらなく思えてきました。",["found","the job","less","and","less","attractive"]],
+["拓殖大","","The higher we went up, the ( ) our view became.",["better","best","more better","good"],"tt","The＋比較級〜, the＋比較級… の形。good の比較級 better を使います。more better とはしません。","高く登れば登るほど、眺めはよくなりました。"],
+["獨協大","","The salary of a teacher at that college is much higher ( ).",["than that of a taxi driver","than a taxi driver","than those of a taxi driver","than it of a taxi driver"],"obj","比べるのは「先生の給料」と「タクシー運転手の給料」。the salary のくり返しをさけて that of〜 を使います。than a taxi driver だと「給料」と「運転手」を比べてしまいます。","その大学の先生の給料は、タクシー運転手の給料よりずっと高いです。"],
+["玉川学園女子短大","","住居の半分以上が台風でこわされた。 [ ] been destroyed by the typhoon.","O","nml","more than half of〜 で「〜の半分以上」。主語 the houses は複数なので have been destroyed です。","住居の半分以上が台風でこわされました。",["More","than","half of","the houses","have"]],
+["立命館大","","Even though he was tired, he ran ( ) than walked.",["rather","other","more","better"],"much","B rather than A で「AよりむしろB」。ran rather than walked（歩くよりむしろ走った）。rather は比較級ではありませんが than を使います。","疲れていたけれども、彼は歩かずに走りました。"],
+["佛教大","","彼女は月に少なくとも十万円はかせいでいる。 She earns not ( ) than one hundred thousand yen a month.",["less","more","fewer","better"],"nml","not less than〜 で「少なくとも〜」（＝at least）。「〜より少なくはない」から考えます。","彼女は月に少なくとも10万円はかせいでいます。"],
+["文教大","","私はネクタイを4本しか持っていない。 I have [ ].","O","nml","no more than〜 で「〜しか（ない）」（＝only）。数が少ないことを強調します。","私はネクタイを4本しか持っていません。",["no","more","than","four","ties"]],
+["大正大","","He is ( ) a good golfer than I am.",["no more","not more","no less","not less"],"whale","A is no more B than C is で「Cと同じくAもBではない」。「私がゴルフが上手でないのと同じく彼も上手ではない」という意味です。","私と同じで、彼もゴルフがうまくありません。"],
+["東邦大","","She can't speak English, ( ) Greek.",["still less","much more","still more","no less"],"much","否定の文の後で「ましてや〜ない」は still less（much less）。前の文が can't と否定なので less です。","彼女は英語が話せないし、ましてやギリシャ語なんて話せません。"],
+["日本大","","他人の権利は尊重すべきであり、まして生命はなおさらだ。 We should respect the rights of others, much ( ) their lives.",["more","less","rather","better"],"much","肯定の文の後で「まして〜はなおさらだ」は much more（still more）。前の文が肯定なので more です。","他人の権利は尊重すべきであり、まして生命はなおさらです。"],
+["千葉工大","","I prefer ( ).",["walking to riding","to walk than to ride","walking to ride","to walk to ride"],"latin","prefer A to B で「BよりAを好む」。to は前置詞なので、A と B に動詞を入れるときは動名詞（〜ing）にします。","私は乗り物に乗るより歩くほうが好きです。"],
+["九州国際大","","ツバメより速く飛ぶ鳥はいない。 A swallow [ ].","O","rep","比較級＋than any other＋単数名詞で「他のどの〜よりも…」。flies faster than any other bird とします。bird は単数形です。","ツバメは他のどの鳥よりも速く飛びます。",["flies","faster","than","any other","bird"]],
+["拓殖大","","上海ほど大きな都市は中国にはほかにない。 No [ ].","O","rep","No other＋単数名詞＋is＋比較級＋than A で「Aより…なものは他にない」。","中国には上海より大きな都市は他にありません。",["other","city","in China","is","larger","than","Shanghai"]],
+["明星大","","健康は他の何物よりも大切である。 [ ].","O","rep","A is＋比較級＋than anything else で「Aは他の何よりも…」。最上級と同じ意味です。","健康は他の何よりも大切です。",["Good health","is","more","important","than","anything","else"]],
+["神奈川大","","Mary said that no other boy could run ( ) her son.",["as fast as","as fast like","so fast than","faster as"],"rep","no other＋名詞〜 as［so］＋原級＋as A で「Aほど…な者は他にいない」。","メアリーは、息子ほど速く走れる男の子は他にいないと言いました。"],
+["拓殖大","","When she was told not to look at it, she became ( ) eager to do so.",["all the more","too","so","the most"],"allthe","all the＋比較級で「（〜なので）それだけいっそう…」。「見るなと言われたので、ますます見たくなった」。","それを見てはいけないと言われると、彼女はますます見たくなりました。"],
+["大東文化大","","Professor Harris likes him none the ( ) for his bad habit of never coming on time for class.",["worse","better","more","less"],"allthe","none the worse for〜 で「〜だからといって少しも悪くならない」。「遅刻ぐせがあっても、それで彼を嫌いになることはない」という意味です。","ハリス教授は、彼が授業に時間どおり来ない悪いくせがあっても、彼のことを少しも嫌いになりません。"],
+["南山大","","Some professional players are actually ( ) to amateur players in some skills.",["inferior","worse","poorer","lower"],"latin","be inferior to〜 で「〜より劣っている」。後ろに to があるのでラテン比較級の inferior を選びます。than ではなく to を使うのがポイントです。","プロの選手の中には、技術によってはアマチュアより実際に劣っている人もいます。"],
+["大東文化大","","My sister is three years younger than I am. = My sister is ( ) three years.",["junior to me by","junior for me with","junior than me by","younger to me by"],"latin","be junior to〜 で「〜より年下だ」。差は by＋数で表します。junior は than ではなく to を使います。","妹は私より3歳年下です。"],
+["大阪電通大","","This restaurant is ( ) nicer than the one we went to the other day.",["far","more","too","very"],"emph","比較級 nicer を強めるのは far（much）。very・too は比較級を強められません。","このレストランは先日行ったところよりずっと素敵です。"],
+["獨協医科大","","His daughter must be ( ) singer in this village.",["by far the best","much best","the much best","very the best"],"emph","最上級を強めるときは by far the best（much the best）の語順。very なら the very best です。","彼の娘はこの村でずば抜けて歌がうまい人にちがいありません。"],
+["拓殖大","","It was very cold yesterday, but today it's ( ) colder.",["even","more","very","so"],"emph","even＋比較級で「さらに〜」。昨日もとても寒かったが、今日はさらに寒い、という意味です。","昨日はとても寒かったですが、今日はさらに寒いです。"],
+["駿河台大","","A fax machine is ( ) most handy tools to send documents.",["one of the","one","one of","the one of"],"sup","one of the＋最上級＋複数名詞で「最も〜なものの1つ」。tools が複数形なので one of the を選びます。","ファックスは書類を送るのに最も便利な道具の1つです。"],
+["関西学院大","","Tokyo is the third ( ) city in the world.",["largest","larger","large","most large"],"sup","the＋序数（second・third）＋最上級で「〜番目に…」。2番目・3番目でも最上級を使います。","東京は世界で3番目に大きな都市です。"],
+["東海大","","Jane ( ) when she is with her friends.",["is happiest","will happiest","was happier","is happier"],"sup","同じ人の中で「〜のときが一番幸せ」というときは、the をつけない最上級を使います。","ジェーンは友達といるときが一番幸せです。"],
+["日本大","","Which is the ( ) of the two countries?",["warmer","warmest","more warm","most warm"],"the2","of the two（2つのうちで）があるので the＋比較級。2つの中では最上級を使いません。","その2つの国のうち、どちらが暖かいですか。"],
+["浜松大","","\"I'd like to have some information about your new products.\" \"Sure. I'll send you ( ) catalog right away.\"",["the latest","last","the last","the later"],"comp","late は「時間」なら late-later-latest（最新の）、「順序」なら late-latter-last（最後の）。新製品なので「最新の」the latest です。","「新製品について情報をいただきたいのですが」「わかりました。すぐに最新のカタログをお送りします」"],
+["学習院大","","For ( ) information, call 123-4567.",["further","detail","many","much"],"comp","far の比較級 further には「さらに進んだ・それ以上の」という意味があります。further information で「詳しい情報」。","詳しい情報については、123-4567 にお電話ください。"],
+["日本大","","It does not matter ( ).",["in the least","by little","much better","at least"],"idiom","not〜in the least で「少しも〜ない」。least（最も少ない）を使った決まった言い方です。at least は「少なくとも」。","それはまったく問題ではありません。"],
+["東京電機大","","She was willing to pay ( ) ten million dollars for the painting at the auction.",["as much as","as long as","as many as","so much as"],"asid","as much as＋金額で「〜も（の大金）」。お金は「量」なので much です。","彼女はオークションでその絵に1000万ドルも払うつもりでした。"],
+["東京電機大","","You can stay here ( ) you are quiet.",["so long as","everywhere","as well as","as soon as"],"asid","so long as＝as long as で「〜しさえすれば（条件）」。静かにしているという条件です。","静かにしていさえすれば、ここにいていいですよ。"],
+["京都産業大","","He has twice ( ) of books you have.",["the number","number","as many","so many"],"times","twice the number of〜 で「〜の2倍の数」。of books と続くので名詞 the number を選びます。as many なら twice as many books as〜 の形になります。","彼はあなたの2倍の数の本を持っています。"],
+["東海大","","My car is ( ) expensive than yours.",["no less","neither less","no fewer","neither fewer"],"whale","no less＋原級＋than〜 で「〜に負けないくらい…・〜と同じく…」。「あなたの車と同じくらい高い」という意味です。fewer は数に使うので形容詞の前には置きません。","私の車はあなたの車に負けないくらい高いです。"],
+["東京工芸大","","I liked her last book, but this one is ( ) better.",["even","very","more","ever"],"emph","even＋比較級で「さらに〜」。前作もよかったが、今回はさらによい、という意味です。","彼女の前の本も好きでしたが、今度の本はさらにいいです。"],
+["札幌大","","London and Tokyo are large cities; ( ) is in Britain and ( ) is in Japan.",["the former - the latter","it - this","which - other","what - another"],"comp","the former（前者）と the latter（後者）。latter は late の比較級（順序）です。前者＝London、後者＝Tokyo です。","ロンドンと東京は大都市です。前者はイギリスにあり、後者は日本にあります。"],
+["神奈川工科大","","New York is the ( ) of the three cities.",["farthest","farrest","farest","most far"],"comp","far（遠い）は far-farther-farthest（距離）／far-further-furthest（程度）と不規則に変化します。","ニューヨークはその3つの都市の中で一番遠いです。"],
+["学習院大","","It would be easier to do it like this. = It would be less ( ) to do it like this.",["difficult","easy","easier","more difficult"],"comp","「より簡単」＝「より難しくない」。less＋原級で「より〜でない」なので less difficult。less の後ろは原級です。","こうすればもっと簡単でしょう。"],
+["明星大","","He isn't so much a teacher as a doctor. = He is a doctor ( ) than a teacher.",["rather","more","better","much"],"much","not so much A as B＝B rather than A（AというよりむしろB）。A と B の位置が入れかわります。","彼は教師というよりむしろ医者です。"],
+["東京電機大","","彼はテスト前に数学をせいぜい2時間勉強しただけだった。 He studied mathematics not ( ) ( ) two hours before the test.",["more - than","less - than","so - as","much - as"],"nml","not more than〜 で「せいぜい〜」（＝at most）。「〜より多くはない」から考えます。","彼はテスト前に数学をせいぜい2時間勉強しただけでした。"],
+["東京慈恵会医科大","","Chimpanzees can neither speak language nor fly. = Chimpanzees can no ( ) speak language ( ) they can fly.",["more - than","less - than","longer - than","more - as"],"whale","A no more〜than B で「Bと同じくAも〜ない」。「飛べないのと同じく話すこともできない」。","チンパンジーは飛べないのと同じく、言葉を話すこともできません。"],
+["日本大","","She is three years younger than I. = She is three years my ( ).",["junior","younger","senior","inferior"],"latin","three years my junior で「私より3歳年下」。junior は「年下の人」という名詞としても使えます。","彼女は私より3歳年下です。"],
+["姫路工大","","そのホールには500人もの人々がいた。 [ ].","O","asid","as many as＋数で「〜も（の多くの）」。数が多いことを強調します。","そのホールには500人もの人々がいました。",["There","were","as","many","as","500","people","in","the","hall"]],
+["関西外国語大","","地球の何倍も大きい星が宇宙には数多くある。 There are a large number of stars [ ] in the universe.","O","times","many times as large as〜 で「〜の何倍も大きい」。which are〜 で stars を後ろから説明します。","地球の何倍も大きい星が宇宙にはたくさんあります。",["which","are","many","times","as large","as","our earth"]],
+["立命館大","","結婚する相手のことはできるだけ知らない方がいいのかもしれない。 It [ ] as possible about the person you are going to marry.","O","asid","「できるだけ知らない」＝「できるだけ少なく知る」know as little as possible。It は形式主語で to know〜 を指します。","結婚する相手のことは、できるだけ知らないほうがいいのかもしれません。",["may","be","better","to","know","as","little"]],
+["東京理科大","","そのためにマイクは1万ドルも使いました。 It [ ] dollars.","O","nml","no less than〜 で「〜も（多くの）」（＝as much as）。cost＋人＋金額で「人に（金額が）かかる」。","そのためにマイクは1万ドルもかかりました。",["cost","Mike","no","less","than","ten","thousand"]],
+["千葉工大","","その映画は思っていたよりずっと面白かった。 I found the movie [ ] had expected.","O","emph","比較級を強める much を more interesting の前に置きます。find O C（OがCだとわかる）の形です。","その映画は思っていたよりずっと面白かったです。",["much","more","interesting","than","I"]],
+["立教大","","その地震は過去30年間に我々が経験した中で最も激しいもののうちの1つだった。 The earthquake was [ ] had experienced in the past thirty years.","O","sup","one of the＋最上級＋複数名詞＋that S have done で「Sが〜した中で最も…なものの1つ」。severe の最上級 severest の後ろの名詞（earthquakes）は省略されています。","その地震は過去30年間に私たちが経験した中で最も激しいものの1つでした。",["one","of","the","severest","that","we"]],
+["京都産業大","","Her English is as good as ( ).",["his","he","he's","him"],"obj","比べるのは「彼女の英語」と「彼の英語」。his＝his English です。he・him だと「英語」と「彼」を比べてしまいます。","彼女の英語は彼の英語と同じくらいすばらしいです。"],
+["拓殖大","","英国の気候は日本ほど温暖ではない。 The climate of England is [ ] Japan.","O","obj","not so［as］＋原級＋as〜 で「〜ほど…ではない」。比べるのは「英国の気候」と「日本の気候」なので、the climate のくり返しをさけて that of Japan とします。","英国の気候は日本の気候ほど温暖ではありません。",["not","so","mild","as","that","of"]],
+["成蹊大","","彼の農場は私のところの2倍以上の大きさがあり、さまざまな作物を栽培している。〔1語不要〕 His farm is [ ] as mine and grows a wider variety of crops.","O","times","「2倍」は twice as＋原級＋as。「2倍以上」はその前に more than を置きます。twice を使うので times は不要です。","彼の農場は私の農場の2倍以上の広さがあり、さまざまな作物を育てています。",["more","than","twice","as","large"],["times"]],
+["近畿大","","彼は、私がかつて持っていたよりも3倍の本をもっている。 He has [ ] to.","O","times","X times as many＋複数名詞＋as〜 で「〜のX倍の数の…」。many books をいっしょに as と as の間に入れます。used to は「以前は〜だった」。","彼は私が以前持っていた本の3倍の本を持っています。",["three times","as","many","books","as I","used"]],
+["立命館大","","新しい競技場は古いものよりも3倍くらい大きい。 The new stadium [ ] the old one.","O","times","X times the size of〜 で「〜のX倍の大きさ」。about（約）は three times の前に置きます。","新しい競技場は古い競技場の約3倍の大きさです。",["is","about","three","times","the","size","of"]],
+["東洋大","","彼女はなるべく早く家に帰るように言われた。 She [ ] possible.","O","asid","as soon as possible で「できるだけ早く」。be told to〜（〜するように言われる）と組み合わせます。","彼女はできるだけ早く家に帰るように言われました。",["was","told","to","go","home","as","soon","as"]],
+["金城学院大","","Susan read the book ( ).",["as carefully as she could","as carefully as she can","as she can as carefully","as she could as carefully"],"asid","as〜as S can で「できるだけ〜」。文の動詞が過去形 read なので、can も過去形 could にします。","スーザンはその本をできるだけ注意深く読みました。"],
+["慶應義塾大","","He works hard ( ) for his own success as for his employees' welfare.",["not so much","so as not","still watching","as opposed"],"much","not so much A as B で「AというよりむしろB」。後ろの as for his employees' welfare に注目しましょう。","彼は自分の成功のためというよりむしろ、従業員の幸せのために一生懸命働いています。"],
+["中央大","","He cannot so ( ) as sign his own name.",["much","more","far","many"],"much","cannot so much as＋動詞の原形で「〜さえできない」。","彼は自分の名前を書くことさえできません。"],
+["青山学院大","","ヘンリーはさようならも言わずに部屋を出て行った。 Henry [ ] us.","O","much","without so much as 〜ing で「〜さえしないで」。say good-bye to〜 で「〜にさようならを言う」。","ヘンリーは私たちにさようならも言わずに部屋を出て行きました。",["left","the","room","without","so","much","as","saying","good-bye","to"]],
+["愛知工大","","She as well as I ( ) tired of the work.",["is","am","are","be"],"asid","A as well as B が主語のとき、動詞は A に合わせます。A は She なので is です。","私だけでなく彼女もその仕事にあきています。"],
+["共通テスト（センター）","","The man who stops learning is as ( ) as dead.",["good","much","soon","far"],"asid","as good as〜 で「〜も同然・ほとんど〜」（＝almost）。","学ぶことをやめた人間は、死んだも同然です。"],
+["実践女子大","","There were ten accidents in ten days. = There were ten accidents in ( ) days.",["as many","all","like so many","the same"],"asid","as many＋複数名詞で「（前に出た数と）同じ数の〜」。ten accidents in as many days で「10日間に10件」。","10日間に10件の事故がありました。"],
+["関西学院大","","( ) 20 flights were cancelled due to the heavy storm.",["As many as","As long as","As much as","As soon as"],"asid","as many as＋数で「〜も（多くの）」。flights は数えられる名詞なので many です。","ひどい嵐のために、20便も欠航になりました。"],
+["共通テスト（センター）","","\"That earthquake in Mexico happened a long time ago, didn't it?\" \"No, it was ( ) last year.\"",["as recently as","as early as","early as","recently as"],"asid","as recently as〜 で「つい〜（ほど最近）に」。最近であることを強調します。","「あのメキシコの地震はずいぶん前に起きたんだよね」「いや、つい去年のことだよ」"],
+["龍谷大","","He is ( ) as any.",["as great a scholar","such a great scholar","so great a scholar","as a great scholar"],"asid","as〜as any で「どの…にも劣らず〜」。as＋形容詞＋a＋名詞の語順（as great a scholar）に注意します。","彼はどんな学者にも劣らない偉大な学者です。"],
+["聖徳大","","He is as excellent an artist as ( ) lived.",["ever","any","never","some"],"asid","as〜as ever lived で「古来まれに見る〜・これまでに生きただれにも劣らず〜」。","彼は今までに例を見ないほどすぐれた芸術家です。"],
+["拓殖大","","The Amazon is ( ) than the Mississippi.",["much longer","the longest","as long","more longer"],"emph","than があるので比較級。much で強めて much longer（ずっと長い）。more longer とはしません。","アマゾン川はミシシッピ川よりずっと長いです。"],
+["共通テスト（センター）","","I think eating at home is often ( ) more economical than eating at a restaurant.",["far","high","too","very"],"emph","比較級 more economical を強めるのは far（much）。very は比較級を強められません。","家で食べるほうが、レストランで食べるより多くの場合ずっと経済的だと思います。"],
+["日本大","","There are ( ) more ways of doing this than you might imagine.",["many","any","little","much"],"emph","more の後ろが数えられる名詞の複数形（ways）なので、many more で強めます。","あなたが想像するよりも、これをするやり方はずっとたくさんあります。"],
+["帝京大","","The ( ) half of this book is more interesting than the former half.",["latter","late","later","lately"],"comp","the latter half で「後半」。the former half（前半）と対になります。late の順序の比較級が latter です。","この本の後半は前半よりも面白いです。"],
+["中京大","","She is not as happy as she used to be. = She is ( ) happy than she used to be.",["less","more","not","no"],"comp","not as〜as＝less＋原級＋than（〜ほど…ではない）。","彼女は以前ほど幸せではありません。"],
+["県立広島大","","I think my girlfriend is ( ) than beautiful.",["more cute","cuter","more cuter","cute"],"comp","同じ人の2つの性質（cute と beautiful）をくらべるときは、cuter ではなく more cute than〜 にします。","私の彼女は美人というよりかわいいと思います。"],
+["法政大","","I can't play the piano, ( ) the violin.",["much less","much more","the more","not in the least"],"much","否定の文の後で「ましてや〜ない」は much less〜。","私はピアノが弾けないし、ましてやバイオリンなんて弾けません。"],
+["成蹊大","","そんな二束三文のがらくたに大金をつぎ込むようなことはすべきでない。〔1語不要〕 You ought to [ ] lots of money on such worthless junk.","O","idiom","know better than to＋動詞の原形で「〜するほど愚かではない」。no は不要です。","そんな安物のがらくたに大金をつぎ込むほど愚かであってはいけません。",["know","better","than","to","spend"],["no"]],
+["名古屋市立大","","私たちの日常生活はますます忙しくなってきた。 [ ].","O","idiom","比較級＋and＋比較級で「ますます〜」。busier and busier。have become は現在完了です。","私たちの日常生活はますます忙しくなってきました。",["Our","daily","lives","have","become","busier","and","busier"]],
+["共通テスト（センター）","","A: Is Satoko still writing her research paper? B: Well, I think she's ( ) finished it.",["more or less","now and then","one after another","one by one"],"idiom","more or less で「だいたい・ほぼ」。「だいたい書き終わっている」という意味です。","A：サトコはまだ研究論文を書いているの？ B：うーん、だいたい終わったと思うよ。"],
+["駒澤大","","Sooner or later he'll see what is right and wrong.（Sooner or later とほぼ同じ意味は？）",["In time","At one time","On time","Behind time"],"idiom","sooner or later は「遅かれ早かれ・いずれ」。in time（やがて）がほぼ同じ意味です。on time は「時間どおりに」。","遅かれ早かれ、彼にも善悪がわかるようになるでしょう。"],
+["金沢工大","","A space trip is ( ) just a fantastic dream.",["no longer","any longer","before long","so long"],"idiom","no longer で「もはや〜ない」。","宇宙旅行は、もはやただの夢物語ではありません。"],
+["札幌大","","この絵は見れば見るほど魅力的です。 The [ ].","O","tt","The＋比較級 S＋V, the＋比較級 S＋V で「〜すればするほど…」。attractive は the more attractive とし、後に it looks を続けます。","この絵は見れば見るほど魅力的に見えます。",["more","I","look","at","this picture,","the more","attractive","it","looks"]],
+["関西学院大","","私は彼女に弱点があるので、よりいっそう好きだ。 I like her all [ ].","O","allthe","all the＋比較級＋for〜 で「〜なのでそれだけいっそう…」。like の比較級 better を使います。","私は彼女に弱点があるので、よけいに好きです。",["the","better","for","her","weak","points"]],
+["学習院大","","彼は金持ちだが、ちっとも幸せではない。 He is a rich man but is ( ) ( ) happier for his wealth.",["none - the","no - the","not - the","none - more"],"allthe","none the＋比較級＋for〜 で「〜だからといって少しも…ない」。「お金があるからといって少しも幸せではない」。","彼は金持ちですが、それで少しも幸せになってはいません。"],
+["青山学院大","","Lucy wanted ( ) of the two boxes.",["the larger","a larger","largest","a largest"],"the2","of the two（2つのうちで）なので the＋比較級。2つのうちどちらか1つに決まるので the がつきます。","ルーシーは2つの箱のうち大きいほうを欲しがりました。"],
+["東海大","","His paper is superior ( ).",["to mine","than mine","than me","to me"],"latin","be superior to〜 で「〜よりすぐれている」。than ではなく to を使います。比べるのは「彼のレポート」と「私のレポート（mine）」です。","彼のレポートは私のレポートよりすぐれています。"],
+["姫路獨協大","","このワインはあのワインより味が劣っている。 This wine is inferior ( ) that in flavor.",["to","bad","by","than"],"latin","be inferior to〜 で「〜より劣っている」。to を使います。","このワインはあのワインより味が劣っています。"],
+["摂南大","","I ( ) reading books at home to going out on rainy days.",["prefer","like","want","hope"],"latin","prefer A to B で「BよりAを好む」。後ろに to going out があるのがヒントです。","雨の日は、出かけるよりも家で本を読むほうが好きです。"],
+["佛教大","","私に責任がないのはあなたにないのと同じだ。 I am [ ] you are.","O","whale","not〜any more than＝no more〜than（〜と同様に…ない）。be to blame で「責任がある」。","あなたと同じで、私にも責任はありません。",["not","to","blame","any","more","than"]],
+["西南学院大","","私には、彼女がアインシュタインと同じくらい頭が良いように思える。 It seems to me that [ ].","O","whale","no less＋原級＋than〜 で「〜に劣らず…・〜と同じく…」。","私には、彼女はアインシュタインに劣らず頭がいいように思えます。",["she","is","no","less","intelligent","than","Einstein"]],
+["東邦大","","宇宙全体と比べると、地球はひとつの小さな星にすぎない。 Compared with the whole universe, [ ] a little star.","O","nml","no more than〜 で「〜にすぎない・〜しか」（＝only）。","宇宙全体と比べると、地球は小さな星の1つにすぎません。",["the","earth","is","no","more","than"]],
+["四天王寺国際仏教大","","He saved as much as one million yen. = He saved no ( ) than one million yen.",["less","more","fewer","little"],"nml","no less than〜 で「〜も（多くの）」（＝as much as / as many as）。no more than だと「〜しか」になってしまいます。","彼は100万円も貯めました。"],
+["大谷女子大","","\"I have at most 100 dollars.\" means \"I have ( ) 100 dollars.\"",["not more than","more than","less than","not less than"],"nml","at most（せいぜい）＝not more than。not less than は at least（少なくとも）です。","私はせいぜい100ドルしか持っていません。"],
+["南山大","","( ) all the doctors in the hospital, Dr. Takahashi speaks English the best.",["Of","In","Out","As"],"sup","最上級で「〜の中で」というとき、同じ仲間の集まり（all the doctors）なら of、場所や範囲なら in を使います。","その病院の医者の中で、高橋先生が一番上手に英語を話します。"],
+["武庫川女子大","","彼はアメリカ合衆国で最も偉大な科学者の一人だそうだ。 It [ ] scientists in the United States.","O","sup","It is said that〜（〜だそうだ）＋one of the＋最上級＋複数名詞。","彼はアメリカで最も偉大な科学者の一人だそうです。",["is said","that","he","is","one","of","the greatest"]],
+["近畿大","","We all agree that Jane is ( ) the best worker in our workplace.",["by far","much more","such","very"],"emph","最上級 the best を強めるのは by far。by far the best の語順です。","ジェーンが職場でずば抜けて一番よく働く人だという点で、みんなの意見は一致しています。"],
+["札幌大","","それは私が今まで観た中で一番いい映画だ。 That is the [ ].","O","sup","the＋最上級＋名詞＋that S have ever done で「Sが今までに〜した中で一番…」。","それは私が今まで観た中で一番いい映画です。",["best","movie","that","I","have","ever","seen"]],
+["岡山理科大","","In fact, Mr. Miura is the second ( ) player after Mr. Kato in this team.",["best","good","better","most good"],"sup","「〜番目に…」は the＋序数＋最上級。「2番目にすぐれた」は the second best です。good のままではいけません。","実際、三浦さんはこのチームで加藤さんの次にすぐれた選手です。"],
+["摂南大","","Once you get the scholarship, you should ( ) the most of the chance.",["make","come","go","take"],"idiom","make the most of〜 で「〜を最大限に利用する」。most（最上級）を使った決まった言い方です。","ひとたび奨学金をもらったら、その機会を最大限に生かすべきです。"],
+["亜細亜大","","To the best of my knowledge, they moved to another town.（To the best of my knowledge とほぼ同じ意味は？）",["As far as I know","Before I came to know it","Though I don't know","Because I did my best"],"idiom","to the best of my knowledge で「私の知る限りでは」。as far as I know と同じ意味です。","私の知る限りでは、彼らは別の町に引っ越しました。"],
+["上智大","","( ) least 530 of them died in this fire.",["At","Among","For","During"],"nml","at least で「少なくとも」。at most（せいぜい）とセットで覚えましょう。","この火事で少なくとも530人が亡くなりました。"],
+["獨協医科大","","トムはクラスの中で一番背が高い。 Tom is taller than ( ) in his class.",["any other boy","every other boy","all the other boy","any other boys"],"rep","比較級＋than any other＋単数名詞で最上級の意味。any other の後は単数形（boy）です。","トムはクラスの中で一番背が高いです。"],
+["獨協医科大","","英語は、世界で最も多くの人によって話されています。 [ ] is.","O","rep","No other＋単数名詞〜 so［as］＋原級＋as A で「Aほど…なものは他にない」。is spoken by so many people（それほど多くの人々に話されている）。","英語ほど多くの人に話されている言語は他にありません。",["No","other","language","is spoken","by","so many","people","as","English"]],
+["京都産業大","","No other mountain in Japan is ( ) Mt. Fuji.",["higher than","as higher as","not as high as","the highest of"],"rep","No other＋単数名詞＋is＋比較級＋than A で「Aより…なものは他にない」。as〜as の間には原級を入れるので as higher as は誤りです。","日本には富士山より高い山はありません。"],
+["佛教大","","Nothing is so beautiful as nature.（同じ意味の文は？）",["Nature is the most beautiful of all things.","Nature is not such a beautiful thing.","There is something more beautiful than nature.","Nature is less beautiful than anything else."],"rep","Nothing is so［as］＋原級＋as A は「Aほど…なものはない」＝最上級の意味です。","自然ほど美しいものはありません。"],
+["関西学院大","","晴れた日に富士山頂で見る日の出ほど美しいものはない。〔1語不要〕 [ ] from the top of Mt. Fuji on a fine day.","O","rep","Nothing is＋比較級＋than A で「Aより…なものはない」。the sunrise seen from〜（〜から見られる日の出）。the most は不要です。","晴れた日に富士山頂から見る日の出ほど美しいものはありません。",["Nothing","is","more","beautiful","than","the sunrise","seen"],["the most"]],
+["鹿児島大","","彼は見かけほど年をとってはいない。 He is ( ) as ( ) as he looks.",["not - old","no - old","not - young","so - older"],"as","not as［so］＋原級＋as〜 で「〜ほど…ではない」。年齢を比べるときは old を使います。","彼は見かけほど年をとってはいません。"],
+["関東学院大","","私の兄はあなたよりも長時間働いていますが、お金はあなたほど稼いでいません。 My brother works longer but doesn't earn [ ].","O","as","not as much＋名詞＋as〜 で「〜ほど多くの…はない」。much money をいっしょに as と as の間に入れます。最後の do は earn のくり返しを避けた形です。","兄はあなたより長く働いていますが、あなたほどお金を稼いでいません。",["as","much","money","as","you","do"]],
+["愛知大","","新しい工場は古い工場の3倍の広さがある。 The new factory [ ] the old one.","O","times","X times as＋原級＋as〜 で「〜のX倍…」。","新しい工場は古い工場の3倍の広さがあります。",["is","three","times","as large","as"]],
+["日本工大","","(a) This pole is twice as long as that one over there. (b) This pole is ( ) that one over there.",["twice the length of","twice longer","double long of","twice long to"],"times","twice as long as〜＝twice the length of〜（〜の2倍の長さ）。twice＋比較級とは言いません。","このポールは向こうのポールの2倍の長さがあります。"],
+["名古屋女子大","","(a) She has twice as many books as I have. (b) She has twice ( ) ( ) of books that I have.",["the - number","a - number","as - many","so - many"],"times","twice as many＋名詞＋as〜＝twice the number of＋名詞（〜の2倍の数）。","彼女は私の2倍の数の本を持っています。"],
+["城西大","","(a) Just drive as carefully as possible. (b) Just drive as carefully as you ( ).",["can","could","may","will"],"asid","as〜as possible＝as〜as S can（できるだけ〜）。現在の話なので can です。","できるだけ気をつけて運転しなさい。"],
+["西南学院大","","Energy issues are not ( ) economic problems as environmental problems.",["so much","very much","so little","so many"],"much","not so much A as B で「AというよりむしろB」。","エネルギー問題は、経済問題というよりむしろ環境問題です。"],
+["九州産業大","","Her lazy husband does not so ( ) as wash his own dishes.",["much","even","far","little"],"much","not so much as＋動詞の原形で「〜さえしない」。","彼女のものぐさな夫は、自分の皿を洗うことさえしません。"],
+["工学院大","","He is as great a scholar ( ).",["as ever lived","than has ever lived","who never lived","as has never lived"],"asid","as〜as ever lived で「古来まれに見る〜」。","彼は古来まれに見る偉大な学者です。"],
+["駒澤大","","Let's buy this one. It's ( ) cheaper.",["much","very","too","more"],"emph","比較級 cheaper を強めるのは much（ずっと）。very・too は比較級を強められません。","こっちを買おうよ。ずっと安いよ。"],
+["駒澤大","","(a) John is not so diligent as his elder brother. (b) John is ( ) diligent ( ) his elder brother.",["less - than","more - than","not - as","less - as"],"comp","not so〜as＝less＋原級＋than（〜ほど…でない）。","ジョンはお兄さんほど勤勉ではありません。"],
+["愛知淑徳大","","He is ( ) than clever.",["more wise","wiser","wise","the most wise"],"comp","同じ人の2つの性質をくらべて「〜というより…」は more A than B。wiser than とすると、than の後に「他の人」が来るはずです。","彼は利口というより賢明です。"],
+["亜細亜大","","She bought ( ) of the two books.",["the cheaper","cheapest","cheaper","the cheapest"],"the2","of the two なので the＋比較級。","彼女は2冊の本のうち安いほうを買いました。"],
+["長岡造形大","","The more I thought about it, ( ) certain I became that Jekyll was mad.",["the more","even more","mostly","it was almost"],"tt","The＋比較級〜, the＋比較級… の形。I became more certain that〜 の more certain が the more certain として前に出ています。","考えれば考えるほど、ジキルはおかしいのだと確信するようになりました。"],
+["立正大","","早く終われば、それだけ早く帰れます。 The faster we finish, [ ].","O","tt","The＋比較級〜, the＋比較級… の形。soon の比較級 sooner を the の後に置き、そのあとに we can leave を続けます。","早く終われば終わるほど、早く帰れます。",["the","sooner","we","can","leave"]],
+["防衛大学校","","She says she loves him all ( ) for his character.",["the more","more","less","the most"],"allthe","all the＋比較級＋for〜 で「〜なのでそれだけいっそう…」。the を忘れずに。","彼女は、彼の性格のためによりいっそう彼を愛していると言います。"],
+["青山学院大","","A good tale is none the ( ) for being twice told.",["worse","least","excellence","good"],"allthe","none the worse for〜 で「〜だからといって少しも悪くならない」。","よい物語は、2度語られたからといって少しも悪くはなりません。"],
+["東京薬科大","","Even the brightest of chimpanzees can no ( ) speak than they can fly.",["more","less","least","most"],"whale","A no more〜than B（Bと同じくAも〜ない）。「飛べないのと同じく話せない」。","どんなに賢いチンパンジーでも、飛べないのと同じように話すこともできません。"],
+["明治学院大","","Work is not the only object in life ( ) play is.",["any more than","more or less than","more than","no less than"],"whale","not〜any more than＝no more〜than。前に not があるので any more than を選びます。","遊びが人生の唯一の目的でないのと同様に、仕事も人生の唯一の目的ではありません。"],
+["龍谷大","","よい友人との付き合いは、お金を稼ぐのと同様に大切なことである。 Making [ ] money.","O","whale","A is no less＋原級＋than B で「Bと同様にAも…だ」。making good friends（よい友人を作ること）が主語です。","よい友人を作ることは、お金を稼ぐことと同じくらい大切です。",["good","friends","is","no","less","important","than","making"]],
+["近畿大","","According to the newspaper, ( ) one million people visited the museum last month.",["no less than","no less","no more","not any more"],"nml","no less than＋数で「〜も（多くの）」。百万人という数の多さを強調します。","新聞によると、先月は100万人もの人がその美術館を訪れたそうです。"],
+["皇學館大","","I was surprised that he had a lot of books. There were ( ) five thousand books in his library.",["not less than","not more than","no more than","at most"],"nml","not less than〜 で「少なくとも〜」（＝at least）。「たくさん本を持っていて驚いた」という文脈に合うのはこれです。","彼がたくさん本を持っていて驚きました。彼の書斎には少なくとも5000冊の本がありました。"],
+["中央大","","この薬は1日に2回までしか飲んではいけません。 Don't take this medicine [ ].","O","nml","more than〜 で「〜より多く」。a day の a は「〜につき」。","この薬は1日に2回より多く飲んではいけません。",["more","than","twice","a","day"]],
+["帝京大","","彼女はその本を1時間もしないうちに読み終えた。 She [ ].","O","nml","less than〜 で「〜足らず」。in less than an hour で「1時間足らずで」。finish 〜ing で「〜し終える」。","彼女はその本を1時間足らずで読み終えました。",["finished","reading","the","book","in","less","than","an","hour"]],
+["京都産業大","","Of course he is quite a good writer, but he is a journalist ( ) than a scholar.",["rather","better","either","further"],"much","B rather than A で「AというよりむしろB」。","もちろん彼はとてもすばらしい書き手ですが、学者というよりむしろジャーナリストです。"],
+["東京理科大","","彼はそんな話を信じるほど愚かではない。〔1語不要〕 He [ ] such a story.","O","idiom","know better than to＋動詞の原形で「〜するほど愚かではない」。否定の意味がもともと入っているので doesn't は不要です。","彼はそんな話を信じるほど愚かではありません。",["knows","better","than","to","believe"],["doesn't"]],
+["昭和女子大","","I did not even speak to her, ( ) discuss your personal problems with her.",["much less","still more","much more","less than"],"much","否定の文の後で「ましてや〜ない」は much less。","私は彼女と話したことさえないし、ましてやあなたの個人的な問題を彼女と話し合ったことなどありません。"],
+["実践女子大","","(a) This car is better in design than that one. (b) This car is ( ) in design to that one.",["superior","better","higher","inferior"],"latin","be superior to〜 で「〜よりすぐれている」。後ろが to なので better ではなく superior です。","この車はあの車よりデザインがすぐれています。"],
+["四天王寺大","","(a) He is three years older than I. (b) He is three years ( ) to me.",["senior","older","elder","junior"],"latin","be senior to〜 で「〜より年上だ」。to を使うのがラテン比較級の特徴です。","彼は私より3歳年上です。"],
+["札幌大","","Most children prefer playing ( ) studying.",["to","than","for","in"],"latin","prefer A to B で「BよりAを好む」。than ではなく to を使います。","たいていの子どもは勉強より遊ぶほうが好きです。"],
+["獨協大","","Of the three sisters, Jane was ( ) singer.",["the best","the better","a better","a best"],"sup","3人の中で「最も〜」なので the＋最上級。2人なら the better です。","3人の姉妹の中で、ジェーンが一番歌がうまかったです。"],
+["東洋大","","This movie is ( ) far the most interesting of all.",["by","too","much","very"],"emph","by far the＋最上級で「ずば抜けて〜」。","この映画は、すべての中でずば抜けて面白いです。"],
+["学習院女子大","","Susan is ( ) student in her class.",["much the best","much best","the much best","very the best"],"emph","much で最上級を強めるときは much the best の語順。very なら the very best です。","スーザンはクラスでずば抜けてすぐれた生徒です。"],
+["岩手医科大","","This is ( ) beautiful scene I've ever seen.",["the most","much more","much less","prettier than"],"sup","the＋最上級＋名詞＋(that) S have ever done で「Sが今までに〜した中で一番…」。","これは私が今まで見た中で一番美しい景色です。"],
+["拓殖大","","これは、私が今まで読んだ中で最も難しい小説です。 This is [ ] read.","O","sup","the＋最上級＋名詞＋that S have ever done。","これは私が今まで読んだ中で一番難しい小説です。",["the","most","difficult","novel","that","I","have","ever"]],
+["専修大","","Los Angeles is ( ) city in the United States.",["the second largest","the largest next","the second larger","the next larger"],"sup","「〜番目に…」は the＋序数＋最上級。2番目でも比較級ではなく最上級を使います。","ロサンゼルスはアメリカで2番目に大きな都市です。"],
+["拓殖大","","A Rolls-Royce is one ( ) in the world.",["of the most expensive cars","of the most expensive car","of more expensive car","of more expensive cars"],"sup","one of the＋最上級＋複数名詞。cars と複数形にするのを忘れずに。","ロールス・ロイスは世界で最も高価な車の1つです。"],
+["共通テスト（センター）","","It's almost two o'clock so we have only ten more minutes ( ).",["at most","at first","at last","at least"],"nml","at most で「せいぜい・多くても」。only ten more minutes（あと10分しか）に合います。at least は「少なくとも」。","もうすぐ2時なので、私たちに残された時間はせいぜい10分です。"],
+["近畿大","","Tom is taller than ( ) in the class.",["any other student","other any student","the other students","any other students"],"rep","比較級＋than any other＋単数名詞で最上級の意味。any other の語順と単数形に注意。","トムはクラスの他のどの生徒よりも背が高いです。"],
+["西南学院大","","(a) Osaka has more bridges than any other city in Japan. (b) No other city in Japan has ( ) many bridges ( ) Osaka.",["so - as","as - than","more - than","so - than"],"rep","No other＋単数名詞〜 so［as］＋原級＋as A（Aほど…なものは他にない）。","日本の他のどの都市も、大阪ほど多くの橋を持っていません。"],
+["鹿児島大","","(a) He is the tallest boy in his class. (b) ( ) in his class is taller than he.",["No other boy","Any other boy","Every other boy","No boy other"],"rep","No other＋単数名詞＋is＋比較級＋than A で最上級の意味。","彼のクラスの他のどの男の子も彼より背が高くはありません。"],
+["近畿大","","(a) Friendship is the most important to a child. (b) ( ) is as important to a child as friendship.",["Nothing","Anybody","Anytime","Somebody"],"rep","Nothing is as［so］＋原級＋as A で「Aほど…なものはない」。","子どもにとって友情ほど大切なものはありません。"]
+];
+const O=[
+["My sister is as ( ) as my mother.",["tall","taller","tallest","more tall"],"as","as と as の間は原級です。","姉は母と同じくらいの背の高さです。"],
+["This bag is not as ( ) as that one.",["heavy","heavier","heaviest","more heavy"],"as","not as＋原級＋as で「〜ほど…ではない」。","このかばんはあのかばんほど重くありません。"],
+["I don't have as ( ) time as you.",["much","many","more","few"],"as","time は数えられない名詞なので as much time as。","私はあなたほど時間がありません。"],
+["She can sing as well as her sister ( ).",["can","is","does","has"],"as","「姉が歌えるのと同じくらい」なので can（sing の省略）。","彼女はお姉さんと同じくらい上手に歌えます。"],
+["He doesn't study ( ) hard as his brother.",["so","such","too","very"],"as","not so＋原級＋as で「〜ほど…ではない」。","彼はお兄さんほど一生懸命勉強しません。"],
+["Ken has as many ( ) as I have.",["comic books","comic book","a comic book","comic book's"],"as","as many の後は複数名詞です。","ケンは私と同じくらいたくさんマンガを持っています。"],
+["This box is three times as ( ) as that one.",["big","bigger","biggest","more big"],"times","X times as＋原級＋as。","この箱はあの箱の3倍の大きさです。"],
+["My father is ( ) as old as I am.",["twice","two","double","second"],"times","「2倍」は twice。","父は私の2倍の年齢です。"],
+["This bridge is half ( ) long as that one.",["as","so","than","more"],"times","half as＋原級＋as で「〜の半分」。","この橋はあの橋の半分の長さです。"],
+["This lake is about four times ( ) of that one.",["the size","as large","larger","the large"],"times","X times the size of〜。","この湖はあの湖の約4倍の大きさです。"],
+["He earns ( ) as much money as I do.",["three times","three time","third times","times three"],"times","「3倍」は three times。","彼は私の3倍のお金を稼ぎます。"],
+["The number of tourists has ( ) since last year.",["doubled","double","twice","two times"],"times","動詞 double（2倍になる）の現在完了。","観光客の数は去年から2倍になりました。"],
+["This problem is ( ) than that one.",["more difficult","difficulter","most difficult","more difficulter"],"comp","長い語は more＋原級。","この問題はあの問題より難しいです。"],
+["He is feeling ( ) today than yesterday.",["worse","badder","more bad","worst"],"comp","bad・ill の比較級は worse。","彼は昨日より今日のほうが具合が悪いです。"],
+["I have ( ) money than you.",["less","fewer","little","few"],"comp","money は数えられないので less。","私はあなたよりお金が少ないです。"],
+["This movie is ( ) exciting than that one.",["less","fewer","little","least"],"comp","less＋原級＋than で「〜ほど…でない」。","この映画はあの映画ほどわくわくしません。"],
+["For ( ) details, visit our website.",["further","farther","farthest","far"],"comp","「さらに詳しい」は further。","さらに詳しくは、私たちのウェブサイトをご覧ください。"],
+["He is more ( ) than smart.",["lucky","luckier","luckiest","the luckiest"],"comp","同じ人の2つの性質を比べるときは more＋原級＋than。","彼は頭がいいというより運がいいのです。"],
+["The weather in Okinawa is warmer than ( ) in Hokkaido.",["that","this","it","one"],"obj","「沖縄の天気」と「北海道の天気」を比べるので that。","沖縄の天気は北海道の天気より暖かいです。"],
+["My grades are better than ( ).",["my brother's","my brother","he","him"],"obj","「私の成績」と「弟の成績」を比べるので my brother's。","私の成績は弟の成績よりいいです。"],
+["The houses in this town are larger than ( ) in Tokyo.",["those","that","them","it"],"obj","複数の houses をくり返すので those。","この町の家は東京の家より大きいです。"],
+["His idea is as interesting as ( ).",["hers","her","she","herself"],"obj","「彼の考え」と「彼女の考え」なので hers。","彼の考えは彼女の考えと同じくらい面白いです。"],
+["The life of a dog is shorter than ( ) of a human.",["that","those","it","one"],"obj","the life をくり返すので that of。","犬の寿命は人間の寿命より短いです。"],
+["Your plan is better than ( ).",["mine","me","I","my"],"obj","「あなたの計画」と「私の計画」なので mine。","あなたの計画は私の計画よりいいです。"],
+["This test was ( ) easier than the last one.",["much","very","so","too"],"emph","比較級を強めるのは much。","このテストは前回よりずっと簡単でした。"],
+["Your English is good, but hers is ( ) better.",["even","very","so","most"],"emph","even＋比較級で「さらに〜」。","あなたの英語は上手ですが、彼女の英語はさらに上手です。"],
+["We need ( ) more water.",["much","many","very","lots"],"emph","water は数えられないので much more。","私たちはもっとずっと多くの水が必要です。"],
+["He is ( ) the fastest runner on the team.",["by far","very","so","more"],"emph","最上級を強めるのは by far。","彼はチームでずば抜けて足が速い選手です。"],
+["She is ( ) older than I.",["two years","by two years","two year","two years by"],"emph","差は比較級の前に数を置いて表します。","彼女は私より2歳年上です。"],
+["This is ( ) the best restaurant in town.",["much","very","more","so"],"emph","much the＋最上級で「ずば抜けて」。","ここはずば抜けて町一番のレストランです。"],
+["This is the oldest temple ( ) Kyoto.",["in","of","at","from"],"sup","場所なので in。","これは京都で一番古いお寺です。"],
+["He is the strongest ( ) all the players.",["of","in","than","at"],"sup","仲間の集まり all the players なので of。","彼はすべての選手の中で一番強いです。"],
+["Osaka is the second ( ) city in Japan.",["largest","larger","large","most large"],"sup","the second＋最上級。","大阪は日本で2番目に大きな都市です。"],
+["She is one of the best ( ) in the world.",["singers","singer","a singer","the singer"],"sup","one of the＋最上級＋複数名詞。","彼女は世界で最高の歌手の1人です。"],
+["This is the least ( ) book on the shelf.",["expensive","expensiver","most expensive","less expensive"],"sup","the least＋原級で「最も〜でない」。","これは棚の中で一番安い本です。"],
+["That was the funniest story I have ( ) heard.",["ever","never","yet","still"],"sup","the＋最上級＋S have ever done。","それは私が今まで聞いた中で一番おかしい話でした。"],
+["Of the two boys, Tom is ( ).",["the taller","the tallest","taller","tallest"],"the2","of the two なので the＋比較級。","2人の男の子のうち、トムのほうが背が高いです。"],
+["She chose the ( ) of the two dresses.",["prettier","prettiest","more pretty","most pretty"],"the2","2つのうち「きれいなほう」は the prettier。","彼女は2着のドレスのうちきれいなほうを選びました。"],
+["Which is ( ), this one or that one?",["better","the best","best","good"],"the2","2つのうちどちらがよいかなので比較級 better。","これとあれでは、どちらがいいですか。"],
+["John is the ( ) of the two brothers.",["younger","youngest","most young","more young"],"the2","of the two brothers なので比較級。","ジョンは2人の兄弟のうち年下のほうです。"],
+["Of the two plans, I like the first one ( ).",["better","best","more good","the best"],"the2","2つのうちで「より好き」は better。","2つの計画のうち、私は1つ目のほうが好きです。"],
+["This is the ( ) of the two roads.",["shorter","shortest","short","most short"],"the2","the＋比較級＋of the two。","こちらが2つの道のうち短いほうです。"],
+["No other boy in his class is as tall ( ) Tom.",["as","than","so","that"],"rep","No other〜as＋原級＋as。","クラスでトムほど背の高い男の子は他にいません。"],
+["No other river in Japan is ( ) than the Shinano River.",["longer","long","longest","as long"],"rep","No other〜比較級＋than。","日本で信濃川より長い川は他にありません。"],
+["She runs faster than any other ( ) in her class.",["girl","girls","the girls","a girl"],"rep","than any other の後は単数名詞。","彼女はクラスの他のどの女の子よりも速く走ります。"],
+["Nothing is ( ) precious as time.",["so","more","most","such"],"rep","Nothing is so［as］＋原級＋as A。","時間ほど貴重なものはありません。"],
+["He studies harder than anyone ( ) in his school.",["else","other","more","ever"],"rep","than anyone else で「他のだれよりも」。","彼は学校の他のだれよりも一生懸命勉強します。"],
+["( ) other city in Japan is as big as Tokyo.",["No","Any","Every","Some"],"rep","No other＋単数名詞で最上級の意味。","日本に東京ほど大きな都市は他にありません。"],
+["The more you eat, ( ) you will get.",["the fatter","fatter","the fattest","more fat"],"tt","The＋比較級, the＋比較級。","食べれば食べるほど太ります。"],
+["The ( ) you study, the more you will understand.",["harder","hardest","hard","more hard"],"tt","The＋比較級で始めます。","勉強すればするほど理解が深まります。"],
+["The ( ) we climbed, the colder it became.",["higher","highest","high","more high"],"tt","The＋比較級の形。","登れば登るほど寒くなりました。"],
+["The sooner, ( ).",["the better","better","the best","best"],"tt","The sooner, the better.（早ければ早いほどよい）という決まった言い方。","早ければ早いほどいいです。"],
+["The more ( ) he has, the more he wants.",["money","moneys","much money","a money"],"tt","The more＋名詞の形。money は数えられない名詞です。","彼はお金を持てば持つほど、もっと欲しがります。"],
+["The more I know her, ( ) I like her.",["the more","more","the most","the much"],"tt","後半も the＋比較級。","彼女を知れば知るほど好きになります。"],
+["I like her all ( ) better for her honesty.",["the","a","so","very"],"allthe","all the＋比較級＋for〜。","正直なので、私はいっそう彼女が好きです。"],
+["He studied all the harder ( ) he failed the test.",["because","though","if","than"],"allthe","all the＋比較級＋because S＋V。","テストに落ちたので、彼はいっそう勉強しました。"],
+["She is none the ( ) for her failure.",["worse","worst","bad","badly"],"allthe","none the worse for〜 で「〜だからといって少しも悪くならない」。","彼女は失敗しても少しもへこたれていません。"],
+["He is none the happier ( ) his success.",["for","because","than","with"],"allthe","none the＋比較級＋for＋名詞。","彼は成功しても少しも幸せになっていません。"],
+["I respect him all the more ( ) his kindness.",["for","because","than","to"],"allthe","all the more for＋名詞。","親切なので、私はいっそう彼を尊敬しています。"],
+["The children were all the ( ) excited because it was snowing.",["more","most","much","many"],"allthe","all the more＋形容詞。","雪が降っていたので、子どもたちはいっそうわくわくしていました。"],
+["I had no more than 100 yen. = I had ( ) 100 yen.",["only","at least","as much as","not less than"],"nml","no more than＝only（〜しか）。","私は100円しか持っていませんでした。"],
+["He has no less than ten cats. = He has ( ) ten cats.",["as many as","only","at most","not more than"],"nml","no less than＝as many as（〜も）。","彼は猫を10匹も飼っています。"],
+["She spends not less than 3,000 yen a week on books. = She spends ( ) 3,000 yen.",["at least","at most","only","no more than"],"nml","not less than＝at least（少なくとも）。","彼女は週に少なくとも3000円を本に使います。"],
+["It is not more than a five-minute walk. = It is ( ) a five-minute walk.",["at most","at least","no less than","as much as"],"nml","not more than＝at most（せいぜい）。","せいぜい歩いて5分です。"],
+["( ) half of the students agreed with the plan.",["More than","Much than","Over than","Many than"],"nml","more than half で「半分以上」。","半分以上の生徒がその計画に賛成しました。"],
+["He finished the work in ( ) than an hour.",["less","fewer","little","few"],"nml","in less than an hour で「1時間足らずで」。","彼は1時間足らずでその仕事を終えました。"],
+["A tomato is no more a fruit than a potato ( ).",["is","isn't","does","doesn't"],"whale","than の後に否定語は入れません。","ジャガイモが果物でないのと同様に、トマトも果物ではありません。"],
+["I can no ( ) play the guitar than my sister can.",["more","less","longer","better"],"whale","「妹と同様に弾けない」は no more〜than。","妹と同じで、私もギターが弾けません。"],
+["He is not a doctor any more ( ) I am.",["than","as","that","so"],"whale","not〜any more than の形。","私と同じで、彼も医者ではありません。"],
+["English is no ( ) important than math.",["less","more","few","little"],"whale","「数学に劣らず大切」は no less〜than（肯定）。","英語は数学に劣らず大切です。"],
+["Neither Ken nor I can ski. = Ken can no more ski ( ) I can.",["than","as","that","then"],"whale","no more〜than の形。","私と同じでケンもスキーができません。"],
+["She is no less talented than her brother. = She is ( ) talented as her brother.",["as","so","more","less"],"whale","no less〜than＝as〜as（同じくらい〜）。","彼女はお兄さんに劣らず才能があります。"],
+["I don't know his name, ( ) his address.",["much less","much more","still more","no less"],"much","否定の文の後で「ましてや〜ない」は much less。","私は彼の名前を知らないし、ましてや住所なんて知りません。"],
+["She is not so much a teacher ( ) a friend to us.",["as","than","but","so"],"much","not so much A as B。","彼女は私たちにとって先生というよりむしろ友だちです。"],
+["He is a businessman ( ) than an artist.",["rather","more","much","better"],"much","B rather than A。","彼は芸術家というよりむしろ実業家です。"],
+["He didn't so much as say thank you. = He didn't ( ) say thank you.",["even","still","much","ever"],"much","not so much as do＝not even do（〜さえしない）。","彼はありがとうさえ言いませんでした。"],
+["She left the room without so much as ( ) at me.",["looking","look","to look","looked"],"much","without so much as 〜ing。","彼女は私を見もせずに部屋を出ていきました。"],
+["He can speak French, ( ) English.",["much more","much less","still less","no less"],"much","肯定の文の後で「まして〜はなおさら」は much more。","彼はフランス語が話せるし、まして英語はなおさらです。"],
+["Please answer as quickly as you ( ).",["can","could","may","will"],"asid","as〜as S can で「できるだけ」。現在の文なので can。","できるだけ早く答えてください。"],
+["He walked as fast as he ( ).",["could","can","may","will"],"asid","過去の文なので could。","彼はできるだけ速く歩きました。"],
+["She is as great a pianist as ( ) lived.",["ever","any","never","some"],"asid","as〜as ever lived。","彼女は古来まれに見る偉大なピアニストです。"],
+["As many as 100 ( ) came to the event.",["people","person","peoples","a person"],"asid","as many as＋数＋複数名詞。","100人もの人々がそのイベントに来ました。"],
+["The car is as good ( ) new.",["as","than","so","like"],"asid","as good as〜 で「〜も同然」。","その車は新品も同然です。"],
+["Tom as well as his brothers ( ) good at soccer.",["is","are","am","be"],"asid","A as well as B が主語のとき、動詞は A（Tom）に合わせます。","兄弟だけでなくトムもサッカーが得意です。"],
+["This computer is superior ( ) the old one.",["to","than","for","from"],"latin","superior to〜。","このコンピューターは古いものよりすぐれています。"],
+["She is three years ( ) to me.",["junior","younger","small","less"],"latin","後ろが to なので junior。","彼女は私より3歳年下です。"],
+["I prefer reading ( ) watching TV.",["to","than","for","from"],"latin","prefer A to B。","私はテレビを見るより読書のほうが好きです。"],
+["My bike is inferior ( ) yours.",["to","than","for","with"],"latin","inferior to〜。","私の自転車はあなたのより劣っています。"],
+["He is senior to me ( ) five years.",["by","for","in","at"],"latin","差は by＋数。","彼は私より5歳年上です。"],
+["Do you prefer summer ( ) winter?",["to","than","for","from"],"latin","prefer A to B。","あなたは冬より夏のほうが好きですか。"],
+["The days are getting ( ).",["longer and longer","long and long","longest and longest","more long and long"],"idiom","比較級＋and＋比較級で「ますます〜」。","日がますます長くなってきています。"],
+["I am ( ) afraid of the dark.",["no longer","no more than","not less","any longer"],"idiom","「もう暗闇が怖くない」は no longer。","私はもう暗闇が怖くありません。"],
+["She knows better ( ) to say such a thing.",["than","as","not","but"],"idiom","know better than to＋原形。","彼女はそんなことを言うほど愚かではありません。"],
+["I would rather walk ( ) take a taxi.",["than","to","as","for"],"idiom","would rather A than B。","私はタクシーに乗るより歩きたいです。"],
+["You should make the ( ) of your time.",["most","more","best","much"],"idiom","make the most of〜 で「〜を最大限に利用する」。","時間を最大限に活用すべきです。"],
+["The work is ( ) finished.",["more or less","more and more","sooner or later","no more than"],"idiom","more or less で「だいたい」。","その仕事はだいたい終わっています。"]
+];
+const P={as:["原級比較の基本（as〜as／not as〜as）",0],times:["倍数表現（twice as〜as／X times）",1],comp:["比較級の基本（less〜than／不規則変化）",2],obj:["比較の対象をそろえる（that of／his）",3],emph:["比較級・最上級の強調（much／by far）",4],sup:["最上級の基本（one of the／the second）",5],the2:["the＋比較級＋of the two",6],rep:["最上級の意味の原級・比較級（No other／than any other）",7],tt:["The＋比較級〜, the＋比較級…",8],allthe:["all the＋比較級／none the＋比較級",9],nml:["no more than／not less than（数量）",10],whale:["クジラの公式（no more A than B）",11],much:["much less／not so much A as B",12],asid:["as〜as の重要表現（as〜as possible／as〜as any）",13],latin:["ラテン比較級（superior to／prefer A to B）",14],idiom:["比較の慣用表現（know better than／no longer）",15]};
+
+
+
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,""),t.replace(/ier$/,"y"),t.replace(/iest$/,"y"),t.replace(/er$/,""),t.replace(/est$/,""),t.replace(/r$/,""),t.replace(/st$/,""),t.replace(/(.)\1(er|est)$/,"$1")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="hikaku-master-v1";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>比較 文法チェック表</h2><p class="lead">入試問題に入る前に、16の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="比較の文法まとめ"><div class="mhead"><h2>比較の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","比較の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}</div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名は、実際にその問題が出題された大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">実際の大学入試で出された問題です。同じ問題は1問にまとめました。1問ごとに正解・和訳・解説が出ます。much＋比較級（very ×）、No other〜than、The＋比較級〜, the＋比較級… など大切なポイントは、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>
