@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分詞マスター</title>
+<meta name="claude:search" content="英文法の分詞（現在分詞と過去分詞、名詞を前・後ろから修飾する分詞、exciting／excited などの感情の分詞、SVC・SVOCの補語になる分詞、知覚動詞＋O＋分詞、have／get＋O＋過去分詞、make oneself understood、There be S doing／done、分詞構文の作り方と意味、否定・完了形の分詞構文、受け身の分詞構文、独立分詞構文、generally speaking などの慣用的な分詞構文、付帯状況の with、be busy 〜ing・spend 時間 〜ing）を学ぶ学習アプリです。チェック表で16単元の解説と4択ミニテストを進め、全単元をチェックすると大学入試問題113問とオリジナル演習97問に挑戦できます。1問ごとに正解・不正解と和訳・解説が表示され、間違えた問題だけの復習テスト、単語帳、ポイント別の出題回数ランキングもあります。ノートと赤ペン、蛍光ペンをイメージした画面です。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, gentle and encouraging
+   IDEA a school notebook graded with a red pen, key phrases marked with a yellow highlighter
+   PICTURE the working check table / question card on ruled paper, big red circle on a right answer
+   COLOUR white paper, near-black ink, notebook blue, red pen, highlighter yellow
+   TYPE Zen Maru Gothic headings + BIZ UDPGothic text (UD font, easy to read)
+   LAYOUT top bar with progress strip and tabs, then one calm column (max 820px); same order on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181d);--ink:light-dark(#1f2328,#eceef2);--sub:light-dark(#5b6270,#a7adb9);--line:light-dark(#dfe5f1,#2c313b);--blue:light-dark(#2052c9,#7ea2ff);--red:light-dark(#d4372a,#ff7a6b);--hl:light-dark(#ffe45c,#6b5a00);--card:light-dark(#ffffff,#1d2027);--soft:light-dark(#f2f5fb,#21252d);--ok:light-dark(#fff1ef,#3a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.75 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif;line-height:1.3;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+mark{background:linear-gradient(transparent 45%,var(--hl) 45%);color:inherit;padding:0 2px}
+.top{background:var(--blue);color:#fff;padding:18px max(5vw,16px) 0}
+:root[data-theme=dark] .top{color:#0f1420}
+.tin{max-width:820px;margin:0 auto}
+.top h1{font-size:clamp(26px,5vw,36px)}
+.top p{margin:4px 0 12px;font-size:15px;opacity:.92}
+.strip{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px;margin-bottom:14px}
+.strip i{height:10px;border-radius:3px;background:rgba(255,255,255,.28)}
+.strip i.on{background:var(--hl)}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs button{flex:none;border:0;background:transparent;padding:10px 14px;border-radius:10px 10px 0 0;min-height:44px;font-weight:700;color:inherit;opacity:.85}
+.tabs button.on{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .n{display:inline-block;min-width:22px;padding:0 6px;margin-left:4px;border-radius:11px;background:var(--red);color:#fff;font-size:13px;line-height:22px;text-align:center}
+main{padding:22px max(5vw,16px) 60px}
+.lead{color:var(--sub);margin:0 0 16px;font-size:16px}
+h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left}
+.row:hover{background:var(--soft)}
+.no{font-family:"Zen Maru Gothic",sans-serif;font-size:22px;color:var(--blue);text-align:center}
+.rt{font-weight:700}
+.rk{display:block;font-size:14px;color:var(--sub);font-weight:400}
+.box{width:34px;height:34px;border:2px solid var(--sub);border-radius:8px;display:grid;place-items:center;font-size:22px;color:var(--red);font-weight:700}
+.box.on{border-color:var(--red)}
+.tag{font-size:13px;padding:2px 8px;border-radius:10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.tag.ok{background:var(--ok);color:var(--red)}
+.paper{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px clamp(16px,4vw,32px);background-image:repeating-linear-gradient(transparent 0 33px,var(--line) 33px 34px);background-position:0 18px;margin-bottom:18px}
+.paper h3{font-size:20px;margin:6px 0 4px;color:var(--blue)}
+.paper ul{padding-left:1.2em;margin:4px 0 10px}
+.ex{display:block;color:var(--sub);font-size:15px}
+.btn{border:0;background:var(--blue);color:#fff;padding:12px 22px;border-radius:12px;font-weight:700;min-height:48px}
+:root[data-theme=dark] .btn{color:#0f1420}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn.red{background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:15px;margin-bottom:8px}
+.univ{font-weight:700;color:var(--blue)}
+.q{font-size:clamp(19px,3.4vw,23px);margin:6px 0 16px;line-height:1.7}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;min-height:52px}
+.ch button:hover:not(:disabled){border-color:var(--blue)}
+.ch b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.ch button.right{border-color:var(--red);background:var(--ok)}
+.ch button.wrong{border-color:var(--sub);opacity:.75;text-decoration:line-through}
+.ch button:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:12px;background:var(--soft);display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.mk{width:64px;height:64px}
+.fb h3{font-size:21px;margin:0}
+.fb p{margin:4px 0}
+.pt{display:inline-block;margin-top:6px;font-size:14px;color:var(--blue);font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.set{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:12px;text-align:left;min-height:84px}
+.set:hover{border-color:var(--blue)}
+.set strong{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.set span{font-size:14px;color:var(--sub)}
+.meter{height:8px;border-radius:4px;background:var(--soft);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:10px 0 18px}
+.stat{background:var(--soft);border-radius:12px;padding:12px 14px}
+.stat b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(26px,5vw,34px);line-height:1.1}
+.stat span{font-size:14px;color:var(--sub)}
+.rank{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rank .nm{font-weight:700;font-size:15px;line-height:1.35}
+.rank .bar{height:22px;border-radius:5px;background:var(--soft);overflow:hidden}
+.rank .bar i{display:block;height:100%;background:var(--blue)}
+.rank .bar i.top{background:var(--red)}
+.rank .v{font-size:14px;white-space:nowrap;text-align:right}
+.rank button{border:0;background:none;padding:0;text-align:left;min-height:44px;color:var(--ink)}
+.rank button:hover .nm{color:var(--blue);text-decoration:underline}
+.note{font-size:14px;color:var(--sub);border-left:4px solid var(--hl);padding:4px 10px;margin:12px 0}
+.lock{text-align:center;padding:30px 10px}
+.lock svg{width:90px;height:90px}
+.small{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:14px;margin-top:22px;min-height:44px}
+.end{text-align:center}
+.end .big{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(44px,10vw,72px);color:var(--red);line-height:1.1}
+.w{border-bottom:2px dotted var(--blue);cursor:help}
+.pop{position:absolute;z-index:60;width:min(290px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.pop b{font-size:21px;font-family:"Zen Maru Gothic",sans-serif}
+.pop .ipa{color:var(--sub);margin-left:8px;font-size:15px}
+.pop p{margin:2px 0 10px}
+.ib{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--blue);background:transparent;color:var(--blue);border-radius:10px;padding:4px 12px;min-height:40px;font-weight:700;font-size:15px;vertical-align:middle}
+.ib svg{width:18px;height:18px;flex:none}
+.ib.done{border-color:var(--sub);color:var(--sub)}
+.ibs{display:flex;flex-wrap:wrap;gap:8px}
+.full{font-size:18px;margin:10px 0 2px}
+.ja{color:var(--sub);margin:0 0 6px}
+.wq{font-family:"Zen Maru Gothic",sans-serif;font-size:clamp(36px,8vw,54px);text-align:center;margin:8px 0 4px}
+.wrow{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px;border-bottom:1px solid var(--line)}
+.wrow b{font-size:19px}
+.wrow small{display:block;color:var(--sub)}
+.tog{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--sub);cursor:pointer}
+.tog input{width:20px;height:20px}
+.slot{min-height:56px;border:2px dashed var(--blue);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.pool{display:flex;flex-wrap:wrap;gap:8px}
+.tk{border:2px solid var(--line);background:var(--card);border-radius:10px;padding:6px 14px;min-height:44px;font-size:18px}
+.tk.on{border-color:var(--blue);background:var(--soft)}
+.tk:disabled{cursor:default}
+.slotlbl{color:var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.fx{border:3px solid var(--blue);border-radius:14px;overflow:hidden;margin:14px 0;background:var(--card)}
+.fr{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:12px;padding:12px 16px;border-top:1px solid var(--line);align-items:center}
+.fr:first-child{border-top:0}
+.ff{font-weight:700;font-size:clamp(17px,2.6vw,20px);line-height:1.4}
+.fm{font-size:16px;line-height:1.5}
+.caut{background:var(--ok);border-radius:10px;padding:10px 14px;margin:0 0 14px;display:flex;gap:10px;align-items:baseline}
+.caut b{flex:none;color:var(--red)}
+.exl{list-style:none;padding:0}
+.exl li{margin-bottom:8px}
+@media(max-width:600px){.fr{grid-template-columns:minmax(0,1fr);gap:2px}}
+.rbtn{border:0;background:none;text-align:left;padding:4px 0;min-height:44px;color:var(--ink)}
+.rbtn:hover .rt{color:var(--blue);text-decoration:underline}
+.box{background:var(--card);cursor:pointer;width:44px;height:44px}
+.rb{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.mini-b{border:2px solid var(--blue);background:var(--card);color:var(--blue);border-radius:10px;padding:4px 14px;min-height:40px;font-weight:700;font-size:15px}
+.mini-b.on{background:var(--blue);color:#fff}
+.expl{padding:4px 0 18px 56px;border-bottom:1px solid var(--line)}
+.res{font-weight:700;font-size:18px}
+.res.o{color:var(--red)}
+.tq{background-image:none}
+@media(max-width:600px){.expl{padding-left:0}}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(10,14,24,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mpanel{background:var(--bg);color:var(--ink);border-radius:16px;width:min(760px,100%);max-height:calc(100% - 16px);overflow-y:auto;padding:18px clamp(16px,4vw,30px) 24px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-18px;background:var(--bg);padding:6px 0 10px;z-index:1}
+.mclose{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:24px;line-height:1}
+.mpanel h3{font-size:19px;color:var(--blue);margin:16px 0 6px}
+.dl{padding-left:1.2em;margin:0}
+.dl li{margin-bottom:8px}
+.fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border:0;background:var(--red);color:#fff;font-weight:700;font-size:17px;border-radius:28px;padding:0 22px;min-height:56px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.jump a{display:grid;place-items:center;min-width:40px;height:40px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;text-decoration:none}
+.sumu{scroll-margin-top:70px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+main{padding-bottom:100px}
+#sakura{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media(max-width:600px){.wrow{grid-template-columns:minmax(0,1fr) auto}.wrow .m{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.rank{grid-template-columns:minmax(0,1fr) auto}.rank .bar{grid-column:1/-1;margin-bottom:8px}
+.rank button,.rank .v{grid-column:1/-1}
+.rank .v{text-align:left;margin:-2px 0 0;color:var(--sub)}.row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px;padding:10px 4px}.tag.mini{display:none}.fb{grid-template-columns:minmax(0,1fr)}.mk{width:52px;height:52px}}
+@media(prefers-reduced-motion:no-preference){.mk circle,.mk path{stroke-dasharray:240;stroke-dashoffset:240;animation:draw .5s ease-out forwards}}
+@keyframes draw{to{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<header class="top"><div class="tin">
+<h1>分詞マスター</h1>
+<p id="sum">チェック表から始めましょう。あせらず、1つずつで大丈夫です。</p>
+<div class="strip" id="strip"></div>
+<nav class="tabs" id="tabs"></nav>
+</div></header>
+<main><div class="tin" id="app"></div></main>
+<script>
+{
+const U=[
+{t:"分詞の基本（現在分詞と過去分詞）",k:"現在分詞＝〜ing（〜している・能動）、過去分詞＝〜ed など（〜された・受け身）",d:["分詞には<mark>現在分詞</mark>と<mark>過去分詞</mark>の2つがあります。現在分詞は<mark>動詞の原形＋ing</mark>（playing）、過去分詞は<mark>動詞の原形＋ed</mark>（played）か、不規則に変わる形（made・broken・written など）です。","実は、分詞はもう習っています。進行形 be＋<mark>〜ing</mark> の 〜ing が現在分詞、受動態 be＋<mark>過去分詞</mark> や完了形 have＋<mark>過去分詞</mark> の過去分詞が過去分詞です。We <mark>were playing</mark> cards.（トランプをしていた）／The castle <mark>was built</mark> 300 years ago.（建てられた）","分詞は<mark>形容詞</mark>のような働きをして、名詞を説明します。現在分詞は「<mark>〜している</mark>・〜する」という<mark>能動</mark>の意味、過去分詞は「<mark>〜された</mark>・〜されている」という<mark>受け身</mark>の意味です。a <mark>sleeping</mark> baby（眠っている赤ちゃん）／a <mark>broken</mark> window（割られた窓）","どちらを使うか迷ったら、説明される名詞が「<mark>する側</mark>」か「<mark>される側</mark>」かを考えます。この「する側か・される側か」の考え方が、分詞の単元すべての土台になります。"],x:[["Barking dogs seldom bite.","ほえる犬はめったにかまない。（ことわざ）"],["I have a watch made in Switzerland.","私はスイス製の時計を持っています。"]],m:[["We ( ) cards when our friends called.",["were playing","have played","are played","play"],"「〜していた」という過去進行形 were＋現在分詞 playing です。","友達が訪ねてきたとき、私たちはトランプをしていました。"],["The castle was ( ) more than 300 years ago.",["built","build","building","builds"],"城は「建てられた」ので受動態 was＋過去分詞 built です。","その城は300年以上前に建てられました。"],["Look at the ( ) baby.",["sleeping","slept","sleep","sleeps"],"赤ちゃんが「眠っている」という能動の意味なので現在分詞 sleeping です。","眠っている赤ちゃんを見て。"],["He found a ( ) window.",["broken","breaking","break","broke"],"窓は「割られた」側なので過去分詞 broken です。","彼は割れた窓を見つけました。"]]},
+{t:"名詞を前から修飾する分詞",k:"分詞1語なら名詞の前。a rolling stone（転がっている石）／a broken car（壊れた車）",d:["分詞が<mark>1語</mark>だけで名詞を説明するときは、形容詞と同じように<mark>名詞の前</mark>に置きます。a <mark>rolling</mark> stone（転がる石）／a <mark>broken</mark> car（壊れた車）","名詞が「〜している」側なら<mark>現在分詞</mark>です。<mark>growing</mark> costs（増えているコスト）は「コストが増えている」、a <mark>drowning</mark> man（おぼれかけている人）は「人がおぼれかけている」という関係です。","名詞が「〜された」側なら<mark>過去分詞</mark>です。<mark>invited</mark> friends（招待された友人）、a <mark>reserved</mark> seat（予約された席）、<mark>spoken</mark> English（話される英語＝口語英語）。","自動詞の過去分詞は「<mark>〜してしまった</mark>」という完了の意味になります。<mark>fallen</mark> leaves（落ちてしまった葉＝落ち葉）、a <mark>retired</mark> player（引退した選手）。数は多くないので出てきたら覚えましょう。"],x:[["A drowning man will catch at a straw.","おぼれる者はわらをもつかむ。（ことわざ）"],["The injured persons were carried to the hospital.","負傷者たちは病院に運ばれた。"]],m:[["A ( ) stone gathers no moss.",["rolling","rolled","roll","rolls"],"石が「転がっている」ので現在分詞 rolling。1語なので名詞の前です。","転がる石にはコケが生えない。"],["The carpenter repaired the ( ) chair.",["broken","breaking","break","breaks"],"いすは「壊された」側なので過去分詞 broken です。","大工は壊れたいすを修理しました。"],["The company is faced with ( ) costs.",["growing","grown","grow","grew"],"コストが「増えている」という能動なので現在分詞 growing です。","その会社は増大するコストに直面しています。"],["All the ( ) friends came to the party.",["invited","inviting","invite","invites"],"友人たちは「招待された」側なので過去分詞 invited です。","招待された友人たちはみなパーティーに来ました。"]]},
+{t:"名詞を後ろから修飾する分詞",k:"分詞に語句がつくと名詞の後ろ。the man standing by the door／languages spoken in Canada",d:["分詞の後ろに<mark>目的語や場所・時などの語句</mark>がついて2語以上になったら、その分詞のかたまりを<mark>名詞の後ろ</mark>に置きます。the man <mark>standing by the door</mark>（ドアのそばに立っている男性）","「名詞＋現在分詞〜」は「〜している名詞」です。A ship <mark>carrying</mark> 500 passengers（500人の乗客を乗せた船）は、A ship which is carrying〜 と同じ意味です。","「名詞＋過去分詞〜」は「〜された名詞」です。The languages <mark>spoken</mark> in Canada（カナダで話されている言語）は、The languages which are spoken〜 と同じ意味です。","入試では、<mark>文の動詞</mark>と分詞を見分ける問題がよく出ます。That man walking across the street <mark>is</mark> my neighbor. の文の動詞は is です。( ) に is walking や were brought up などの「動詞の形」を入れると、動詞が2つになってしまうので×です。"],x:[["Who is the girl waving her hand?","手を振っている女の子はだれですか。"],["My parents admired the picture painted by John.","両親はジョンが描いた絵をほめた。"]],m:[["That man ( ) across the street is my neighbor.",["walking","walk","is walking","walked"],"男性が「歩いている」ので現在分詞。文の動詞は is なので is walking は入りません。","通りを横切っているあの人は私の隣人です。"],["The languages ( ) in Canada are English and French.",["spoken","speaking","spoke","speak"],"言語は「話される」側なので過去分詞 spoken です。","カナダで話されている言語は英語とフランス語です。"],["The tests ( ) to the students were difficult.",["given","giving","gave","give"],"試験は「与えられた」側なので過去分詞 given です。","生徒に与えられた試験は難しかったです。"],["I know a girl ( ) in Paris.",["living","lived","lives","live"],"女の子が「住んでいる」という能動なので現在分詞 living です。","私はパリに住んでいる女の子を知っています。"]]},
+{t:"感情を表す分詞（exciting／excited）",k:"人をわくわくさせる物＝exciting、わくわくさせられた人＝excited",d:["excite は「（人を）<mark>わくわくさせる</mark>」、surprise は「（人を）<mark>驚かせる</mark>」という意味の動詞です。英語では、感情は「<mark>させる</mark>」という形で表すのが基本です。","人に感情を起こさせる<mark>物・こと</mark>は<mark>現在分詞</mark>（〜させるような）です。an <mark>exciting</mark> game（わくわくさせる試合）、an <mark>interesting</mark> book（興味を持たせる本＝おもしろい本）","感情を起こさせられた<mark>人</mark>は<mark>過去分詞</mark>（〜させられた）です。<mark>excited</mark> fans（わくわくさせられたファン＝興奮したファン）、I am <mark>interested</mark> in history.（歴史に興味がある）","同じ仲間：surprising／<mark>surprised</mark>（驚いた）、boring／<mark>bored</mark>（退屈した）、disappointing／<mark>disappointed</mark>（がっかりした）、pleasing／<mark>pleased</mark>（喜んだ）、embarrassing／<mark>embarrassed</mark>（困った）。「興奮した人々」は excited people で、exciting people とすると「人をわくわくさせる人々」になってしまいます。"],x:[["Football is a very exciting sport.","フットボールはとてもわくわくするスポーツだ。"],["There were excited crowds in the street.","通りには興奮した群衆がいた。"]],m:[["This is a very ( ) story.",["exciting","excited","excite","excites"],"物語は人をわくわくさせる側なので exciting です。","これはとてもわくわくする話です。"],["I was really ( ) at the news.",["surprised","surprising","surprise","to surprise"],"私は「驚かされた」側なので surprised です。","私はその知らせに本当に驚きました。"],["The movie was ( ). I almost fell asleep.",["boring","bored","bore","to bore"],"映画は人を退屈させる側なので boring です。","その映画は退屈でした。私はほとんど寝そうでした。"],["The children were ( ) with their presents.",["pleased","pleasing","please","pleasure"],"子どもたちは「喜ばされた」側なので pleased です。","子どもたちはプレゼントに喜びました。"]]},
+{t:"SVCの補語になる分詞（remain buried／sat surrounded）",k:"S＋V＋分詞。主語が「する側」なら〜ing、「される側」なら過去分詞",d:["分詞は <mark>S＋V＋C</mark> の <mark>C（補語）</mark>にもなり、主語の様子を説明します。この形をとる動詞は、be・<mark>seem</mark>・<mark>look</mark>（〜のように見える）・<mark>keep</mark>（〜し続ける）・<mark>remain</mark>（〜のままである）・feel など。","主語が「する側」なら<mark>現在分詞</mark>です。The puppy <mark>kept crying</mark> all night.（子犬は一晩中鳴き続けた）／He <mark>remained lying</mark> on the bed.（ベッドに横たわったままだった）","主語が「される側」なら<mark>過去分詞</mark>です。The treasure <mark>remains buried</mark>.（財宝は埋められたままだ）／George <mark>looked embarrassed</mark>.（ジョージは困ったように見えた）","<mark>come・stand・sit・lie</mark> の後ろに分詞を置くと「<mark>〜しながら</mark>」「〜の状態で」の意味になります。The child <mark>came running</mark>.（走ってきた）／She <mark>sat surrounded by</mark> her children.（子どもたちに囲まれて座っていた）"],x:[["The puppy kept crying all night.","その子犬は一晩中泣きどおしだった。"],["Mary sat surrounded by her fans.","メアリーはファンに囲まれて座っていた。"]],m:[["The treasure remains ( ) somewhere on the island.",["buried","burying","bury","to bury"],"財宝は「埋められる」側なので過去分詞 buried です。","財宝はその島のどこかに埋もれたままです。"],["The child came ( ) towards us.",["running","run","ran","to run"],"come＋現在分詞で「〜しながら来る」。走ってきたので running です。","その子は私たちのほうへ駆けてきました。"],["She sat ( ) by her students.",["surrounded","surrounding","surround","to surround"],"彼女は「囲まれる」側なので過去分詞 surrounded です。","彼女は生徒たちに囲まれて座っていました。"],["He looked ( ) when I asked him to sing.",["embarrassed","embarrassing","embarrass","embarrasses"],"彼は「困らされた」側なので embarrassed です。","歌ってと頼むと、彼は困った顔をしました。"]]},
+{t:"SVOCの補語になる分詞（keep／leave／find O 〜）",k:"keep［leave／find］O＋分詞。Oが「する側」なら〜ing、「される側」なら過去分詞",d:["分詞は <mark>S＋V＋O＋C</mark> の <mark>C</mark> にもなり、O の様子を説明します。代表的な動詞は <mark>keep</mark>（OをCのままにしておく）、<mark>leave</mark>（OをCのまま放っておく）、<mark>find</mark>（OがCだとわかる）です。","O が「〜している」側なら<mark>現在分詞</mark>です。Who left the water <mark>running</mark>?（水を出しっぱなしにした）／I'm sorry to have kept you <mark>waiting</mark>.（お待たせしてすみません）","O が「〜される」側なら<mark>過去分詞</mark>です。We kept the window <mark>closed</mark>.（窓を閉めたままにした）／Keep your eyes <mark>closed</mark>.（目を閉じていなさい）","考え方はいつも同じで、「<mark>O が C する</mark>」のか「<mark>O が C される</mark>」のかを確かめます。the window と close なら「窓が閉められる」→ closed。the engine と run なら「エンジンが動いている」→ running です。"],x:[["Who left the water running?","だれが水を出しっぱなしにしたのですか。"],["We kept the window closed all day yesterday.","私たちは昨日1日中窓を閉めていた。"]],m:[["The driver kept the engine ( ).",["running","run","ran","to run"],"エンジンが「動いている」ので現在分詞 running です。","運転手はエンジンをかけたままにしていました。"],["Keep your eyes ( ) till I say OK.",["closed","closing","close","to close"],"目は「閉じられる」側なので過去分詞 closed です。","私がいいと言うまで目を閉じていなさい。"],["I'm sorry to have kept you ( ) so long.",["waiting","waited","wait","to wait"],"あなたが「待っている」ので現在分詞 waiting です。","長い間お待たせしてすみません。"],["Ben left the door ( ).",["unlocked","unlocking","unlock","to unlock"],"ドアは「かぎをかけられていない」状態。過去分詞 unlocked です。","ベンはドアにかぎをかけないままにしていました。"]]},
+{t:"知覚動詞＋O＋分詞（hear my name called）",k:"see［hear／feel］O doing＝Oが〜しているのを／O done＝Oが〜されるのを",d:["<mark>see・hear・watch・feel・look at・listen to</mark> などの知覚動詞は、<mark>知覚動詞＋O＋分詞</mark>の形をとります。","O が「〜している」側なら<mark>現在分詞</mark>で「Oが〜<mark>しているのを</mark>見る［聞く］」。I heard him <mark>singing</mark> a song.（彼が歌っているのを聞いた）","O が「〜される」側なら<mark>過去分詞</mark>で「Oが〜<mark>されるのを</mark>見る［聞く］」。I heard my name <mark>called</mark>.（名前が呼ばれるのが聞こえた）","知覚動詞＋O＋<mark>原形</mark>（I saw him cross the street.）は「始めから終わりまで全部見た」、<mark>〜ing</mark>（I saw him crossing〜）は「している途中を見た」というちがいがあります。受け身にすると、原形は <mark>to＋原形</mark> に変わりますが、〜ing は <mark>そのまま</mark>です。She was seen <mark>going</mark> into the theater."],x:[["We saw Emily standing at the door.","私たちはエミリーが戸口に立っているのを見かけた。"],["I heard my name called.","私の名前が呼ばれるのが聞こえた。"]],m:[["I heard my name ( ) while I was sleeping.",["called","calling","call","calls"],"名前は「呼ばれる」側なので過去分詞 called です。","寝ている間に名前が呼ばれるのが聞こえました。"],["I heard him ( ) a song in the bathroom.",["singing","sung","to sing","sings"],"彼が「歌っている」ので現在分詞 singing です。to sing は使えません。","彼が浴室で歌っているのを聞きました。"],["She was seen ( ) into the theater.",["going","go","gone","went"],"see O doing の受け身では 〜ing がそのまま残ります。原形 go は使えません。","彼女は劇場に入っていくところを見られました。"],["Jane felt her heart ( ) wildly.",["beating","beaten","beat to","to beating"],"心臓が「打っている」ので現在分詞 beating です。","ジェーンは心臓が激しく鼓動しているのを感じました。"]]},
+{t:"have／get／make＋O＋過去分詞",k:"have［get］O done＝Oを〜してもらう・Oを〜される／make oneself understood",d:["<mark>have［get］＋O（物）＋過去分詞</mark>で「Oを〜してもらう・〜させる」という<mark>使役</mark>の意味になります。I <mark>had</mark> my bike <mark>repaired</mark>.（自転車を修理してもらった）／How often do you <mark>have</mark> your hair <mark>cut</mark>?","同じ形で「Oを〜される」という<mark>被害</mark>の意味にもなります。My brother <mark>had</mark> his bike <mark>stolen</mark>.（自転車を盗まれた）／She <mark>had</mark> her wallet <mark>stolen</mark>. ×She was stolen her wallet. とは言えません。","<mark>have＋O（人）＋原形</mark>（I had him repair my car.）とのちがいに注意。O が「する人」なら原形、O が「される物」なら過去分詞です。","<mark>make oneself understood</mark>（自分の言うことを相手にわからせる）、<mark>make oneself heard</mark>（自分の声を届かせる）は決まった言い方です。自分（の言うこと）が「理解される」「聞かれる」ので過去分詞になります。"],x:[["My brother had his bike repaired.","兄は自転車を修理してもらった。"],["I couldn't make myself understood in English.","私の英語は通じなかった。"]],m:[["I had my hair ( ) yesterday.",["cut","cutting","to cut","cuts"],"髪は「切られる」側なので過去分詞 cut（cut-cut-cut）です。","私は昨日髪を切ってもらいました。"],["I could not make myself ( ) in English.",["understood","understand","understanding","to understand"],"make oneself understood で「話が通じる」です。","私は英語で話を通じさせることができませんでした。"],["Jack had his left leg ( ) in the accident.",["broken","break","breaking","to break"],"「左脚を折られた」という被害の意味。過去分詞 broken です。","ジャックはその事故で左脚を骨折しました。"],["She couldn't make herself ( ) in the crowd.",["heard","hear","hearing","to hear"],"make oneself heard で「声を届かせる」です。","人込みの中で彼女の声は届きませんでした。"]]},
+{t:"There be S doing／done",k:"There be S doing＝Sが〜している／There be S done＝Sが〜されている",d:["<mark>There be＋S＋現在分詞</mark>で「<mark>Sが〜している</mark>」という意味です。There was a girl <mark>walking</mark> alone.＝A girl was walking alone.（少女が1人で歩いていた）","<mark>There be＋S＋過去分詞</mark>で「<mark>Sが〜されている</mark>」という意味です。There was some tea <mark>left</mark> in the pot.＝Some tea was left in the pot.（ポットにお茶が残っていた）","「〜しているSがある」と訳すより、「<mark>Sが〜している</mark>」と、進行形・受動態のように訳すと自然です。","S と分詞の関係で形を決めます。食べ物は「残される」→ <mark>left</mark>、音は「聞かれる」→ <mark>heard</mark>、パレードは「通り過ぎている」→ <mark>going</mark>。remain（残る）は自動詞なので remained とは言いません。"],x:[["There are a lot of people waiting for their turn.","たくさんの人が順番を待っている。"],["There was some tea left in the pot.","ポットの中にお茶が少し残っていた。"]],m:[["There was a young girl ( ) alone on the road.",["walking","walked","walk","walks"],"女の子が「歩いている」ので現在分詞 walking です。","若い女の子が一人で道路を歩いていました。"],["There was some tea ( ) in the pot.",["left","leaving","leave","remained"],"お茶は「残される」側なので過去分詞 left です。","ポットにお茶が少し残っていました。"],["There was a parade ( ) by.",["going","gone","go","went"],"パレードが「通り過ぎている」ので現在分詞 going です。","パレードが通り過ぎていました。"],["There was a strange sound ( ) in the distance.",["heard","hearing","hear","hears"],"音は「聞かれる」側なので過去分詞 heard です。","遠くで変な音が聞こえました。"]]},
+{t:"分詞構文の基本（作り方と意味）",k:"接続詞と主語を消して〜ingで始める。時・理由・条件・譲歩・付帯状況（〜しながら／〜して）",d:["分詞が<mark>接続詞と動詞の働きを兼ねて</mark>文に意味を付け加える形を<mark>分詞構文</mark>といいます。作り方：When she saw me, she waved. → ①接続詞を消す ②主語が同じなら消す ③動詞を<mark>〜ing</mark>にする → <mark>Seeing</mark> me, she waved her hand.","分詞構文の意味は前後から考えます。<mark>時</mark>（〜するとき）・<mark>理由</mark>（〜なので）が多く、<mark>条件</mark>（〜すれば）・<mark>譲歩</mark>（〜だけれども）はあまり多くありません。Coming from a big city, I〜（大都市出身なので）／Turning to the right, you will find〜（右に曲がれば）","いちばん多いのは<mark>付帯状況</mark>です。「<mark>〜しながら</mark>」（Smiling brightly, Chris spoke.）と、「<mark>〜して、そして…</mark>」（My train starts at seven, <mark>arriving</mark> in London at eleven.）の2つ。","分詞構文は文頭だけでなく、<mark>文の途中</mark>（Ann, hearing a noise, went〜）や<mark>文の最後</mark>にも置けます。意味をはっきりさせたいときは <mark>Though</mark> living〜 のように接続詞を残すこともあります。"],x:[["Seeing me, she waved her hand.","私を見ると、彼女は手を振った。"],["Waiting for a bus, the boys chatted about the game.","バスを待っている間、少年たちはその試合についてしゃべり合った。"]],m:[["( ) from a big city, I don't mind the noise.",["Coming","Come","Came","To come"],"As I come〜 の As I を消して現在分詞 Coming で始めます。","大都市出身なので、私は騒音を気にしません。"],["Ann, ( ) a noise, went downstairs.",["hearing","heard","hears","to hear"],"文の途中に入る分詞構文。アンが「聞いた」ので hearing です。","アンは物音を聞いて、階下へ降りて行きました。"],["( ) to the right, you will find the shop.",["Turning","Turned","Turn","To turning"],"「右に曲がれば」という条件の分詞構文です。","右に曲がれば、その店が見つかるでしょう。"],["He took his coat off and set to work. ＝ ( ) his coat off, he set to work.",["Taking","Took","Taken","Takes"],"「〜して、そして…」の分詞構文。and を消して Taking にします。","彼はコートを脱いで仕事に取りかかりました。"]]},
+{t:"分詞構文の否定・完了形（Not knowing／Having finished）",k:"否定は Not［Never］〜ing。文の動詞より前のことは Having＋過去分詞",d:["分詞構文を否定するときは、<mark>not［never］を分詞の直前</mark>に置きます。<mark>Not knowing</mark> what to say, I kept silent.（何を言っていいかわからなかったので）。Knowing not とはしません。","文の動詞と<mark>同じ時</mark>のことは、ふつうの〜ing で表します。文の動詞より<mark>前</mark>のことは <mark>Having＋過去分詞</mark>（完了形の分詞）で表します。<mark>Having finished</mark> his work, Peter went home.（仕事を終えて、帰宅した）","受け身で前のことなら <mark>Having been＋過去分詞</mark> です。<mark>Having been cheated</mark> by him before, I refused his offer.（以前だまされたので）","完了形を否定すると <mark>Not having＋過去分詞</mark>（Never having seen も Having never seen も可）。<mark>Not having heard</mark> the bell, our teacher kept on speaking.（ベルが聞こえていなかったので）"],x:[["Not knowing what to say, he said nothing.","何を言ったらよいかわからなかったので、彼は何も言わなかった。"],["Having had dinner, we watched TV.","私たちは夕食をすませてから、テレビを見た。"]],m:[["( ) what to say, I kept silent.",["Not knowing","Knowing not","Not known","Knowing no"],"否定の not は分詞の直前に置きます。","何を言っていいかわからず、私は黙っていました。"],["( ) his work, Peter went home.",["Having finished","Having been finished","Finishing not","Have finished"],"仕事を終えたのは帰るより前。完了形の分詞 Having finished です。","仕事を終えて、ピーターは帰宅しました。"],["( ) him before, I didn't recognize him.",["Never having seen","Having seen never","Never seen","Not see"],"「以前に会ったことがなかった」は前のことの否定。Never having seen です。","以前会ったことがなかったので、彼だとわかりませんでした。"],["( ) his money, John couldn't pay for lunch.",["Having lost","Having been lost","Lost","Have lost"],"お金をなくしたのは前のこと、ジョンが「なくした」能動なので Having lost です。","お金をなくしたので、ジョンは昼食代を払えませんでした。"]]},
+{t:"受け身の分詞構文・beingの省略（Seen from〜）",k:"主語が「される側」なら過去分詞で始める（Being／Having been は省略できる）",d:["文の主語が「<mark>される側</mark>」のときは受け身の分詞構文にします。本来は <mark>Being＋過去分詞</mark> ですが、<mark>Being は省略</mark>するのがふつうなので、<mark>過去分詞で始まる</mark>形になります。<mark>Written</mark> in easy Japanese, this book is〜（やさしい日本語で書かれているので）","日本語の「見ると」「比べると」につられないこと。The building は「見られる」側なので <mark>Seen</mark> from the front（×Seeing）、Kate は「比べられる」側なので <mark>Compared</mark> with Simon（×Comparing）です。","前のことの受け身 <mark>Having been＋過去分詞</mark> も、Having been を省略して過去分詞だけにできます。This monument, <mark>made</mark> in the 1500s, is〜（having been made の省略）。having だけ・been だけを省略することはできません。","Being＋<mark>形容詞・名詞</mark>でも Being を省略できます。<mark>Unable</mark> to swim, I was afraid〜（＝Being unable）／<mark>A man of ability</mark>, Steve succeeded.（＝Being a man of ability）"],x:[["Spoken to in English, I was at a loss.","英語で話しかけられたとき、私はとまどった。"],["Written in simple English, the book is widely read.","平易な英語で書かれているので、その本は広く読まれている。"]],m:[["( ) from the front, the building looks like a castle.",["Seen","Seeing","See","Saw"],"建物は「見られる」側なので過去分詞 Seen です。","正面から見ると、その建物は城のように見えます。"],["( ) with Simon, Kate is more reliable.",["Compared","Comparing","Compare","To compare"],"ケイトは「比べられる」側なので Compared です。","サイモンと比べると、ケイトのほうが信頼できます。"],["( ) in easy English, this book is good for beginners.",["Written","Writing","Wrote","Write"],"本は「書かれる」側なので Written です。","やさしい英語で書かれているので、この本は初心者向きです。"],["( ) to get a visa, she put off her departure.",["Unable","Unabling","Not able being","Be unable"],"Being unable の Being が省略された形です。unabling という形はありません。","ビザが取れなかったので、彼女は出発を延期しました。"]]},
+{t:"独立分詞構文（It being／There being）",k:"分詞の主語が文の主語とちがうときは、分詞の前に主語を残す",d:["分詞構文の主語が<mark>文の主語と同じ</mark>なら消しますが、<mark>ちがう</mark>ときは<mark>分詞の前に主語を残します</mark>。これを<mark>独立分詞構文</mark>といいます。As my mother was sick, I〜 → <mark>My mother being</mark> sick, I took care of her.","天気・時間などの <mark>it</mark> も残します。<mark>It being</mark> a fine day, I took my son fishing.（天気がよかったので）。Being だけにすると「私が晴れの日だった」という意味になり×です。","There is［was］〜 の文は、<mark>There を残して There being</mark>〜 にします。<mark>There being</mark> no bus service, I had to walk home.（バスの便がなかったので）","よく出る決まった言い方：<mark>weather permitting</mark>（天気がよければ）、<mark>all things considered</mark>（あらゆることを考えると）、<mark>other things being equal</mark>（ほかの条件が同じなら）。all things considered は「すべてのことが考えられる」受け身なので過去分詞です。"],x:[["My mother being sick, I took care of her.","母が病気だったので、私が母の世話をした。"],["There being no taxis, we had to walk.","タクシーがなかったので、歩かなければならなかった。"]],m:[["( ) a fine day, I took my son fishing.",["It being","Being","It was","Been"],"天気の it は文の主語 I とちがうので、残して It being にします。","天気がよかったので、息子を釣りに連れて行きました。"],["( ) no bus service, I had to walk home.",["There being","Being","It being","There was"],"There is〜 は There を残して There being にします。","バスの便がなかったので、歩いて帰りました。"],["We will go camping tomorrow, weather ( ).",["permitting","permitted","permits","to permit"],"weather permitting で「天気が許せば」です。","天気がよければ、明日キャンプに行きます。"],["All things ( ), she is still wrong.",["considered","considering","consider","considers"],"all things は「考えられる」側なので considered です。","あらゆることを考えても、彼女はやはり間違っています。"]]},
+{t:"慣用的な分詞構文（generally speaking／judging from）",k:"generally［frankly／strictly］speaking・judging from・considering・given・including",d:["分詞の主語が「<mark>話し手・一般の人々</mark>」のときは、文の主語とちがっていても省略して、決まった言い方として使います。","<mark>generally speaking</mark>（一般的に言えば）、<mark>frankly speaking</mark>（率直に言えば＝to be frank with you）、<mark>strictly speaking</mark>（厳密に言えば）、<mark>roughly speaking</mark>（おおざっぱに言えば）、<mark>talking［speaking］of</mark>〜（〜と言えば）","<mark>judging from</mark>〜（〜から判断すると）、<mark>taking</mark>〜<mark>into consideration</mark>（〜を考慮に入れると）、<mark>considering</mark>〜（〜を考えると・〜のわりには）、<mark>given</mark>〜（〜を考慮に入れると・〜と仮定すると）、<mark>seeing that</mark>〜（〜だから）、<mark>provided［providing］(that)</mark>〜（もし〜ならば）","分詞から<mark>前置詞</mark>になった語もあります。<mark>including</mark>〜（〜を含めて）、<mark>concerning</mark>〜（〜に関して＝about）。My mother looks young <mark>considering</mark> her age.（年のわりに若く見える）"],x:[["Generally speaking, the English are modest.","一般的に言って、イギリス人は控えめである。"],["Judging from the situation, business won't recover soon.","状況から判断すると、景気はすぐには回復しないでしょう。"]],m:[["( ) speaking, a dog is man's best friend.",["Generally","General","Generalize","Generality"],"generally speaking で「一般的に言えば」です。","一般的に言って、犬は人間の最良の友です。"],["( ) from her appearance, she is a nurse.",["Judging","Judged","Judge","To judging"],"judging from〜 で「〜から判断すると」です。","身なりから判断すると、彼女は看護師です。"],["( ) his age, he looks young.",["Considering","Considered","Consider","To considered"],"considering〜 で「〜のわりには」です。","年のわりに、彼は若く見えます。"],["( ) of sports, do you play tennis?",["Talking","Talked","Talk","To talk"],"talking of〜 で「〜と言えば」です。","スポーツと言えば、テニスはしますか。"]]},
+{t:"付帯状況の with（with his arms folded）",k:"with＋A＋分詞＝Aが〜している状態で（〜ing）／Aを〜された状態で（過去分詞）",d:["<mark>with＋A（名詞）＋分詞</mark>で「Aが〜している状態で・Aを〜したままで」という<mark>付帯状況</mark>を表します。","A と分詞の関係が「〜している」なら<mark>現在分詞</mark>です。with tears <mark>running</mark> down her cheeks（涙がほおを流れている状態で）／with you <mark>standing</mark> there（君がそこに立っている状態で）","A が「〜される」側なら<mark>過去分詞</mark>です。入試ではこちらがよく出ます。with his arms <mark>folded</mark>（腕を組んで）、with his eyes <mark>closed</mark>（目を閉じて）、with his legs <mark>crossed</mark>（脚を組んで）","分詞のかわりに<mark>形容詞・副詞・前置詞句</mark>も置けます。with my mouth <mark>full</mark>（口にものを入れたまま）、with no coat <mark>on</mark>（コートを着ないで）、with a hand <mark>over her mouth</mark>（片手で口を覆って）"],x:[["My mother left the kitchen with the water running.","母は水を流したままで台所を離れた。"],["Tom was working with his sleeves rolled up.","トムは袖をまくり上げて仕事をしていた。"]],m:[["He lay on the sofa with his arms ( ).",["folded","folding","fold","to fold"],"腕は「組まれる」側なので過去分詞 folded です。","彼は腕を組んでソファーに横になりました。"],["She stood there with tears ( ) down her cheeks.",["running","run","ran","to run"],"涙が「流れている」ので現在分詞 running です。","彼女はほおに涙を流しながら立っていました。"],["He listened to the music with his eyes ( ).",["closed","closing","close","closes"],"目は「閉じられる」側なので過去分詞 closed です。","彼は目を閉じて音楽を聞きました。"],["Don't speak with your mouth ( ).",["full","filled with","fully","filling"],"with＋A＋形容詞。with your mouth full で「口がいっぱいのまま」です。","口にものを入れたまましゃべってはいけません。"]]},
+{t:"分詞を使った表現（be busy 〜ing／spend 時間 〜ing）",k:"be busy 〜ing・spend 時間 〜ing・have difficulty 〜ing・go 〜ing",d:["<mark>be busy 〜ing</mark>で「〜するのに忙しい」。My mother <mark>is busy preparing</mark> dinner.（母は夕食のしたくで忙しい）","<mark>spend＋時間＋〜ing</mark>で「〜して（時間）を過ごす」。I <mark>spent</mark> the whole afternoon <mark>reading</mark> this novel.（午後はずっとこの小説を読んで過ごした）","<mark>have difficulty［trouble］〜ing</mark>で「〜するのに苦労する」。I <mark>had difficulty finding</mark> his house.（彼の家を見つけるのに苦労した）。この3つは、〜ing の前に <mark>in</mark> を入れることもあります（その場合 〜ing は動名詞と考えます）。","<mark>go 〜ing</mark>で「〜しに行く」。go <mark>fishing</mark>・go <mark>shopping</mark>・go <mark>skiing</mark>。場所は「〜ing する場所」で考えるので、go fishing <mark>at</mark> Lake Biwa（×to）、go shopping <mark>in</mark> Shinjuku となります。"],x:[["I spent the whole afternoon reading this novel.","午後はずっとこの小説を読んで過ごしました。"],["I went fishing at Lake Biwa last Sunday.","私はこの前の日曜日に琵琶湖へ釣りに行った。"]],m:[["My mother is busy ( ) dinner.",["preparing","to prepare","prepared","prepare"],"be busy 〜ing で「〜するのに忙しい」です。","母は夕食のしたくで忙しいです。"],["I spent the afternoon ( ) this novel.",["reading","to read","read","for reading"],"spend 時間 〜ing で「〜して過ごす」です。","私は午後この小説を読んで過ごしました。"],["We had difficulty ( ) his house.",["finding","to find","found","find"],"have difficulty 〜ing で「〜するのに苦労する」です。","私たちは彼の家を見つけるのに苦労しました。"],["I went fishing ( ) Lake Biwa.",["at","to","for","into"],"go fishing at〜 で「〜で釣りをしに行く」。to は使いません。","私は琵琶湖へ釣りに行きました。"]]}
+];
+const F=[
+{f:[["現在分詞（〜ing）","〜している・〜する（能動）"],["過去分詞（〜ed／不規則）","〜された・〜されている（受け身）"],["be＋〜ing","進行形の中の現在分詞"],["be＋過去分詞","受動態の中の過去分詞"],["名詞は「する側」か「される側」か","分詞を選ぶときの合言葉"]],n:"a breaking window ×／a broken window ○（窓は割られる側）"},
+{f:[["分詞1語＋名詞","名詞の前から修飾する"],["〜ing＋名詞","〜している名詞（a rolling stone）"],["過去分詞＋名詞","〜された名詞（a broken car）"],["自動詞の過去分詞＋名詞","〜してしまった名詞（fallen leaves）"],["growing costs／invited friends","増えているコスト／招待された友人"]],n:"a grown demand ×／a growing demand ○（要求が大きくなっている）"},
+{f:[["名詞＋〜ing＋語句","〜している名詞（後ろから修飾）"],["名詞＋過去分詞＋語句","〜された名詞（後ろから修飾）"],["the man standing by the door","ドアのそばに立っている男性"],["languages spoken in Canada","カナダで話されている言語"],["文の動詞は別にある","( ) に is 〜ing や were done は入らない"]],n:"That man is walking across the street is〜 ×／That man walking across the street is〜 ○"},
+{f:[["人をわくわくさせる物","exciting（現在分詞）"],["わくわくさせられた人","excited（過去分詞）"],["interesting／interested","おもしろい／興味を持った"],["surprising／surprised","驚くべき／驚いた"],["boring／bored・disappointing／disappointed","退屈な／退屈した・がっかりさせる／がっかりした"]],n:"I was very exciting ×／I was very excited ○（私はわくわくさせられた側）"},
+{f:[["S＋V＋分詞（C）","主語の様子を説明する"],["remain＋分詞","〜のままである（remain buried）"],["keep＋〜ing","〜し続ける（kept crying）"],["look＋過去分詞","〜したように見える（looked embarrassed）"],["come／sit／stand／lie＋分詞","〜しながら・〜の状態で（came running／sat surrounded）"]],n:"She sat surrounding by her children ×／She sat surrounded by her children ○"},
+{f:[["keep O 〜ing／done","OをCのままにしておく"],["leave O 〜ing／done","OをCのまま放っておく"],["find O 〜ing／done","OがCだとわかる"],["O が「する側」","現在分詞（kept the engine running）"],["O が「される側」","過去分詞（kept my eyes closed）"]],n:"Keep your eyes closing ×／Keep your eyes closed ○（目は閉じられる側）"},
+{f:[["see／hear／feel O 〜ing","Oが〜しているのを見る／聞く／感じる"],["see／hear／feel O done","Oが〜されるのを見る／聞く／感じる"],["知覚動詞 O 原形","始めから終わりまで（I saw him cross）"],["知覚動詞 O 〜ing","している途中（I saw him crossing）"],["S was seen 〜ing","受け身でも 〜ing はそのまま"]],n:"I heard my name calling ×／I heard my name called ○（名前は呼ばれる側）"},
+{f:[["have［get］O（物）done","Oを〜してもらう（使役）"],["have O（物）done","Oを〜される（被害）"],["have O（人）原形","人に〜してもらう"],["make oneself understood","自分の言うことを相手にわからせる"],["make oneself heard","自分の声を届かせる"]],n:"She was stolen her wallet ×／She had her wallet stolen ○"},
+{f:[["There be S 〜ing","Sが〜している"],["There be S done","Sが〜されている"],["There was a girl walking","＝A girl was walking"],["There was some tea left","＝Some tea was left"],["remain は自動詞","There is food remained ×（left ○）"]],n:"There was a parade went by ×／There was a parade going by ○"},
+{f:[["分詞構文の作り方","①接続詞を消す②同じ主語を消す③〜ingにする"],["時","〜するとき・〜している間"],["理由","〜なので"],["条件・譲歩","〜すれば・〜だけれども（少ない）"],["付帯状況","〜しながら・〜して、そして…"]],n:"To come from a big city, I〜 ×／Coming from a big city, I〜 ○"},
+{f:[["Not［Never］〜ing","否定は分詞の直前"],["Having＋過去分詞","文の動詞より前のこと"],["Having been＋過去分詞","前のこと＋受け身"],["Not having＋過去分詞","前のことの否定"],["Never having seen＝Having never seen","どちらの語順も可"]],n:"Knowing not what to say ×／Not knowing what to say ○"},
+{f:[["過去分詞で始まる分詞構文","受け身（Being が省略）"],["Seen from〜","〜から見ると（×Seeing）"],["Compared with［to］A","Aと比べると（×Comparing）"],["過去分詞＝Having been 過去分詞","前のことの受け身も過去分詞だけで可"],["Unable to〜","Being unable to〜 の Being の省略"]],n:"Seeing from the front, the building looks〜 ×／Seen from the front ○（建物は見られる側）"},
+{f:[["主語＋分詞〜, S V","主語がちがうときは主語を残す"],["It being〜","天気・時間の it を残す"],["There being〜","There is〜 の分詞構文"],["weather permitting","天気がよければ"],["all things considered／other things being equal","すべてを考えると／ほかの条件が同じなら"]],n:"Being a rainy day, we〜 ×／It being a rainy day, we〜 ○"},
+{f:[["generally／frankly／strictly speaking","一般的に／率直に／厳密に言えば"],["talking［speaking］of〜","〜と言えば"],["judging from〜","〜から判断すると"],["considering〜／given〜","〜を考えると・〜のわりには／〜を考慮に入れると"],["including〜／concerning〜","〜を含めて／〜に関して"]],n:"Generally spoken ×／Generally speaking ○"},
+{f:[["with＋A＋〜ing","Aが〜している状態で"],["with＋A＋過去分詞","Aを〜された状態で"],["with one's arms folded","腕を組んで"],["with one's eyes closed","目を閉じて"],["with＋A＋形容詞／副詞／前置詞句","with my mouth full／with my coat on"]],n:"with his arms folding ×／with his arms folded ○（腕は組まれる側）"},
+{f:[["be busy 〜ing","〜するのに忙しい"],["spend 時間 〜ing","〜して時間を過ごす"],["have difficulty［trouble］〜ing","〜するのに苦労する"],["（in を入れることもある）","be busy (in) 〜ing など"],["go 〜ing","〜しに行く（go fishing at〜）"]],n:"I went fishing to the lake ×／I went fishing at［in］the lake ○"}
+];
+const EXAM=[
+"進行形の現在分詞（were playing）と受動態の過去分詞（was built）を選ぶ基本問題が出ます。名詞が「する側」か「される側」かを見る練習の入口です。",
+"growing demand・a broken chair・a rolling stone・invited friends のように、分詞1語で名詞を前から修飾する4択が定番です。grown・break などのひっかけに注意。",
+"名詞＋分詞＋語句の後置修飾は最頻出です。walking across the street・spoken in Canada・brought up by〜。( ) に is walking や were brought up を入れるひっかけがよく出ます。",
+"exciting／excited、interesting／interested、boring／bored、disappointing の区別が繰り返し出ます。人の気持ちは過去分詞、物・ことは現在分詞が基本です。",
+"remain buried・remained lying・sat surrounded by・looked embarrassed が定番です。sit・stand・come＋分詞（〜しながら）も出ます。",
+"keep the engine running・keep my eyes closed・have money left が出ます。O と分詞が「する」関係か「される」関係かで決めます。",
+"hear my name called・hear him singing、受け身の was seen going（go ×）が頻出です。to 不定詞（to sing）のひっかけにも注意。",
+"make oneself understood［heard］が最頻出です。have my hair cut、had his bike stolen（被害）、She had her wallet stolen（She was stolen ×）も確認しましょう。",
+"There was a parade going by／There was a sound heard／There is enough food left が出ます。remained・goes など動詞の形はひっかけです。",
+"分詞構文の作り方（When we looked → Looking）の書きかえ、Coming from〜（To come ×）、文中の Ann, hearing a noise, が出ます。Though understanding のように接続詞が残る形も発展で出ます。",
+"Not knowing what to say（Knowing not ×）が超頻出です。Having finished・Having lost・Having been cheated・Never having seen など完了形の分詞構文も定番です。",
+"Seen from〜（Seeing ×）、Compared with〜（Comparing ×）が大定番です。Written in easy Japanese、made in 1500s（having been の省略）、Unable to〜 も出ます。",
+"It being a rainy day（Being ×）、There being no bus service、weather permitting、all things considered が頻出です。並べかえでも There being〜 がよく出ます。",
+"generally［frankly／strictly］speaking、judging from、considering his age（〜のわりには）、given、taking〜into consideration、including・concerning が出ます。",
+"with his arms folded（folding ×）、with his eyes closed、with tears running、with you standing there、with my mouth full の並べかえが定番です。",
+"be busy preparing、spend so much time watching、have difficulty (in) finding の並べかえがよく出ます。go fishing at〜（to ×）も確認しておきましょう。"
+];
+const D={abroad:["外国へ・外国で","アブロード"],accent:["なまり・アクセント","アクセント"],accident:["事故","アクシデント"],admire:["感心する・ほめる","アドマイア"],admit:["認める（admit 〜ingで「〜したことを認める」）","アドミット"],advice:["助言・アドバイス","アドヴァイス"],afford:["（can afford to〜で）〜する余裕がある","アフォード"],afraid:["こわがって（be afraid of 〜ingで「〜するのをこわがる」）","アフレイド"],alone:["ひとりで","アロウン"],amaze:["びっくりさせる","アメイズ"],answer:["答える・返事をする","アンサー"],appearance:["外見・身なり","アピアランス"],arrive:["到着する（arrive at〜）","アライヴ"],art:["芸術・美術","アート"],asleep:["眠って","アスリープ"],attendant:["係員（cabin attendant で「客室乗務員」）","アテンダント"],authority:["当局（the tax authorities で「税務当局」）","オーソリティ"],bark:["ほえる","バーク"],bathroom:["浴室・トイレ","バスルーム"],beat:["打ち負かす（beat-beat-beaten）","ビート"],beginner:["初心者","ビギナー"],bell:["ベル・鐘","ベル"],bench:["ベンチ","ベンチ"],bilingual:["2か国語を話す","バイリンガル"],bite:["かむ（bite-bit-bitten）","バイト"],boil:["沸騰する","ボイル"],bore:["退屈させる（boring＝退屈な、bored＝退屈した）","ボア"],boyfriend:["ボーイフレンド・彼氏","ボーイフレンド"],break:["壊す・割る（break-broke-broken）","ブレイク"],brick:["れんが","ブリック"],bridge:["橋","ブリッジ"],bring:["持ってくる（bring up で「育てる」）","ブリング"],build:["建てる（build-built-built）","ビルド"],burst:["急に〜し出す（burst out laughingで「どっと笑い出す」）","バースト"],bury:["埋める","ベリ"],busy:["忙しい（be busy (in) 〜ingで「〜するのに忙しい」）","ビズィ"],cabin:["（飛行機の）客室・小屋","キャビン"],call:["電話する・呼ぶ","コール"],camping:["キャンプ","キャンピング"],card:["カード・トランプ","カード"],careful:["注意深い（be careful not to〜で「〜しないよう気をつける」）","ケアフル"],carpenter:["大工","カーペンター"],carry:["運ぶ","キャリー"],castle:["城","キャッスル"],catch:["つかまえる（be caught in で「（雨などに）あう」）","キャッチ"],ceremony:["式・儀式","セレモニー"],chair:["いす・議長","チェア"],chat:["おしゃべりする","チャット"],cheat:["だます","チート"],cheek:["ほお","チーク"],choose:["選ぶ（choose-chose-chosen）","チューズ"],clean:["そうじする","クリーン"],climb:["登る","クライム"],close:["閉める","クローズ"],coat:["コート","コウト"],communicate:["意思を通わせる・伝える","コミュニケイト"],company:["会社・付き合い（keep company withで「〜と付き合う」）","カンパニー"],compare:["比べる（compared with A で「Aと比べると」）","コンペア"],complete:["完成させる","コンプリート"],concentrate:["集中する（concentrate on〜）","コンセントレイト"],concern:["心配させる（be concerned about で「〜を心配している」）","コンサーン"],connect:["つなぐ・結ぶ","コネクト"],consider:["よく考える（consider 〜ing）","コンシダー"],consideration:["考慮（take A into consideration で「Aを考慮に入れる」）","コンシダレイション"],contain:["含む・入っている","コンテイン"],control:["抑える・管理する","コントロウル"],cost:["費用・コスト","コスト"],cross:["横切る・渡る","クロス"],crowd:["群衆・混雑させる（be crowded with で「〜で混雑している」）","クラウド"],cry:["泣く","クライ"],deck:["甲板・デッキ","デック"],demand:["要求・需要","ディマンド"],departure:["出発","ディパーチャー"],difficult:["むずかしい","ディフィカルト"],difficulty:["困難・苦労（have difficulty (in) 〜ing）","ディフィカルティ"],disappoint:["失望させる","ディサポイント"],disappointed:["がっかりした","ディサポインティッド"],distance:["距離（in the distance で「遠くで」）","ディスタンス"],doubt:["疑い","ダウト"],downstairs:["階下へ","ダウンステアズ"],drown:["おぼれる","ドラウン"],educate:["教育する","エデュケイト"],efficiently:["効率よく","イフィシェントリ"],embarrass:["困らせる・恥ずかしい思いをさせる","インバラス"],engine:["エンジン","エンジン"],enjoy:["楽しむ（enjoy 〜ing）","エンジョイ"],enough:["十分な（形容詞＋enough to〜で「〜できるほど…」）","イナフ"],equal:["等しい・同じ","イークワル"],event:["出来事（in the event of〜で「〜の場合には」）","イヴェント"],ever:["今までに","エヴァー"],excellent:["すばらしい・優秀な","エクセレント"],excite:["わくわくさせる（exciting＝わくわくさせる、excited＝わくわくした）","イクサイト"],experience:["経験","イクスピアリエンス"],explanation:["説明","エクスプラネイション"],faculty:["（大学の）教授陣・学部","ファカルティ"],fall:["落ちる（fall-fell-fallen、fallen leaves で「落ち葉」）","フォール"],fan:["ファン","ファン"],favorite:["大好きな","フェイヴァリット"],finish:["終える（finish 〜ing）","フィニッシュ"],fold:["たたむ・（腕を）組む","フォウルド"],found:["創設する（found-founded-founded）／find の過去・過去分詞","ファウンド"],frank:["率直な（to be frank with you で「率直に言うと」）","フランク"],fridge:["冷蔵庫","フリッジ"],frighten:["こわがらせる（frightening＝ぎょっとするような）","フライトゥン"],gasoline:["ガソリン","ギャソリーン"],gate:["門","ゲイト"],gather:["集める","ギャザー"],generally:["たいてい・一般に","ジェネラリィ"],grandfather:["祖父","グランドファーザー"],hear:["聞く・聞こえる（hear-heard-heard）","ヒア"],hill:["丘","ヒル"],homework:["宿題","ホウムワーク"],hospital:["病院","ホスピタル"],human:["人間の","ヒューマン"],ignorant:["知らない・無知な（be ignorant of〜）","イグノラント"],include:["含む（including〜 で「〜を含めて」）","インクルード"],injure:["けがをさせる（be injured で「けがをする」）","インジャー"],insect:["昆虫","インセクト"],interest:["興味を持たせる・興味","インタレスト"],interested:["興味がある（be interested in 〜ing）","インタレスティッド"],interesting:["おもしろい","インタレスティング"],interpreter:["通訳","インタープリター"],invite:["招待する","インヴァイト"],island:["島","アイランド"],jewel:["宝石","ジューエル"],judge:["判断する（judging from〜 で「〜から判断すると」）","ジャッジ"],kitchen:["台所","キッチン"],known:["知られている（know の過去分詞）","ノウン"],lap:["ひざ（座ったときの太ももの上）","ラップ"],lay:["置く・横たえる（lay-laid-laid）","レイ"],learn:["学ぶ・覚える","ラーン"],leave:["出発する・去る（leave-left-left）","リーヴ"],letter:["手紙","レター"],lie:["横たわる（lie-lay-lain）","ライ"],light:["光","ライト"],liter:["リットル","リーター"],lock:["かぎをかける","ロック"],lose:["なくす（lose-lost-lost）","ルーズ"],loudly:["大声で","ラウドリィ"],lying:["横たわっている（lie の〜ing形）","ライイング"],manage:["（manage to〜で）なんとか〜する","マニッジ"],mind:["いやがる・気にする（mind 〜ing）","マインド"],missing:["行方不明の","ミッシング"],modest:["控えめな","モデスト"],moment:["瞬間（at the moment＝ちょうど今）","モウメント"],monument:["記念碑","モニュメント"],moss:["コケ","モス"],mouth:["口","マウス"],move:["引っ越す・動く","ムーヴ"],never:["一度も〜ない","ネヴァー"],noise:["音・騒音","ノイズ"],noon:["正午","ヌーン"],novel:["小説","ノヴェル"],nurse:["看護師","ナース"],object:["物・物体","オブジェクト"],observe:["観測する・観察する","オブザーヴ"],offer:["申し出る（offer to〜）","オファー"],often:["しばしば","オーフン"],paint:["（ペンキを）塗る・（絵を）描く","ペイント"],paper:["書類・紙","ペイパー"],parade:["パレード","パレイド"],park:["駐車する／公園","パーク"],passenger:["乗客","パッセンジャー"],payment:["支払い","ペイメント"],permit:["許可する","パーミット"],please:["喜ばせる（be pleased with で「〜を喜ぶ」）","プリーズ"],pocket:["ポケット","ポケット"],popular:["人気のある","ポピュラー"],postpone:["延期する（postpone 〜ing）","ポウストポウン"],praise:["ほめる","プレイズ"],prepare:["準備する（prepare to〜／prepare for〜）","プリペア"],present:["その場にいる","プレズント"],president:["大統領","プレジデント"],production:["生産","プロダクション"],puppy:["子犬","パピー"],purse:["さいふ","パース"],question:["質問","クエスチョン"],realize:["気づく・わかる","リアライズ"],receive:["受け取る","リシーヴ"],recognize:["（見て）だれだかわかる・認める","レコグナイズ"],recover:["回復する","リカヴァー"],refuse:["断る","リフューズ"],reliable:["信頼できる","リライアブル"],relieve:["安心させる（relieved＝ほっとした）","リリーヴ"],remain:["〜のままである・残る","リメイン"],remarkably:["めざましく・著しく","リマーカブリ"],repair:["修理する","リペア"],reserve:["予約する（a reserved seat で「予約席」）","リザーヴ"],restaurant:["レストラン","レストラン"],result:["結果","リザルト"],rid:["（get rid of〜で）〜を取り除く","リッド"],roadside:["道ばた","ロウドサイド"],roll:["転がる（roll up で「まくり上げる」）","ロウル"],roof:["屋根","ルーフ"],satisfy:["満足させる（satisfied＝満足した）","サティスファイ"],school:["学校","スクール"],seat:["座らせる（be seated で「座っている」）","シート"],seldom:["めったに〜ない","セルダム"],set:["（太陽が）沈む（set-set-set）","セット"],shock:["ショックを与える","ショック"],shocked:["ショックを受けた","ショックト"],shower:["シャワー","シャウアー"],sick:["病気の（sick in bed＝寝込んで）","スィック"],sight:["光景","サイト"],sign:["看板・標識","サイン"],silent:["黙っている・静かな","サイレント"],simple:["簡単な・単純な","シンプル"],sing:["歌う（sing-sang-sung）","シング"],sleeve:["袖","スリーヴ"],smoke:["煙／たばこを吸う","スモウク"],society:["社会","ソサイエティ"],sofa:["ソファー","ソウファ"],sound:["音","サウンド"],speak:["話す（speak-spoke-spoken）","スピーク"],spend:["（時間・お金を）使う（spend-spent-spent）","スペンド"],spider:["クモ","スパイダー"],steal:["盗む（steal-stole-stolen）","スティール"],straight:["まっすぐに","ストレイト"],strange:["奇妙な（strange to say で「奇妙なことに」）","ストレインジ"],straw:["わら","ストロー"],stream:["流れる・なびく","ストリーム"],strictly:["厳密に（strictly speaking で「厳密に言えば」）","ストリクトリ"],subway:["地下鉄","サブウェイ"],successful:["成功した","サクセスフル"],sure:["確信して（be sure of 〜ing）／きっと（be sure to〜）","シュア"],surprise:["驚かせる","サプライズ"],surprised:["驚いた","サプライズド"],surround:["囲む","サラウンド"],swim:["泳ぐ（swim-swam-swum）","スウィム"],talent:["才能","タレント"],taste:["味","テイスト"],tax:["税金","タックス"],tear:["涙","ティア"],terrible:["ひどい","テリブル"],textbook:["教科書","テクストブック"],theater:["劇場","シアター"],tired:["疲れた（be tired of 〜ingで「〜にうんざりしている」）","タイアード"],tomorrow:["明日","トゥマロウ"],topic:["話題","トピック"],touch:["触れる","タッチ"],treasure:["宝物・財宝","トレジャー"],trouble:["苦労・面倒（have trouble (in) 〜ing）","トラブル"],understand:["理解する","アンダースタンド"],unlock:["かぎを開ける","アンロック"],until:["〜まで（ずっと）","アンティル"],vacant:["空いている","ヴェイカント"],valuable:["貴重な・高価な","ヴァリュアブル"],view:["目的・見方（with a view to 〜ingで「〜するために」）","ヴュー"],visa:["ビザ（入国許可証）","ヴィーザ"],wait:["待つ","ウェイト"],warm:["暖かい","ウォーム"],wave:["（手を）振る","ウェイヴ"],wear:["身につけている（wear-wore-worn）","ウェア"],weather:["天気","ウェザー"],weekend:["週末","ウィーケンド"],weep:["泣く（weep-wept-wept）","ウィープ"],whether:["〜かどうか","ウェザー"],whistle:["口笛を吹く","ウィッスル"],widely:["広く","ワイドリ"],wildly:["激しく","ワイルドリ"],window:["窓","ウィンドウ"],wine:["ワイン","ワイン"],write:["書く（write-wrote-written）","ライト"],yesterday:["昨日","イェスタディ"],young:["若い","ヤング"]};
+const IRR={broken:"break",broke:"break",breaking:"break",fallen:"fall",fell:"fall",falling:"fall",sung:"sing",sang:"sing",swum:"swim",swam:"swim",wept:"weep",wore:"wear",worn:"wear",stolen:"steal",stole:"steal",brought:"bring",left:"leave",lain:"lie",laid:"lay",lying:"lie",heard:"hear",caught:"catch",spoke:"speak",spoken:"speak",written:"write",wrote:"write",built:"build",buried:"bury",burying:"bury",chatted:"chat",chatting:"chat",setting:"set",sets:"set",lost:"lose",losing:"lose",chose:"choose",moving:"move",praised:"praise",praising:"praise",realized:"realize",realizing:"realize",educated:"educate",educating:"educate",received:"receive",reserved:"reserve",reserving:"reserve",surrounded:"surround",surrounding:"surround",satisfied:"satisfy",satisfying:"satisfy",satisfactory:"satisfy",satisfaction:"satisfy",relieved:"relieve",relieving:"relieve",relief:"relieve",smoking:"smoke",compared:"compare",comparing:"compare",completed:"complete",connecting:"connect",containing:"contain",contained:"contain",including:"include",included:"include",judging:"judge",judged:"judge",managed:"manage",authorities:"authority",faculties:"faculty",passengers:"passenger",payments:"payment",insects:"insect",spiders:"spider",jewels:"jewel",sleeves:"sleeve",cheeks:"cheek",tears:"tear",cards:"card",costs:"cost",fans:"fan",objects:"object",bricks:"brick",beginners:"beginner",islands:"island",pockets:"pocket",boring:"bore",bored:"bore",bores:"bore",exciting:"excite",excited:"excite",excites:"excite",excitement:"excite",embarrassed:"embarrass",embarrassing:"embarrass",embarrasses:"embarrass",embarrassment:"embarrass",frightening:"frighten",disappointing:"disappoint",disappointment:"disappoint",amazing:"amaze",amazed:"amaze",amazes:"amaze",pleased:"please",pleasing:"please",pleasure:"please",drowning:"drown",barking:"bark",folded:"fold",folding:"fold",rolled:"roll",rolling:"roll",streaming:"stream",streamed:"stream",weeping:"weep",whistling:"whistle",whistled:"whistle",waving:"wave",waved:"wave",wearing:"wear",touching:"touch",touched:"touch",touches:"touch",parked:"park",parking:"park",repaired:"repair",refused:"refuse",recognize:"recognize",remained:"remain",remains:"remain",gathers:"gather",admired:"admire",admitted:"admit",admitting:"admit",cheated:"cheat",beaten:"beat",beating:"beat",crossing:"cross",crossed:"cross",closed:"close",closing:"close",invited:"invite",inviting:"invite",permitting:"permit",permitted:"permit",injured:"injure",injuring:"injure",shocking:"shock",locked:"lock",locking:"lock",unlocked:"unlock",considered:"consider",considering:"consider",interested:"interest",interesting:"interest",surprised:"surprise",surprising:"surprise",painted:"paint",painting:"paint",arrived:"arrive",arriving:"arrive",preparing:"prepare",prepared:"prepare",boiling:"boil",boiled:"boil",carried:"carry",carrying:"carry",spent:"spend",finished:"finish",finishing:"finish",crying:"cry",waiting:"wait",waited:"wait",calling:"call",called:"call",hearing:"hear"};
+const SRC={N:"",K:"",U:"",S:""};
+const R=[
+["関東学院大","N","This is in part due to the ( ) demand of society.",["growing","grow","grew","grown"],"pre","demand（要求）と grow（大きくなる）の関係は「要求が大きくなっている」という能動の関係なので、現在分詞 growing です。1語なので名詞の前に置きます。in part は「ある程度」、be due to〜 は「〜が原因だ」。","これは、ある程度は社会の要求が大きくなっているためです。"],
+["大阪学院大","N","A ship ( ) more than 500 passengers is missing.",["carrying","carry","carried","is carried"],"post","船が乗客を「乗せている」という能動の関係なので現在分詞 carrying。more than 500 passengers という語句がついて長いので、A ship の後ろに置かれています。文の動詞は is です。","500人を超える乗客を乗せた船が行方不明です。"],
+["愛知工大","N","The main languages ( ) in Canada are English and French.",["spoken","spoke","speaking","to speak"],"post","言語は「話される」側なので、受け身の意味の過去分詞 spoken。in Canada がついて長いので名詞の後ろに置きます。","カナダで話されている主要な言語は英語とフランス語です。"],
+["武庫川女子大","N","手に花を持っている男性に話しかけている女性は誰ですか。 Who is [ ] a flower in his hand?","O","post","「話しかけている女性」は the woman talking to〜。分詞の後ろに語句が続くときは名詞の後ろに置きます。the talking woman to〜 とはしません。「花を持っている男性」は a man with a flower。","手に花を持っている男性に話しかけている女性は誰ですか。",["the","woman","talking","to","a man","with"]],
+["関西外大","N","There was a parade ( ) by at the time.",["going","has gone","goes","will go"],"there","There be S doing で「Sが〜している」。A parade was going by. とほぼ同じ意味です。go by は「通り過ぎる」。","そのとき、パレードが通り過ぎていました。"],
+["日本大","N","There was a frightening sound ( ) in the distance.",["heard","hear","on hearing","hearing"],"there","There be S done で「Sが〜されている」。音は「聞かれる」側なので過去分詞 heard。A frightening sound was heard. とほぼ同じ意味です。","遠くの方で、ぎょっとするような音が聞こえました。"],
+["金城学院大","N","George looked ( ) when I asked him to sing.",["embarrassed","embarrasses","embarrassing","embarrassment"],"svc","look＋C で「Cのように見える」。embarrass は「（人を）困らせる」という意味。ジョージは「困らされた」側なので過去分詞 embarrassed（困った）を使います。","僕がジョージに歌うように頼んだとき、彼は困ったような顔を見せました。"],
+["日本大","N","The driver kept the engine ( ) while we waited.",["running","run","to run","ran"],"svoc","keep O C で「OをCのままにしておく」。エンジンが「動いている」という能動の関係なので現在分詞 running です。","私たちが待っている間、運転手はエンジンをかけたままにしていました。"],
+["早稲田大","N","I cannot keep my eyes ( ) to his terrible situation.",["closed","to close","close","closing"],"svoc","keep O C の形。目は「閉じられる」側なので過去分詞 closed。keep my eyes closed で「目を閉じたままにする（＝目をつぶる）」。","私は、彼のひどい状態に目をつぶっておくことができません。"],
+["桜美林大","N","I heard him ( ) a song in the bathroom.",["singing","having sung","to sing","to be singing"],"perc","hear O doing で「Oが〜しているのを聞く」。彼が「歌っている」という能動の関係なので現在分詞 singing。原形 sing も正解になりますが、to sing は使えません。","私は、彼が浴室で歌を歌っているのを聞きました。"],
+["法政大","N","I heard my name ( ) while I was sleeping.",["called","calling","calls","call"],"perc","hear O done で「Oが〜されるのを聞く」。名前は「呼ばれる」側なので過去分詞 called です。","寝ている間に私の名前が呼ばれるのが聞こえました。"],
+["センター試験","N","She was seen ( ) into the theater with her boyfriend.",["going","go","gone","went"],"perc","see O doing の受け身の形です。They saw her going into〜 → She was seen going into〜。現在分詞は受け身でもそのまま残ります。原形の go は受け身では to go になるので、go は使えません。","彼女は、ボーイフレンドと劇場に入っていくところを見られました。"],
+["大阪国際大","N","I could not make myself ( ) in English.",["understood","to understand","understand","understanding"],"have","make oneself understood で「自分の言うことを相手にわからせる（話が通じる）」。自分（の言うこと）は「理解される」側なので過去分詞です。","私は、英語で話を通じさせることができませんでした。"],
+["中央大","N","The noise in the street was such that I couldn't make myself ( ).",["heard","to hear","have heard","hearing"],"have","make oneself heard で「自分の声を相手に届かせる」。自分（の声）は「聞かれる」側なので過去分詞 heard です。","通りの騒音がひどかったので、私は自分の声を届かせることができませんでした。"],
+["清泉女子大","N","( ) from a big city, I don't mind the street noise so much.",["Coming","To come","I come","Came"],"pc","分詞構文の基本は現在分詞で始める形です。As I come from a big city の As I を消して Coming にします。「〜なので」という理由の意味です。","大都市出身なので、私は街の騒音をあまり気にしません。"],
+["常葉大","N","( ) what to say, I kept silent.",["Not knowing","Knowing","Knowing not","Known"],"pneg","分詞構文を否定するときは、not を分詞の直前に置いて Not knowing にします。Knowing not とはしません。","何を言っていいのかわからなかったので、私は黙ったままでいました。"],
+["慶應義塾大","N","( ) his work, Peter went home and took a long hot shower.",["Having finished","All finishing","Finished","Have finishing"],"pneg","仕事を終えたのは、帰宅するより前のこと。文の動詞より前のことを表すときは完了形の分詞 having done を使います。","仕事を終えて、ピーターは帰宅し、熱いシャワーをゆっくり浴びました。"],
+["津田塾大","N","( ) that night, we could not observe the moon.",["It having rained","Having rained","It was raining","Raining"],"abs","雨が降ったのは「天気の it」で、文の主語 we とは別です。主語がちがうときは、分詞の前に主語を残します（独立分詞構文）。It was raining だと接続詞がないので文が2つつながってしまいます。","その夜は雨が降っていたので、私たちは月を観測できませんでした。"],
+["大東文化大","N","( ) in easy Japanese, this textbook is good for school children.",["Written","Wrote","Writing","To write"],"ppass","テキストは「書かれる」側なので受け身。Being written の Being は省略できるので、過去分詞 Written で始めます。","やさしい日本語で書かれているので、このテキストは児童にちょうどよいです。"],
+["札幌学院大","N","All things ( ), she is still in the wrong.",["considered","considering","were considered","being considering"],"abs","all things と consider（考える）の関係は「すべてのことが考えられる」という受け身。all things (being) considered は「あらゆることを考えてみると」という決まった言い方です。","あらゆることを考えてみても、彼女はやはり間違っています。"],
+["明治学院大（発展）","N","Standing as it ( ) on a hill, the restaurant commands a fine view.",["does","could","has","was"],"pc","分詞構文を強めるとき、分詞の直後に as S do を置くことがあります。「このとおり〜しているので」という意味。主語は the restaurant なので it、動詞 stands の代わりに does を使います。","このとおり丘の上に立っているので、そのレストランは眺めがすばらしいです。"],
+["駒澤大","N","Generally ( ), a dog is called man's best friend.",["speaking","to speak","spoken","speak"],"idiom","generally speaking で「一般的に言えば」。決まった言い方（慣用的な分詞構文）なので、そのまま覚えましょう。","一般的に言って、犬は人間の最良の友と呼ばれています。"],
+["センター試験","N","He lay on the sofa with his ( ) and soon fell asleep.",["arms folded","arms folding","fold arms","folding arms"],"with","with A done で「Aを〜された状態で」。腕は「組まれる」側なので過去分詞 folded。with his arms folded で「腕を組んで」。","彼は腕を組んでソファーに横になり、すぐに眠ってしまいました。"],
+["梅花女子大","N","あなたがそこに立っていては、私は歌が歌えない。 I [ ] there.","O","with","with A doing で「Aが〜している状態で」。あなたが「立っている」という能動の関係なので with you standing です。","あなたがそこに立っていては、私は歌が歌えません。",["can't","sing","a song","with","you","standing"]],
+["亜細亜大","S","The company is faced with ( ) costs of production.",["growing","grow","to grow","grown"],"pre","costs（コスト）と grow（増える）の関係は「コストが増えている」という能動なので現在分詞 growing。1語なので名詞の前に置きます。","その会社は増大する生産コストに直面しています。"],
+["清泉女子大","S","The carpenter repaired the ( ) chair.",["broken","break","breaking","breakable"],"pre","いすは「壊される」側なので、受け身の意味の過去分詞 broken。a broken chair で「壊れたいす」。","大工は壊れたいすを修理しました。"],
+["東海大","S","That man ( ) across the street is my neighbor.",["walking","walk","to walk","is walking"],"post","男性が「歩いている」という能動の関係なので現在分詞 walking。across the street がついて長いので名詞の後ろに置きます。文の動詞は is なので、is walking は入りません。","通りを横切っているあの人は私の隣人です。"],
+["センター試験","S","Children ( ) by bilingual parents may naturally learn two languages.",["brought up","bringing up","have brought up","were brought up"],"post","子どもは「育てられる」側なので過去分詞 brought up。by〜 がついて長いので名詞の後ろに置きます。bring up は「育てる」。","バイリンガルの両親に育てられた子どもは、自然に2つの言語を身につけるかもしれません。"],
+["関西大（4択に改題）","S","He remained ( ) on the bed.",["lying","lain","laid","lie"],"svc","元は（lie）を適切な形にする問題。remain＋C で「Cのままである」。彼が「横たわっている」という能動の関係なので、lie（横たわる）の現在分詞 lying です。","彼はベッドにずっと横たわっていました。"],
+["西南学院大","S","She sat ( ) her children.",["surrounded by","surround","surrounding","to surround"],"svc","sit＋分詞で「〜の状態で座る」。彼女は子どもたちに「囲まれている」という受け身の関係なので、過去分詞 surrounded by です。","彼女は自分の子どもたちに囲まれて座っていました。"],
+["群馬大","S","There was a young girl ( ) alone on the road.",["walking","was walking","to walk","walked"],"there","There be S doing で「Sが〜している」。A young girl was walking alone. と同じ意味です。","若い女の子が一人で道路を歩いていました。"],
+["上智大","S","Whether there is enough food ( ) I am not sure at this moment.",["left","leaving","last","remained"],"there","There be S done で「Sが〜されている」。食べ物は「残される」側なので過去分詞 left。remain（残る）は自動詞なので過去分詞 remained にはできません。","十分な食べ物が残っているかどうか、今は確信が持てません。"],
+["明星大（4択に改題）","S","When we looked out of the window, we saw a car pull up at the gate. = ( ) out of the window, we saw a car pull up at the gate.",["Looking","Looked","To look","Having been looked"],"pc","元は書きかえ問題。分詞構文の作り方：①接続詞 When を消す ②主語 we が後ろの文と同じなので消す ③時制も同じなので現在分詞 Looking にする。","窓の外を見ると、車が門のところに止まるのが見えました。"],
+["獨協大","S","Ann, ( ) a noise, went downstairs.",["hearing","heard","to hear","to have heard"],"pc","分詞構文は文の途中（主語のすぐ後）にも置けます。アンが「聞いた」という能動なので hearing。heard だと動詞が2つ並んでしまいます。","アンは物音を聞いて、階下へ降りて行きました。"],
+["東亜大（4択に改題）","S","He took his coat off and set to work. = ( ) his coat off, he set to work.",["Taking","Took","Taken","To take"],"pc","元は書きかえ問題。「〜して、そして…する」という動作の連続を分詞構文で表します。and を消して Taking にします。set to work は「仕事に取りかかる」。","彼はコートを脱いで、仕事に取りかかりました。"],
+["南山大","S","( ) his money, John was not able to pay for lunch.",["Having lost","Have lost","He lost","Lost"],"pneg","お金をなくしたのは、昼食代を払えなかったときより前のこと。前のことは完了形の分詞 Having lost で表します。","お金をなくしてしまったので、ジョンは昼食代を支払えませんでした。"],
+["東海大","S","As I did not know what to say, I remained silent. ＝ ( ) what to say, I remained silent.",["Not knowing","Knowing nothing","Not known","Any knowing"],"pneg","As I did not know を分詞構文にすると Not knowing。not は分詞の直前に置きます。Knowing nothing では「何も知らない」と意味が変わります。","何と言ったらよいのかわからなかったので、私は黙っていました。"],
+["札幌学院大","S","( ) from the front, the building looks like an old Japanese castle.",["Seen","To see","Seeing","Saw"],"ppass","建物は「見られる」側なので受け身。Being seen の Being を省略して Seen で始めます。日本語の「見ると」につられて Seeing にしないようにしましょう。","正面から見ると、その建物は古い日本の城のように見えます。"],
+["愛知学院大（4択に改題）","S","彼の絵と比較すると、あなたの絵はより色彩豊かです。 ( ) to his picture, your picture is more colorful.",["Compared","Comparing","To compare","Having compared"],"ppass","元は書き込み問題。あなたの絵は「比べられる」側なので過去分詞 Compared。compared with［to］A は「Aと比べると」という決まった言い方です。","彼の絵と比較すると、あなたの絵はより色彩豊かです。"],
+["玉川大","S","( ) a rainy day, we had to postpone our departure until the next day.",["It being","Being","Having been","It was"],"abs","雨の日だったのは天気の it で、文の主語 we とは別。主語を残して It being にします（独立分詞構文）。Being だけだと「私たちが雨の日だった」になってしまいます。","雨降りの日だったので、私たちは次の日まで出発を延ばさなければなりませんでした。"],
+["明治薬科大（4択に改題）","S","天気が良ければテニスをするつもりです。 Weather ( ), we will play tennis.",["permitting","permitted","permits","to permit"],"abs","元は書き込み問題。weather permitting で「天気が許せば（＝天気がよければ）」。主語 weather を残した独立分詞構文の決まった言い方です。","天気が良ければテニスをするつもりです。"],
+["関西学院大","S","All things ( ), there is no doubt about it.",["considered","considering","consideration","consider"],"abs","all things と consider の関係は「すべてのことが考えられる」という受け身。All things considered で「あらゆることを考えてみると」。","あらゆることを考えてみると、それに間違いありません。"],
+["東洋大（発展）","S","地下鉄には空席がなかったので、私はずっと立ちっぱなしだった。 There [ ] standing.","O","abs","There is〜 の文を分詞構文にすると、There を残して There being〜 になります。As there were no vacant seats → There being no vacant seats。keep on 〜ing は「〜し続ける」。","地下鉄には空席がなかったので、私はずっと立ちっぱなしでした。",["being","no","vacant seats","on","the subway,","I","kept on"]],
+["福山大（4択に改題）","S","To be frank with you, I don't want to join the party. ＝ ( ) speaking, I don't want to join the party.",["Frankly","Frank","Franking","Franker"],"idiom","元は書きかえ問題。to be frank with you（率直に言うと）＝ frankly speaking。決まった言い方です。","率直に言うと、私はそのパーティーに参加したくありません。"],
+["九州国際大","S","( ) from her appearance, I thought her a cabin attendant.",["Judging","Considering","Looking","Judged"],"idiom","judging from〜 で「〜から判断すると」。決まった言い方です。","身なりから判断して、私は彼女を客室乗務員だと思いました。"],
+["立教大（発展）","S","( ) the fact that I was tired, I managed to play the piano pretty well.",["Given","Considered","Providing","Thinking"],"idiom","given〜 で「〜を考慮に入れると」（＝considering）。Considering なら正解ですが Considered は×。Providing は「もし〜ならば」です。manage to〜 は「なんとか〜する」。","疲れていたことを考えれば、私はなんとかかなり上手にピアノを弾きました。"],
+["玉川大","S","She stood there, with tears ( ) down her cheeks.",["running","run","ran","were running"],"with","with A doing で「Aが〜している状態で」。涙が「流れている」という能動の関係なので現在分詞 running です。","ほおに涙を流しながら、彼女はそこに立っていました。"],
+["近畿大","U","A ( ) stone gathers no moss.",["rolling","roll","rolled","is rolled"],"pre","石が「転がっている」という能動の関係なので現在分詞 rolling。1語なので名詞の前に置きます。有名なことわざです。","転がる石にはコケが生えない。（ことわざ）"],
+["つくば国際大","U","We found a ( ) car on the roadside.",["broken","breaking","broke","break"],"pre","車は「壊される」側なので過去分詞 broken。a broken car で「壊れた車」。","私たちは道ばたに壊れた車を見つけました。"],
+["流通経済大","U","ドアのそばに立っている人は有名な歌手です。 [ ] a famous singer.","O","post","「ドアのそばに立っている人」は The man standing by the door。分詞に by the door がついて長いので、名詞の後ろに置きます。文の動詞は is。","ドアのそばに立っている人は有名な歌手です。",["The man","standing","by","the door","is"]],
+["センター試験","U","The ( ) to the students were very difficult.",["tests given","given tests","giving tests","tests giving"],"post","試験は「与えられる」側なので過去分詞 given。to the students がついて長いので tests の後ろに置きます。","生徒たちに与えられた試験はとても難しかったです。"],
+["千葉商科大","U","The treasure remains ( ) somewhere in the island.",["buried","bury","burying","to bury"],"svc","remain＋C で「Cのままである」。財宝は「埋められる」側なので過去分詞 buried です。","財宝はその島のどこかにまだ埋もれたままです。"],
+["慶応大","U","( ) from the plane, the islands were very pretty.",["Seen","Seeing","To see","Having seen"],"ppass","島々は「見られる」側なので受け身の過去分詞 Seen。When they were seen from the plane の意味です。","飛行機から見ると、島々はとても美しかったです。"],
+["関西学院大","U","( ) with Simon, Kate is much more reliable.",["Compared","By comparing","Comparing","Having compared"],"ppass","ケイトは「比べられる」側なので過去分詞 Compared。compared with A（Aと比べると）は入試によく出ます。","サイモンと比べると、ケイトはずっと信頼できます。"],
+["関西大（4択に改題）","U","After he had done his work, he took a bath. ＝ ( ) done his work, he took a bath.",["Having","Being","Have","Had"],"pneg","元は書きかえ問題。仕事を終えたのは、風呂に入るより前のこと。前のことは完了形の分詞 having＋過去分詞で表すので Having です。","仕事を終えたあと、彼は風呂に入りました。"],
+["浜松大（4択に改題）","U","彼に以前だまされたので、彼の申し出を断った。 ( ) cheated by him before, I refused his offer.",["Having been","Being had","Having","Been having"],"pneg","元は書き込み問題。だまされたのは断るより前で、しかも受け身。完了＋受け身で Having been cheated になります。","彼に以前だまされたので、私は彼の申し出を断りました。"],
+["中京大","U","( ) a fine day yesterday, I took my son fishing.",["It being","Being","Having been","It was"],"abs","天気がよかったのは天気の it で、主語 I とは別。主語を残して It being にします（独立分詞構文）。","昨日は天気がよかったので、私は息子を釣りに連れて行きました。"],
+["中央大","U","All things ( ), he is a fairly good student.",["considered","considering","having considered","being considering"],"abs","All things considered で「すべてのことを考慮に入れると」。all things は「考えられる」側なので過去分詞です。","すべてのことを考慮に入れると、彼はかなりよい生徒です。"],
+["立命館大","U","( ) no bus service, I had to walk home.",["There being","It having been","Being","It being"],"abs","As there was no bus service を分詞構文にすると、There を残して There being になります。","バスの便がなかったので、私は歩いて家に帰らなければなりませんでした。"],
+["青山学院大（発展）","U","( ) control herself, she burst into tears at the news.",["Unable to","Being unable","In unabling","Unabling to"],"ppass","Being unable to〜 の Being が省略された形です。unable は形容詞なので unabling という形はありません。Being unable も後ろに to があれば正解です。","自分を抑えることができずに、彼女はその知らせを聞いてわっと泣き出しました。"],
+["高崎経済大","U","This monument, ( ) in 1500s, is the oldest in this area.",["made","being made","having made","been made"],"ppass","記念碑は「作られる」側で、作られたのは1500年代。having been made の having been は省略できるので made になります。having made は受け身ではないので×。","この記念碑は1500年代に建てられたもので、この近辺で一番古いです。"],
+["日本大（発展）","U","Though ( ) no Spanish, she was able to communicate with the other students.",["understanding","understand","understood","being understood"],"pc","意味をはっきりさせるため、分詞構文の前に接続詞 Though を置くことがあります。Though she understood → Though understanding。","スペイン語はわからなかったが、彼女は他の学生たちと意思を通わせることができました。"],
+["東京電機大","U","( ) his age, the President looks pretty young.",["Considering","Consider","Considered","Having considered"],"idiom","considering A で「Aを考えると、Aのわりには」。前置詞のように使う決まった言い方です。","年齢のわりには、大統領はかなり若く見えます。"],
+["早稲田大","U","君に見ていられたら読書に集中できないよ。 I can't concentrate on [ ].","O","with","concentrate on my reading（自分の読書に集中する）の後に、with you watching me（君が私を見ている状態で）を続けます。","君に見られていたら読書に集中できないよ。",["my reading","with","you","watching","me"]],
+["関西学院大","U","He listened to the music with ( ).",["his eyes closed","closing his eyes","his eyes closing","his close eye"],"with","with A done で「Aを〜された状態で」。目は「閉じられる」側なので過去分詞 closed。with his eyes closed で「目を閉じて」。","彼は目を閉じて音楽を聞きました。"],
+["中央大","U","口にものを入れたまましゃべるなと母はしばしば私に言った。 Mother often told me not to [ ].","O","with","with A＋形容詞 の形もあります。with my mouth full で「口がいっぱいの状態で」。","口にものを入れたまましゃべるなと母はしばしば私に言いました。",["talk","with","my","mouth","full"]],
+["東邦大","U","彼女は片手で口を覆いながら話をしていた。 She was talking [ ].","O","with","with A＋前置詞句 の形。with a hand over her mouth で「片手を口の上に置いた状態で」。","彼女は片手で口を覆いながら話をしていました。",["with","a hand","over","her","mouth"]],
+["城西大（4択に改題）","K","We ( ) cards when our friends called.",["were playing","have played","are played","was played"],"base","進行形 be＋doing の doing は現在分詞です。「〜している」という意味を表すのは現在分詞の部分。友達が訪ねてきた過去のある時点なので were playing。","友達が訪ねてきた時、私たちはトランプをしていました。"],
+["近畿大","K","ピアノを弾いている少年は私の息子です。 The boy [ ] my son.","O","post","「ピアノを弾いている少年」は The boy playing the piano。分詞に語句がつくと名詞の後ろに置きます。文の動詞は is。","ピアノを弾いている少年は私の息子です。",["playing","the","piano","is"]],
+["徳島文理大（4択に改題）","K","The castle was ( ) more than three hundred years ago.",["built","build","building","builds"],"base","受動態 be＋過去分詞 の過去分詞は「〜される」という受け身の意味を持っています。城は「建てられた」ので built。","その城は300年以上前に建てられました。"],
+["東京工科大（4択に改題）","K","All the ( ) friends came to our party.",["invited","inviting","invite","invites"],"pre","友人たちは「招待された」側なので過去分詞 invited。1語なので名詞の前に置きます。","招待された友人たちはみな、私たちのパーティーに来ました。"],
+["獨協大（4択に改題）","K","Some of the people ( ) to the ceremony couldn't come.",["invited","were invited","inviting","invite"],"post","人々は「招待された」側なので過去分詞 invited。to the ceremony がついて長いので後ろから修飾します。文の動詞は couldn't come なので were invited は入りません。","その式に招待された人々のうち何人かは来ることができませんでした。"],
+["センター試験（4択に改題）","K","No topic is ( ) if you are not interested.",["interesting","interested","interest","to interest"],"emo","interest は「興味を持たせる」。話題は人に興味を持たせる側なので interesting（おもしろい）。人が「興味を持たされた」ときは interested です。","興味がなければ、どんな話題もおもしろくありません。"],
+["浜松大（4択に改題）","K","This is a very ( ) story.",["exciting","excited","excite","excitement"],"emo","excite は「わくわくさせる」。物語は人をわくわくさせる側なので exciting です。","これはとてもわくわくする話です。"],
+["南山大（4択に改題）","K","When she offered to take me to Rio de Janeiro, I was really ( ).",["excited","exciting","excite","to excite"],"emo","私は「わくわくさせられた」側なので excited（わくわくした）。人の気持ちは過去分詞で表すことが多いです。","彼女がリオデジャネイロに連れて行ってくれると言ったとき、私は本当にわくわくしました。"],
+["足利工大（4択に改題）","K","This wine is ( ) to the taste.",["pleasing","pleased","please","pleasure"],"emo","please は「喜ばせる」。ワインは人を喜ばせる側なので pleasing（心地よい・おいしい）です。","このワインは味がよいです。"],
+["東京成徳大（4択に改題）","K","The children were ( ) when they got a present.",["pleased","pleasing","please","pleasure"],"emo","子どもたちは「喜ばされた」側なので pleased（喜んだ）です。","子どもたちはプレゼントをもらって喜びました。"],
+["上智短大（4択に改題）","K","The children walked away ( ).",["whistling","whistled","to whistle","whistle"],"svc","S＋V＋doing で「〜しながら…する」。子どもたちが「口笛を吹いている」という能動の関係なので whistling です。","子どもたちは口笛を吹きながら歩き去りました。"],
+["センター試験（4択に改題）","K","( ) that he had a talent for languages, he decided to train as an interpreter.",["Realizing","Being realized","Realized","To realizing"],"pc","彼が「気づいた」という能動の関係なので現在分詞 Realizing。Being realized だと「彼が気づかれた」になってしまいます。","語学の才能があると気づいて、彼は通訳になる訓練をすることに決めました。"],
+["浜松大（4択に改題）","K","( ) straight along this street, you'll get to the park.",["Going","Gone","Went","Being gone"],"pc","「この通りをまっすぐ行けば」という条件の意味の分詞構文。あなたが「行く」という能動なので Going です。","この通りをまっすぐ行けば、公園に着きます。"],
+["松山大（4択に改題）","K","Even ( ), I still cannot get rid of my doubt.",["admitting what he says","admitted what he is saying","admitted what he says","to admit what he says"],"pc","「たとえ〜だとしても」という譲歩の意味の分詞構文。私が「認める」という能動なので admitting。get rid of〜 は「〜を取り除く」。","たとえ彼の言うことを認めるとしても、私はまだ疑いを捨てられません。"],
+["四天王寺国際仏教大","K","私の乗る列車は7時に出て11時にロンドンに着く。 My train [ ] at eleven.","O","pc","「〜して、そして…する」の分詞構文。starts at seven の後に、arriving in London（そしてロンドンに着く）を続けます。","私の乗る列車は7時に出て11時にロンドンに着きます。",["starts","at seven,","arriving","in London"]],
+["拓殖大","K","ビザが取れなかったので、彼女は出発を延期した。 [ ] departure.","O","ppass","Being unable to〜 の Being が省略され、形容詞 Unable で始まる分詞構文です。put off は「延期する」。","ビザが取れなかったので、彼女は出発を延期しました。",["Unable to","get","a visa,","she","put off"]],
+["日本女子大（4択に改題）","K","( ) how to write a paper, John sought advice from his teacher.",["Not knowing","Not known","Unknown","Knowing not"],"pneg","否定の分詞構文は Not＋doing。ジョンが「知らなかった」という能動なので Not knowing です。","論文の書き方がわからなかったので、ジョンは先生に助言を求めました。"],
+["近畿大（4択に改題）","K","( ) in the left leg, he could not walk.",["Injured","Injuring","Injure","To injure"],"ppass","injure は「けがをさせる」。彼は「けがをさせられた」側なので過去分詞 Injured で始めます。","左脚をけがしていたので、彼は歩けませんでした。"],
+["成城大（4択に改題）","K","( ) from a distance, the rock looks like a human face.",["Seen","Seeing","Saw","To see"],"ppass","主語の the rock（岩）は「見られる」側なので Seen。日本語の「見ると」につられて Seeing にしないようにしましょう。","遠くから見ると、その岩は人の顔のように見えます。"],
+["聖学院大（4択に改題）","K","( ), the simplest explanation is the best.",["Other things being equal","Being other things equal","Other things equal being","Other things were equal"],"abs","分詞構文の意味上の主語は、分詞の直前に置きます。other things（ほかの条件）を being の前に置いて Other things being equal。","ほかの条件が同じなら、いちばん単純な説明が最善です。"],
+["北里大（4択に改題）","K","( ) a hotel, we looked for a place to have dinner.",["Having found","Being found","Found","Having been found"],"pneg","ホテルを見つけたのは、夕食の場所を探すより前。前のことで、私たちが「見つけた」能動なので Having found です。","ホテルを見つけたので、私たちは夕食をとる場所を探しました。"],
+["帝京大","K","彼女は、本をひざにのせて座っていた。 She [ ].","O","with","sat の後に with A＋前置詞句 を続けます。with a book in her lap で「本をひざにのせた状態で」。","彼女は、本をひざにのせて座っていました。",["sat","with","a book","in","her lap"]],
+["文教大","K","彼女はフランス語を話すのに何の苦労もなかった。 She [ ].","O","expr","have difficulty (in) 〜ing で「〜するのに苦労する」。no を入れて had no difficulty in speaking French。","彼女はフランス語を話すのに何の苦労もありませんでした。",["had","no","difficulty","in","speaking","French"]],
+["浜松大","K","母は夕食のしたくで忙しい。 My mother [ ].","O","expr","be busy 〜ing で「〜するのに忙しい」。prepare for dinner（夕食のしたくをする）を 〜ing にします。","母は夕食のしたくで忙しいです。",["is","busy","preparing","for","dinner"]],
+["東京電機大（4択に改題）","K","Strictly ( ), spiders are not insects.",["speaking","spoken","speak","to speak"],"idiom","strictly speaking で「厳密に言えば」。決まった言い方です。","厳密に言えば、クモは昆虫ではありません。"],
+["関東学院大","K","I looked for the box ( ) a lot of jewels.",["containing","contained","being contained","contains"],"post","箱が宝石を「含んでいる」という能動の関係なので現在分詞 containing。a lot of jewels がついて長いので後ろから修飾します。","私はたくさんの宝石が入った箱を探しました。"],
+["帝京大","K","なんて退屈な話だろう。彼らはみんな、うんざりしているよ。 What a ( ) story! They are all ( ).",["boring - bored","bored - boring","boring - boring","bored - bored"],"emo","bore は「退屈させる」。話は人を退屈させる側なので boring、人は退屈させられた側なので bored です。","なんて退屈な話だろう。彼らはみんな、うんざりしているよ。"],
+["福岡大","K","Keep your eyes ( ) till I say OK.",["closed","close","closing","to close"],"svoc","keep O C で「OをCのままにしておく」。目は「閉じられる」側なので過去分詞 closed です。","私がいいと言うまで目を閉じていなさい。"],
+["関西学院大","K","Tom's test result was ( ).",["disappointing","disappointed","to disappoint","disappoint"],"emo","disappoint は「がっかりさせる」。テストの結果は人をがっかりさせる側なので disappointing です。","トムのテストの結果はがっかりするものでした。"],
+["跡見学園女子大短大部","K","Our teacher, ( ) the bell, kept on speaking.",["not having heard","not to have heard","hearing not","not heard"],"pneg","「ベルが（その前に）聞こえていなかったので」。前のことの否定は not having done。not は分詞の前に置きます。","先生はベルが聞こえていなかったので、話し続けました。"],
+["金沢工大","K","( ) poor, she could not afford to buy a car.",["Being","Because","Was","Been"],"pc","As she was poor を分詞構文にすると Being poor。Because なら主語と動詞が必要です。can afford to〜 は「〜する余裕がある」。","貧しかったので、彼女は車を買う余裕がありませんでした。"],
+["小樽商大","K","Never ( ) him before, I didn't recognize him.",["having seen","seeing","seen","having to see"],"pneg","会ったことがなかったのは、気づかなかったときより前。前のことは having seen、否定の never はその前に置きます。","以前に彼に会ったことが一度もなかったので、私は彼だとわかりませんでした。"],
+["関西学院大","K","He returned home ( ) with my explanation.",["satisfied","satisfying","satisfactory","satisfaction"],"svc","S＋V＋分詞 で「〜の状態で…する」。彼は「満足させられた」側なので satisfied。be satisfied with〜 は「〜に満足する」。","彼は私の説明に満足して帰宅しました。"],
+["大阪電通大","K","彼は英国で教育を受けたので、英語が堪能です。 ( ) in England, he has a good command of English.",["Educated","Be educated","Educating","To educate"],"ppass","彼は「教育される」側なので受け身。Being educated の Being を省略して Educated で始めます。","彼は英国で教育を受けたので、英語が堪能です。"],
+["青山学院大","K","( ) efficiently, one liter of gasoline will move this car at least 20 kilometers.",["Used","Having used","Having been used","Using"],"ppass","If it is used efficiently を分詞構文にします。ガソリンは「使われる」側なので Used。","効率よく使えば、1リットルのガソリンでこの車は少なくとも20キロ走ります。"],
+["京都産業大","K","( ) being nothing more to do, we continued chatting.",["There","It","Our","With"],"abs","As there was nothing more to do の分詞構文。There を残して There being にします。","もうすることがなかったので、私たちはおしゃべりを続けました。"],
+["日本女子大","K","All things ( ), we can say Mary is an excellent nurse.",["considered","considering","consider","to consider"],"abs","All things considered で「すべてを考えると」。all things は「考えられる」側なので過去分詞です。","すべてを考えると、メアリーは優秀な看護師だと言えます。"],
+["高岡法科大","K","Generally ( ), the university faculties are ignorant of the world.",["speaking","speak","spoke","spoken"],"idiom","generally speaking で「一般的に言えば」。決まった言い方です。","一般的に言えば、大学の教授陣は世間を知りません。"],
+["創価大","K","( ) everything into consideration, the event was remarkably successful.",["Taking","Bringing","Having","Took"],"idiom","taking A into consideration で「Aを考慮に入れると」。take A into consideration という熟語から来ています。","すべてを考慮に入れると、その行事はめざましい成功でした。"],
+["南山大","K","A number of valuable art objects, ( ) a painting by Van Gogh, were lost in the fire.",["including","adding","also","as well"],"idiom","including〜 で「〜を含めて」。分詞から前置詞になった語です。","ゴッホの絵を含む多くの貴重な美術品が、その火事で失われました。"],
+["東京電機大","K","I've had a letter from the tax authorities ( ) my tax payments.",["concerning","concerns","concerned","concern"],"idiom","concerning〜 で「〜に関して」（＝about）。分詞から前置詞になった語です。","税務署から私の納税に関する手紙が届きました。"],
+["神奈川工科大","K","両方の島を結ぶ橋が完成した。 [ ].","O","post","「両方の島を結ぶ橋」は the bridge connecting both islands。文の動詞は has been completed（完成した）です。","両方の島を結ぶ橋が完成しました。",["The bridge","connecting","both","islands","has","been","completed"]],
+["立正大","K","私たちにはチケットを買う充分なお金が残っていません。 We don't [ ] the tickets.","O","svoc","have O left で「Oが残っている」。お金は「残される」側なので過去分詞 left。後ろに to buy（買うための）を続けます。","私たちにはチケットを買う充分なお金が残っていません。",["have","enough","money","left","to","buy"]],
+["帝京大","K","彼女は目を閉じて音楽に聴き入っていた。 She was [ ].","O","with","was listening to music の後に with her eyes closed（目を閉じた状態で）を続けます。","彼女は目を閉じて音楽に聴き入っていました。",["listening","to","music","with","her","eyes","closed"]],
+["四天王寺国際仏教大","K","彼の家を見つけるのに少し手間取った。 We [ ] house.","O","expr","have difficulty (in) 〜ing で「〜するのに苦労する」。a little を入れて had a little difficulty finding。","彼の家を見つけるのに少し手間取りました。",["had","a little","difficulty","finding","his"]],
+["拓殖大","K","そんなにテレビを見ていてはだめだよ。 You shouldn't [ ] TV.","O","expr","spend 時間 (in) 〜ing で「〜して時間を過ごす」。so much time で「そんなに多くの時間」。","そんなにテレビを見ていてはだめだよ。",["spend","so","much","time","watching"]]
+];
+const O=[
+["They ( ) soccer when it began to rain.",["were playing","have played","are played","play"],"base","雨が降り始めたときに「〜していた」ので過去進行形。were＋現在分詞 playing です。","雨が降り始めたとき、彼らはサッカーをしていました。"],
+["This bridge was ( ) ten years ago.",["built","building","build","builds"],"base","橋は「建てられた」ので受動態 was＋過去分詞 built です。","この橋は10年前に建てられました。"],
+["English is ( ) in many countries.",["spoken","speaking","spoke","speak"],"base","英語は「話される」側なので受動態 is＋過去分詞 spoken です。","英語は多くの国で話されています。"],
+["The baby is ( ) in the bed.",["sleeping","slept","sleep","sleeps"],"base","赤ちゃんが「眠っている」ので進行形 is＋現在分詞 sleeping です。","赤ちゃんはベッドで眠っています。"],
+["Have you ever ( ) a letter in English?",["written","writing","wrote","write"],"base","完了形 have＋過去分詞。write の過去分詞は written です。","英語で手紙を書いたことはありますか。"],
+["Be careful of the ( ) water.",["boiling","boiled","boil","boils"],"pre","水が「沸騰している」ので現在分詞 boiling です。boiling water で「熱湯」。","熱湯に気をつけて。"],
+["I picked up the ( ) leaves in the park.",["fallen","falling","fall","fell"],"pre","「落ちてしまった葉（落ち葉）」は自動詞 fall の過去分詞 fallen を使います。","私は公園で落ち葉を拾いました。"],
+["This is a ( ) seat.",["reserved","reserving","reserve","reserves"],"pre","席は「予約される」側なので過去分詞 reserved です。","これは予約席です。"],
+["Look at the ( ) sun.",["setting","set","sets","to set"],"pre","太陽が「沈みつつある」ので現在分詞 setting。the setting sun で「夕日」です。","夕日を見てごらん。"],
+["I can't find my ( ) key.",["lost","losing","lose","loses"],"pre","かぎは「なくされた」側なので過去分詞 lost。my lost key で「なくしたかぎ」です。","なくしたかぎが見つかりません。"],
+["She bought a ( ) car.",["used","using","use","uses"],"pre","車は「使われた」側なので過去分詞 used。a used car で「中古車」です。","彼女は中古車を買いました。"],
+["The boy ( ) under the tree is my brother.",["sitting","sat","sits","is sitting"],"post","少年が「座っている」ので現在分詞 sitting。under the tree がついて長いので後ろに置きます。文の動詞は is です。","木の下に座っている少年は私の弟です。"],
+["This is a picture ( ) by my grandfather.",["painted","painting","paints","to paint"],"post","絵は「描かれた」側なので過去分詞 painted です。","これは祖父が描いた絵です。"],
+["The woman ( ) a red hat is our teacher.",["wearing","worn","wears","wore"],"post","女性が帽子を「かぶっている」ので現在分詞 wearing です。","赤い帽子をかぶっている女性は私たちの先生です。"],
+["Cars ( ) in Japan are popular around the world.",["made","making","make","are made"],"post","車は「作られた」側なので過去分詞 made。文の動詞は are なので are made は入りません。","日本で作られた車は世界中で人気があります。"],
+["Do you know the man ( ) to Ms. Brown?",["talking","talked","talks","is talking"],"post","男性が「話している」ので現在分詞 talking です。","ブラウン先生と話している男性を知っていますか。"],
+["I received a letter ( ) in French.",["written","writing","wrote","writes"],"post","手紙は「書かれた」側なので過去分詞 written です。","私はフランス語で書かれた手紙を受け取りました。"],
+["There are many students ( ) to study abroad.",["wanting","wanted","want","wants"],"post","学生が「〜したがっている」ので現在分詞 wanting です。","留学したがっている学生がたくさんいます。"],
+["The game was very ( ).",["exciting","excited","excite","excites"],"emo","試合は人をわくわくさせる側なので exciting です。","その試合はとてもわくわくしました。"],
+["We were ( ) at the news.",["surprised","surprising","surprise","to surprise"],"emo","私たちは「驚かされた」側なので surprised です。","私たちはその知らせに驚きました。"],
+["Are you ( ) in Japanese history?",["interested","interesting","interest","to interest"],"emo","あなたが「興味を持たされている」側なので interested です。be interested in〜 で「〜に興味がある」。","あなたは日本の歴史に興味がありますか。"],
+["His speech was so ( ) that many people fell asleep.",["boring","bored","bore","bores"],"emo","スピーチは人を退屈させる側なので boring です。","彼のスピーチはとても退屈だったので、多くの人が寝てしまいました。"],
+["I was ( ) with the result.",["disappointed","disappointing","disappoint","disappointment"],"emo","私は「がっかりさせられた」側なので disappointed です。","私はその結果にがっかりしました。"],
+["That was an ( ) experience for me.",["amazing","amazed","amaze","amazes"],"emo","経験は人を驚かせる側なので amazing（すばらしい・驚くべき）です。","それは私にとってすばらしい経験でした。"],
+["The ( ) fans ran onto the field.",["excited","exciting","excite","excites"],"emo","ファンは「興奮させられた」側なので excited です。","興奮したファンがグラウンドに駆け込みました。"],
+["The door remained ( ) all day.",["locked","locking","lock","to lock"],"svc","ドアは「かぎをかけられた」側なので過去分詞 locked です。","ドアは一日中かぎがかかったままでした。"],
+["She kept ( ) for an hour.",["talking","talked","talk","to talk"],"svc","keep 〜ing で「〜し続ける」。","彼女は1時間しゃべり続けました。"],
+["He stood there ( ) out the window.",["looking","looked","look","to looking"],"svc","stand＋現在分詞で「〜しながら立っている」です。","彼は窓の外を眺めながらそこに立っていました。"],
+["I felt ( ) to hear the news.",["relieved","relieving","relieve","relief"],"svc","私は「安心させられた」側なので過去分詞 relieved です。","その知らせを聞いて私は安心しました。"],
+["The dog came ( ) to me.",["running","run","ran","to run"],"svc","come running で「走ってくる」です。","犬が私のところへ走ってきました。"],
+["She seemed ( ) in the story.",["interested","interesting","interest","to interest"],"svc","seem＋C。彼女は「興味を持たされた」側なので interested です。","彼女はその話に興味を持っているようでした。"],
+["Don't leave the water ( ).",["running","run","ran","to run"],"svoc","leave O 〜ing で「Oを〜したままにする」。水が「流れている」ので running です。","水を出しっぱなしにしてはいけません。"],
+["Please keep the door ( ).",["closed","closing","close","to close"],"svoc","ドアは「閉められる」側なので過去分詞 closed です。","ドアを閉めておいてください。"],
+["I found the window ( ).",["broken","breaking","break","broke"],"svoc","find O C で「OがCだとわかる」。窓は「割られた」側なので broken です。","窓が割れているのに気づきました。"],
+["I'm sorry to keep you ( ).",["waiting","waited","wait","to wait"],"svoc","あなたが「待っている」ので現在分詞 waiting です。","お待たせしてすみません。"],
+["He left his bike ( ) outside.",["unlocked","unlocking","unlock","to unlock"],"svoc","自転車は「かぎをかけられていない」状態なので過去分詞 unlocked です。","彼は自転車にかぎをかけずに外に置いていました。"],
+["I found Lucy ( ) on the bed.",["weeping","wept","weep","to weep"],"svoc","ルーシーが「泣いている」ので現在分詞 weeping です。","ルーシーがベッドの上で泣いているのを見つけました。"],
+["I saw a boy ( ) the street.",["crossing","crossed","to cross","crosses"],"perc","少年が「渡っている」ので現在分詞 crossing。原形 cross も可ですが to cross は×。","少年が通りを渡っているのを見ました。"],
+["I heard the song ( ) in English.",["sung","singing","sing","to sing"],"perc","歌は「歌われる」側なので過去分詞 sung（sing-sang-sung）です。","その歌が英語で歌われるのを聞きました。"],
+["She felt something ( ) her arm.",["touching","touched","to touch","touches"],"perc","何かが腕に「触れている」ので現在分詞 touching です。","彼女は何かが腕に触れているのを感じました。"],
+["We watched the children ( ) in the pool.",["swimming","swum","to swim","swam"],"perc","子どもたちが「泳いでいる」ので現在分詞 swimming です。","私たちは子どもたちがプールで泳いでいるのを見ました。"],
+["He was heard ( ) a song.",["singing","sing","sung","sang"],"perc","hear O 〜ing の受け身。〜ing はそのまま残ります。原形 sing は受け身では to sing になるので×。","彼が歌を歌っているのが聞こえました。"],
+["I saw my bike ( ) away.",["taken","taking","to take","takes"],"perc","自転車は「持ち去られる」側なので過去分詞 taken です。","私の自転車が持ち去られるのを見ました。"],
+["I had my car ( ) yesterday.",["washed","washing","wash","to wash"],"have","車は「洗われる」側なので過去分詞 washed です。","昨日車を洗ってもらいました。"],
+["She had her purse ( ) on the train.",["stolen","stealing","steal","stole"],"have","「さいふを盗まれた」という被害の意味。過去分詞 stolen です。","彼女は電車でさいふを盗まれました。"],
+["I had my brother ( ) my homework.",["check","checked","checking","to check"],"have","have＋人＋原形で「人に〜してもらう」。兄が「する側」なので原形 check です。","私は兄に宿題をチェックしてもらいました。"],
+["I'll get this work ( ) by Friday.",["finished","finishing","finish","to finish"],"have","get O done で「Oを〜してしまう」。仕事は「終えられる」側なので finished です。","金曜日までにこの仕事を終わらせます。"],
+["Can you make yourself ( ) in English?",["understood","understand","understanding","to understand"],"have","make oneself understood で「話が通じる」です。","あなたは英語で話を通じさせることができますか。"],
+["He spoke loudly to make himself ( ).",["heard","hear","hearing","to hear"],"have","make oneself heard で「声を届かせる」です。","彼は声を届かせるために大声で話しました。"],
+["There are a lot of people ( ) for the bus.",["waiting","waited","wait","to wait"],"there","人々が「待っている」ので現在分詞 waiting です。","たくさんの人がバスを待っています。"],
+["There is no milk ( ) in the fridge.",["left","leaving","leave","remained"],"there","牛乳は「残される」側なので過去分詞 left。remain は自動詞なので remained は×です。","冷蔵庫に牛乳が残っていません。"],
+["There was a cat ( ) on the roof.",["sleeping","slept","sleep","sleeps"],"there","ねこが「眠っている」ので現在分詞 sleeping です。","屋根の上でねこが眠っていました。"],
+["There were many cars ( ) on the street.",["parked","parking","park","parks"],"there","車は「止められている」側なので過去分詞 parked です。","通りにたくさんの車が止められていました。"],
+["There was a man ( ) at the door.",["standing","stood","stand","stands"],"there","男性が「立っている」ので現在分詞 standing です。","戸口に男性が立っていました。"],
+["There was a sign ( ) \"No Smoking.\"",["saying","said","says","say"],"there","看板が「〜と書いてある（言っている）」ので現在分詞 saying です。","「禁煙」と書かれた看板がありました。"],
+["( ) home, I found the door open.",["Arriving","Arrived","Arrive","To arriving"],"pc","When I arrived home の When I を消して Arriving にします。","家に着くと、ドアが開いていました。"],
+["( ) tired, I went to bed early.",["Being","Been","Be","To be being"],"pc","As I was tired → Being tired。理由を表す分詞構文です。","疲れていたので、私は早く寝ました。"],
+["( ) near the sea, we can enjoy fresh fish.",["Living","Lived","Live","Lives"],"pc","As we live near the sea → Living。理由の意味です。","海の近くに住んでいるので、私たちは新鮮な魚を楽しめます。"],
+["She sat on the bench, ( ) a book.",["reading","read","reads","to reading"],"pc","「本を読みながら」という付帯状況。彼女が「読んでいる」ので reading です。","彼女は本を読みながらベンチに座っていました。"],
+["( ) off the light, Jenny left the room.",["Turning","Turned","Turn","To turning"],"pc","「電気を消して、そして部屋を出た」という動作の連続です。","電気を消して、ジェニーは部屋を出ました。"],
+["The bus left Tokyo at six, ( ) in Osaka at noon.",["arriving","arrived","arrives","to arriving"],"pc","「〜して、そして…」。and arrived を arriving で表します。","バスは6時に東京を出て、正午に大阪に着きました。"],
+["( ) any money, the boy walked home.",["Not having","Having not","Not had","No having"],"pneg","否定の分詞構文は Not＋〜ing。Not having any money で「お金を持っていなかったので」。","お金を持っていなかったので、少年は歩いて家に帰りました。"],
+["( ) all the doors, she went to bed.",["Having locked","Having been locked","Locked","Have locked"],"pneg","かぎをかけたのは寝る前のこと。彼女が「かけた」能動なので Having locked です。","すべてのドアにかぎをかけてから、彼女は寝ました。"],
+["( ) been to London before, we soon got lost.",["Never having","Having ever","Never had","Not have"],"pneg","「以前に行ったことがなかった」は前のことの否定。Never having been です。","以前ロンドンに行ったことがなかったので、私たちはすぐに道に迷いました。"],
+["( ) the letter, he tore it to pieces.",["Having read","Having been read","Read not","Have read"],"pneg","手紙を読んだのは破るより前。Having read です。","その手紙を読み終わると、彼はそれをずたずたに破りました。"],
+["( ) by her, I worked harder.",["Having been praised","Having praised","Praising","Been praised"],"pneg","「ほめられた」のは前のことで受け身。Having been praised です（Praised だけも可）。","彼女にほめられたので、私はより一層一生懸命働きました。"],
+["( ) what to do, I phoned the police.",["Not knowing","Knowing not","Not known","Know not"],"pneg","not は分詞の直前に置いて Not knowing です。","どうしたらいいかわからなかったので、警察に電話しました。"],
+["( ) at the sight, Meg couldn't speak a word.",["Shocked","Shocking","Shock","To shock"],"ppass","メグは「ショックを受けさせられた」側なので過去分詞 Shocked で始めます。","その光景にショックを受けて、メグは一言も話せませんでした。"],
+["( ) from a distance, the stone looks like a face.",["Seen","Seeing","Saw","See"],"ppass","石は「見られる」側なので Seen です。","遠くから見ると、その石は顔のように見えます。"],
+["( ) to the Japanese, Europeans eat less rice.",["Compared","Comparing","Compare","To compare"],"ppass","ヨーロッパ人は「比べられる」側なので Compared です。","日本人と比べると、ヨーロッパ人はあまり米を食べません。"],
+["( ) alone in the room, the baby began to cry.",["Left","Leaving","Leave","To leave"],"ppass","赤ちゃんは「1人にされた」側なので過去分詞 Left です。","部屋に1人にされて、赤ちゃんは泣き出しました。"],
+["( ) to swim, I was afraid to go boating.",["Unable","Unabling","Unabled","Inable"],"ppass","Being unable の Being を省略した形 Unable to〜 です。","泳げなかったので、私はボートこぎに行くのがこわかったです。"],
+["( ) brown, the paper boxes looked like bricks.",["Painted","Painting","Paint","To paint"],"ppass","箱は「塗られた」側なので過去分詞 Painted です。","茶色に塗られていたので、紙の箱はれんがのように見えました。"],
+["( ) very warm, I felt sleepy during the lesson.",["It being","Being","It was","It is"],"abs","暖かかったのは天気の it なので残して It being です。","とても暖かかったので、授業中ずっと眠かったです。"],
+["( ) no taxis, we had to walk.",["There being","Being","It being","There were"],"abs","There were no taxis → There being no taxis です。","タクシーがなかったので、私たちは歩かなければなりませんでした。"],
+["The sun ( ), it became cool.",["having set","set having","having been set","has set"],"abs","太陽は文の主語 it とちがうので残します。沈んだのは涼しくなる前なので having set です。","日が沈んだので、涼しくなりました。"],
+["We will climb the mountain tomorrow, weather ( ).",["permitting","permitted","permit","to permit"],"abs","weather permitting で「天気が許せば」です。","天気がよければ、明日その山に登ります。"],
+["My mother ( ) sick, I made dinner.",["being","been","was","is"],"abs","母は文の主語 I とちがうので残して My mother being sick です。","母が病気だったので、私が夕食を作りました。"],
+["( ) other things being equal, I will choose John.",["All","Any","Every","Each"],"abs","all other things being equal で「ほかの条件がすべて同じなら」です。","ほかの条件がすべて同じなら、私はジョンを選びます。"],
+["( ) speaking, he is not a doctor.",["Strictly","Strict","Strictness","Stricter"],"idiom","strictly speaking で「厳密に言えば」です。","厳密に言えば、彼は医者ではありません。"],
+["( ) speaking, I don't like him.",["Frankly","Frank","Franking","Franker"],"idiom","frankly speaking で「率直に言えば」です。","率直に言えば、私は彼が好きではありません。"],
+["( ) of music, who is your favorite singer?",["Speaking","Spoken","Speak","To speak"],"idiom","speaking of〜 で「〜と言えば」です。","音楽と言えば、好きな歌手はだれですか。"],
+["( ) from his accent, he must be from Osaka.",["Judging","Judged","Judge","To judge"],"idiom","judging from〜 で「〜から判断すると」です。","なまりから判断すると、彼は大阪出身に違いありません。"],
+["She looks young ( ) her age.",["considering","considered","consider","to considered"],"idiom","considering〜 で「〜のわりには」です。","彼女は年のわりに若く見えます。"],
+["Ten people, ( ) two children, were on the boat.",["including","included","include","includes"],"idiom","including〜 で「〜を含めて」です。","子ども2人を含む10人がボートに乗っていました。"],
+["Don't walk with your hands ( ) your pockets.",["in","into","on","to"],"with","with A＋前置詞句。with your hands in your pockets で「ポケットに手を入れたまま」です。","ポケットに両手を入れたまま歩いてはいけません。"],
+["She was sitting with her legs ( ).",["crossed","crossing","cross","to cross"],"with","脚は「組まれる」側なので過去分詞 crossed です。","彼女は脚を組んで座っていました。"],
+["Lucy stood on the deck with her hair ( ) in the wind.",["streaming","streamed","stream","to stream"],"with","髪が「なびいている」ので現在分詞 streaming です。","ルーシーは髪を風になびかせながらデッキに立っていました。"],
+["Tom was working with his sleeves ( ) up.",["rolled","rolling","roll","to roll"],"with","袖は「まくり上げられる」側なので過去分詞 rolled です。","トムは袖をまくり上げて仕事をしていました。"],
+["I can't study with the TV ( ).",["on","in","at","up"],"with","with A＋副詞。with the TV on で「テレビをつけたまま」です。","テレビをつけたままでは勉強できません。"],
+["He went out with the light ( ).",["left on","leaving on","leave on","to leave on"],"with","明かりは「つけたままにされた」側なので left on です。","彼は明かりをつけたまま外出しました。"],
+["I was busy ( ) for the test.",["studying","to study","studied","study"],"expr","be busy 〜ing で「〜するのに忙しい」です。","私はテスト勉強で忙しかったです。"],
+["He spent two hours ( ) his room.",["cleaning","to clean","cleaned","clean"],"expr","spend 時間 〜ing で「〜して時間を過ごす」です。","彼は部屋の掃除に2時間かけました。"],
+["I had trouble ( ) asleep last night.",["falling","to fall","fallen","fall"],"expr","have trouble 〜ing で「〜するのに苦労する」です。","昨夜はなかなか寝つけませんでした。"],
+["Let's go ( ) this weekend.",["shopping","to shop","shopped","shop"],"expr","go 〜ing で「〜しに行く」です。","今週末、買い物に行きましょう。"],
+["We went skiing ( ) Nagano.",["in","to","for","into"],"expr","go skiing in〜 で「〜でスキーをしに行く」。to は使いません。","私たちは長野へスキーに行きました。"],
+["She had no difficulty ( ) the question.",["answering","to answer","answered","answer"],"expr","have no difficulty 〜ing で「〜するのに苦労しない」です。","彼女はその質問に苦労せずに答えました。"]
+];
+const P={base:["分詞の基本（現在分詞と過去分詞）",0],pre:["名詞を前から修飾する分詞（a broken car）",1],post:["名詞を後ろから修飾する分詞（the man standing〜）",2],emo:["感情を表す分詞（exciting／excited）",3],svc:["SVCの補語になる分詞（remain buried）",4],svoc:["SVOCの補語になる分詞（keep O 〜ing／done）",5],perc:["知覚動詞＋O＋分詞（hear my name called）",6],have:["have／make＋O＋過去分詞（make oneself understood）",7],there:["There be S doing／done",8],pc:["分詞構文の基本（作り方と意味）",9],pneg:["分詞構文の否定・完了形（Not knowing／Having done）",10],ppass:["受け身の分詞構文（Seen from／Compared with）",11],abs:["独立分詞構文（It being／There being）",12],idiom:["慣用的な分詞構文（generally speaking／judging from）",13],with:["付帯状況の with（with his arms folded）",14],expr:["分詞を使った表現（be busy 〜ing／spend 時間 〜ing）",15]};
+
+
+
+const lemma=t=>{t=t.toLowerCase();if(IRR[t]&&D[IRR[t]])return IRR[t];const c=[t,t.replace(/ies$/,"y"),t.replace(/ied$/,"y"),t.replace(/es$/,""),t.replace(/s$/,""),t.replace(/ed$/,""),t.replace(/d$/,""),t.replace(/ing$/,""),t.replace(/ing$/,"e"),t.replace(/(.)\1(ed|ing)$/,"$1"),t.replace(/ly$/,"")];return c.find(x=>D[x])||null};
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const en=s=>String(s).split(/([A-Za-z]+)/).map((p,i)=>{if(i%2===0)return esc(p);const b=lemma(p);return b?`<span class="w" data-w="${b}" tabindex="0">${esc(p)}</span>`:esc(p)}).join("");
+const isEn=s=>/^[\x00-\x7F“”‘’]+$/.test(s);
+const fill=it=>{if(it.ord)return it.q.replace("[ ]",it.ord.join(" "));const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return it.q;const ps=a.split(" - ");let k=0;return it.q.replace(/\( \)/g,()=>ps[Math.min(k++,ps.length-1)])};
+const fullHTML=it=>{if(it.ord){const s=it.q.split("[ ]");return en(s[0])+`<mark>${esc(it.ord.join(" "))}</mark>`+en(s[1]||"")}const a=it.c[0];if(!isEn(a)||!it.q.includes("( )"))return en(it.q);const ps=a.split(" - ");return it.q.split("( )").map((s,i,arr)=>en(s)+(i<arr.length-1?`<mark>${esc(ps[Math.min(i,ps.length-1)])}</mark>`:"")).join("")};
+const spoken=s=>String(s).replace(/\((a|b)\)/g," ").replace(/[^\x00-\x7F“”‘’]+/g," ").replace(/“\s*”/g," ").replace(/\[ \]|\( \)/g," ").replace(/\s+/g," ").trim();
+/* questions */
+const RQ=R.map((r,i)=>({id:"r"+i,kind:"real",u:r[0],src:SRC[r[1]],q:r[2],c:r[3]==="O"?null:r[3],p:r[4],e:r[5],ja:r[6],ord:r[3]==="O"?r[7]:null,extra:r[3]==="O"?(r[8]||[]):null}));
+const OQ=O.map((o,i)=>({id:"o"+i,kind:"orig",q:o[0],c:o[1],p:o[2],e:o[3],ja:o[4]}));
+const BY={};[...RQ,...OQ].forEach(q=>BY[q.id]=q);
+const NR=RQ.length,NO=OQ.length;
+let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const seeded=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const mkSets=(list,n)=>{const o=seeded(list.map(q=>q.id)),s=[];for(let k=0;k<n;k++)s.push(o.slice(Math.round(k*o.length/n),Math.round((k+1)*o.length/n)));return s};
+const RSETS=mkSets(RQ,10),OSETS=mkSets(OQ,10);
+const TOT={};RQ.forEach(q=>TOT[q.p]=(TOT[q.p]||0)+1);
+const KEY="bunshi-master-v1";
+const blank=()=>({chk:{},mini:{},ans:{},wrong:[],pc:{},words:[],wok:{},auto:true,unlock:false,t:0});
+let S=blank();
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v)S=Object.assign(blank(),v)}catch(e){}
+let dbRef=null,saving=Promise.resolve();
+function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(dbRef){const body={s:JSON.stringify(S),t:S.t};saving=saving.then(()=>dbRef.set(body)).catch(()=>{})}}
+/* speech: a young female English voice when the device has one */
+let voice=null,tts=null;
+const FEM=/female|samantha|zira|aria|jenny|ava|allison|susan|karen|moira|tessa|serena|emma|michelle|libby|sonia|joanna|salli|kendra|kimberly|ivy|nicky|google us english|google uk english female/i;
+function pickV(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));voice=vs.find(v=>FEM.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>FEM.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){}}
+if("speechSynthesis" in window){pickV();try{speechSynthesis.onvoiceschanged=pickV}catch(e){}}
+function say(t){t=spoken(t);if(!t)return;try{if(window.speechSynthesis&&(voice||!tts)){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(voice){u.voice=voice;u.lang=voice.lang}else u.lang="en-US";u.rate=.9;u.pitch=1.2;speechSynthesis.speak(u);return}}catch(e){}if(tts)tts.speak(t,{voice:"airy",language:"en",rate:.9}).catch(()=>{})}
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const sayBtn=(t,l)=>{SAY.push(t);return `<button class="ib" data-say="${SAY.length-1}" aria-label="発音を聞く">${SPK}${l||"発音"}</button>`};
+let view="check",cur=null,quiz=null;
+const app=document.getElementById("app");
+const pop=document.createElement("div");pop.id="pop";pop.className="pop";pop.hidden=true;document.body.appendChild(pop);
+const allChecked=()=>U.every((u,i)=>S.chk[i]);
+const open=()=>allChecked()||S.unlock;
+const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
+const okMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/></svg>';
+const ngMark='<svg class="mk" viewBox="0 0 80 80" aria-hidden="true"><path d="M20 20L60 60M60 20L20 60" fill="none" stroke="var(--sub)" stroke-width="7" stroke-linecap="round"/></svg>';
+const realAns=()=>RQ.filter(q=>S.ans[q.id]!==undefined);
+function head(){
+const n=U.filter((u,i)=>S.chk[i]).length,ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length;
+document.getElementById("strip").innerHTML=U.map((u,i)=>`<i class="${S.chk[i]?"on":""}"></i>`).join("");
+document.getElementById("sum").textContent=n<U.length?`チェック表 ${n} / ${U.length}。あせらず、1つずつで大丈夫です。`:`入試問題 ${NR}問中　達成 ${ok}問・不合格 ${ra.length-ok}問・未挑戦 ${NR-ra.length}問`;
+const tabs=[["check","チェック表"],["exam","入試問題"],["review","復習テスト",S.wrong.length],["words","単語帳",S.words.length],["rank","頻出ポイント"]];
+const act=view==="unit"||view==="utest"?"check":view==="quiz"&&quiz?quiz.tab:view;
+document.getElementById("tabs").innerHTML=tabs.map(t=>`<button data-tab="${t[0]}" class="${act===t[0]?"on":""}">${t[1]}${t[2]?`<span class="n">${t[2]}</span>`:""}</button>`).join("");
+}
+function render(){SAY=[];hidePop();head();({check:vCheck,unit:vUnit,exam:vExam,review:vReview,rank:vRank,quiz:vQuiz,words:vWords,utest:vTest})[view]();window.scrollTo({top:0})}
+let openU=null,ut=null;
+function explain(i){const u=U[i];return `<div class="expl"><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p><h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<div class="btns" style="margin-top:4px"><button class="btn" data-test="${i}">テストを解く（${u.m.length}問）</button>${S.chk[i]?"":`<button class="btn ghost" data-chk="${i}">わかった！チェックする</button>`}</div></div>`}
+function vCheck(){
+const n=U.filter((u,i)=>S.chk[i]).length;
+app.innerHTML=`<h2>分詞 文法チェック表</h2><p class="lead">入試問題に入る前に、16の文法の公式を知っているか確かめる表です。「確認」で公式と例文、「テスト」で4択問題が出ます。わかったら右の□をタップしてチェック。全部チェックすると入試問題に進めます。</p>
+<p class="lead" style="color:var(--ink)"><b>${n} / ${U.length}</b> チェック済み</p>
+${U.map((u,i)=>`<div class="row"><span class="no">${i+1}</span><span><span class="rt">${u.t}</span><span class="rk">${F[i].f.slice(0,2).map(r=>esc(r[0])+"＝"+esc(r[1])).join("　／　")}</span><span class="rb"><button class="mini-b ${openU===i?"on":""}" data-unit="${i}">確認</button><button class="mini-b" data-det="${i}">解説</button><button class="mini-b" data-test="${i}">テスト${S.mini[i]?" ○":""}</button></span></span><button class="box ${S.chk[i]?"on":""}" data-chk="${i}" aria-label="${u.t}をチェック">${S.chk[i]?"✓":""}</button></div>${openU===i?explain(i):""}`).join("")}
+<div class="btns">${allChecked()?`<button class="btn red" data-tab="exam">入試問題に進む</button>`:`<button class="btn ghost" id="allchk">全部知っているので、まとめてチェック</button>`}</div>`;
+const ac=document.getElementById("allchk");if(ac)ac.onclick=()=>{U.forEach((u,i)=>S.chk[i]=true);save();render()};
+}
+const modal=document.createElement("div");modal.className="modal";modal.hidden=true;document.body.appendChild(modal);
+function showDet(i){const u=U[i];
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="${u.t}の解説"><div class="mhead"><h2>${i+1}. ${u.t}</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<h3>くわしい解説</h3><ul class="dl">${u.d.map(x=>`<li>${x}</li>`).join("")}</ul>
+<h3>公式のまとめ</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div>
+<h3>例文</h3><ul class="exl">${u.x.map(x=>`<li>${en(x[0])} ${sayBtn(x[0])}<span class="ex">${x[1]}</span></li>`).join("")}</ul>
+<p class="caut"><b>注意</b>${esc(F[i].n)}</p>
+<h3>入試ではこう出ます</h3><p>${esc(EXAM[i])}</p>
+<div class="btns"><button class="btn" data-test="${i}">テストを解く</button><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+function showSum(){
+modal.innerHTML=`<div class="mpanel" role="dialog" aria-modal="true" aria-label="分詞の文法まとめ"><div class="mhead"><h2>分詞の文法まとめ</h2><button class="mclose" data-close aria-label="閉じる">×</button></div>
+<div class="jump">${U.map((u,i)=>`<a href="#" data-jump="${i}">${i+1}</a>`).join("")}</div>
+${U.map((u,i)=>`<section id="sum-${i}" class="sumu"><h3>${i+1}. ${u.t}</h3><div class="fx">${F[i].f.map(r=>`<div class="fr"><span class="ff">${esc(r[0])}</span><span class="fm">${esc(r[1])}</span></div>`).join("")}</div><p class="caut"><b>注意</b>${esc(F[i].n)}</p><button class="mini-b" data-det="${i}">くわしい解説を読む</button></section>`).join("")}
+<div class="btns"><button class="btn ghost" data-close>閉じる</button></div></div>`;
+modal.hidden=false;document.body.style.overflow="hidden";const c=modal.querySelector(".mclose");if(c)c.focus()}
+const fab=document.createElement("button");fab.className="fab";fab.textContent="まとめ";fab.setAttribute("aria-label","分詞の文法まとめを開く");fab.dataset.sum="1";document.body.appendChild(fab);
+function closeDet(){modal.hidden=true;document.body.style.overflow=""}
+function vUnit(){view="check";openU=cur;vCheck()}
+function startTest(i){cur=i;ut={i,items:U[i].m.map(m=>({q:m[0],c:m[1],e:m[2],ja:m[3],order:shuffle(m[1].map((c,k)=>k)),picked:null}))};view="utest";render()}
+function vTest(){
+const z=ut,u=U[z.i],done=z.items.filter(q=>q.picked!==null),ok=done.filter(q=>q.order[q.picked]===0).length,fin=done.length===z.items.length;
+app.innerHTML=`<button class="small" style="margin:0 0 8px" data-tab="check">← チェック表にもどる</button>
+<h2>${z.i+1}. ${u.t}　テスト</h2><p class="lead">${z.items.length}問。選ぶとすぐに ○ × と説明が出ます。</p>
+${z.items.map((q,n)=>{const dn=q.picked!==null,right=dn&&q.order[q.picked]===0;return `<div class="paper tq"><div class="qhead"><span>第${n+1}問</span>${dn?`<span class="res ${right?"o":"x"}">${right?"○ 正解":"× 不正解"}</span>`:""}</div>
+<p class="q">${en(q.q).replace(/\( \)/g,"（　　　）")}</p>
+<div class="ch">${q.order.map((k,m)=>`<button data-tp="${n}-${m}" ${dn?"disabled":""} class="${dn?(k===0?"right":(m===q.picked?"wrong":"")):""}"><b>${"アイウエ"[m]}</b><span>${esc(q.c[k])}</span></button>`).join("")}</div>
+${dn?`<div class="fb">${right?okMark:ngMark}<div><p>答え：<mark>${esc(q.c[0])}</mark></p>${spoken(fill(q))?`<p class="full">${fullHTML(q)}</p><div class="ibs">${sayBtn(fill(q),"英文を聞く")}</div>`:""}${q.ja?`<p class="ja">和訳：${esc(q.ja)}</p>`:""}<p>${esc(q.e)}</p></div></div>`:""}</div>`}).join("")}
+${fin?`<div class="paper end"><p class="lead" style="margin:0">結果</p><div class="big">${ok} / ${z.items.length}</div>${ok===z.items.length?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！チェックが付きました</h2>':'<p>まちがえた問題の説明を読んで、もう一度やってみましょう。</p>'}<div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表にもどる</button><button class="btn ghost" data-test="${z.i}">もう一度解く</button></div></div>`:""}`;
+}
+function tpick(n,m){const q=ut.items[n];if(q.picked!==null)return;q.picked=m;const y=window.scrollY;
+const all=ut.items.every(x=>x.picked!==null),pass=all&&ut.items.every(x=>x.order[x.picked]===0);
+if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
+SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
+if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
+function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}</div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function vQuiz(){
+const z=quiz;
+if(z.i>=z.items.length)return vEnd();
+const it=z.items[z.i],done=z.picked!==null;
+let body="";
+if(it.word){if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="wq">${esc(it.q)}</p><div class="ibs" style="justify-content:center;margin-bottom:14px">${sayBtn(it.q)}</div><p class="lead" style="text-align:center">この単語の意味は？</p>`+choices(it,z,done)}
+else if(it.ord){if(!z.order)z.order=shuffle([...it.ord,...(it.extra||[])].map((t,k)=>k));const toks=[...it.ord,...(it.extra||[])];
+const slot=z.sel.length?z.sel.map((k,n)=>`<button class="tk on" data-un="${n}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join(""):'<span style="color:var(--sub)">下の語をタップして並べましょう</span>';
+const parts=it.q.split("[ ]");
+body=`<p class="q">${en(parts[0])}<span class="slotlbl">（　　　）</span>${en(parts[1]||"")}</p>${it.extra&&it.extra.length?'<p class="note">使わない語が1つあります。</p>':""}<div class="slot">${slot}</div><div class="pool">${z.order.filter(k=>!z.sel.includes(k)).map(k=>`<button class="tk" data-tk="${k}" ${done?"disabled":""}>${esc(toks[k])}</button>`).join("")}</div>${done?"":`<div class="btns"><button class="btn" id="chk" ${z.sel.length===it.ord.length?"":"disabled"}>答え合わせ</button>${z.sel.length?'<button class="btn ghost" id="clr">やり直す</button>':""}</div>`}`}
+else{if(!z.order)z.order=shuffle(it.c.map((c,k)=>k));body=`<p class="q">${en(it.q).replace(/\( \)/g,"（　　　）")}</p>`+choices(it,z,done)}
+let fb="";
+if(done){const right=z.res[z.res.length-1];let ptInfo="";
+if(it.p){ptInfo=`<span class="pt">ポイント：${esc(P[it.p][0])}　入試問題${NR}問中 ${TOT[it.p]||0}問に出題・あなたはこれで${S.pc[it.p]||0}回目</span>`}
+const ansTxt=it.ord?it.ord.join(" "):it.c[0];
+const sent=it.word?"":fill(it);
+fb=`<div class="fb">${right?okMark:ngMark}<div><h3 style="color:${right?"var(--red)":"var(--ink)"}">${right?"正解です！":"ざんねん。ここで覚えてしまいましょう"}</h3><p>答え：<mark>${esc(ansTxt)}</mark></p>
+${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`${spoken(sent)?`<p class="full">${fullHTML(it)}</p><div class="ibs">${sayBtn(sent,"英文を聞く")}</div>`:""}${it.ja?`<p class="ja">和訳：${esc(it.ja)}</p>`:""}<p>${esc(it.e)}</p>${ptInfo}`}</div></div>
+<div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
+app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
+<div class="paper">${label(it)}${body}${fb}</div>
+${it.kind==="real"?'<p class="note">大学名は、実際にその問題が出題された大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
+if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
+const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
+const cl=document.getElementById("clr");if(cl)cl.onclick=()=>{z.sel=[];render()};
+}
+function choices(it,z,done){const L=it.c.length>4?null:"アイウエ";return `<div class="ch">${z.order.map((k,n)=>`<button data-pick="${n}" ${done?"disabled":""} class="${done?(k===0?"right":(n===z.picked?"wrong":"")):""}"><b>${L?L[n]:n+1}</b><span>${esc(it.c[k])}</span></button>`).join("")}</div>`}
+function finish(ok,pk){
+const z=quiz,it=z.items[z.i];z.picked=pk===undefined?(ok?0:1):pk;if(ok)z.ok++;z.res.push(ok);
+if(it.id){const p=it.p;S.pc[p]=(S.pc[p]||0)+1;S.ans[it.id]=ok?1:0;const w=S.wrong.indexOf(it.id);if(ok&&w>=0)S.wrong.splice(w,1);if(!ok&&w<0)S.wrong.push(it.id)}
+if(it.word){S.wok[it.q]=(S.wok[it.q]||0)+(ok?1:0)}
+if(it.id||it.word)save();
+render();
+if(S.auto)say(it.word?it.q:fill(it));
+}
+function pick(n){const z=quiz;if(z.picked!==null)return;finish(z.order[n]===0,n)}
+function vEnd(){
+const z=quiz,n=z.items.length,rate=z.ok/n,pass=z.mode==="mini"?z.ok===n:rate>=.8;let extra="";
+if(z.mode==="mini"){if(pass){S.mini[cur]=true;S.chk[cur]=true;save();head()}
+extra=pass?`<p>単元${cur+1}にチェックが付きました。この調子です！</p><div class="btns" style="justify-content:center">${cur+1<U.length?`<button class="btn" data-unit="${cur+1}">次の単元へ</button>`:""}<button class="btn ghost" data-tab="check">チェック表を見る</button></div>`
+:`<p>あと少しです。解説をもう一度読んでから、再挑戦してみましょう。</p><div class="btns" style="justify-content:center"><button class="btn" data-unit="${cur}">解説を読み直す</button></div>`}
+else if(z.mode==="word"){extra=`<p>${pass?"よく覚えています！":"くり返すうちに覚えられます。もう一度やってみましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="words">単語帳にもどる</button></div>`}
+else{const w=z.res.filter(r=>!r).length;
+extra=`<p>${w?`間違えた${w}問は「復習テスト」に入りました。何度も解くうちに、自然と覚えられます。`:"全問正解です。すばらしい！"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="${z.tab}">もどる</button>${S.wrong.length?`<button class="btn ghost" data-tab="review">復習テストへ（${S.wrong.length}問）</button>`:""}<button class="btn ghost" data-tab="rank">頻出ポイントを見る</button></div>`}
+app.innerHTML=`<div class="paper end"><p class="lead" style="margin:0">${esc(z.title||"確認テスト")}の結果</p><div class="big">${z.ok} / ${n}</div>${pass?'<h2 style="color:var(--red);margin:4px 0 8px">合格です！</h2>':`<p class="lead" style="margin:4px 0">合格ライン：${z.mode==="mini"?"全問正解":"8割"}</p>`}${extra}</div>`;
+if(pass)sakura();
+}
+function vLock(){app.innerHTML=`<div class="lock"><svg viewBox="0 0 90 90" aria-hidden="true"><rect x="18" y="40" width="54" height="40" rx="8" fill="var(--blue)"/><path d="M30 40V28a15 15 0 0 1 30 0v12" fill="none" stroke="var(--blue)" stroke-width="7"/><circle cx="45" cy="58" r="6" fill="var(--bg)"/></svg><h2>チェック表をすべてチェックすると開きます</h2><p class="lead">いま ${U.filter((u,i)=>S.chk[i]).length} / ${U.length} 単元。基礎を固めてから挑戦すると、ぐっと解きやすくなります。</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="check">チェック表へ</button></div><button class="small" id="unl">先生・確認用：ロックを解除する</button></div>`;document.getElementById("unl").onclick=()=>{S.unlock=true;save();render()}}
+function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d=s.filter(i=>S.ans[i]!==undefined).length,o=s.filter(i=>S.ans[i]).length;return `<button class="set" data-set="${pre}${k}"><strong>セット ${k+1}</strong><span>${d?`${s.length}問中　達成${o}・不合格${d-o}`:`${s.length}問・未挑戦`}</span><div class="meter"><i style="width:${d/s.length*100}%"></i></div></button>`}).join("")}</div>`}
+function vExam(){
+if(!open())return vLock();
+const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">実際の大学入試で出された問題です。同じ問題は1問にまとめました。1問ごとに正解・和訳・解説が出ます。Seen from〜（Seeing ×）、Not knowing、with his arms folded など大切なポイントは、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+<div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
+${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
+${setCards(RSETS,"r")}
+<h2 style="margin-top:30px">オリジナル演習（${NO}問）</h2><p class="lead">入試によく出るポイントをもとに作った練習問題です（大学名はありません）。入試問題と同じポイントがくり返し出てくるので、もう一押し覚えたいときに使いましょう。</p>
+${setCards(OSETS,"o")}`;
+const c=document.getElementById("cont");if(c)c.onclick=()=>startQuiz(rest.slice(0,10).map(i=>BY[i]),"exam","exam","続きから");
+}
+function vReview(){
+if(!open())return vLock();
+const byP={};S.wrong.forEach(id=>{const p=BY[id].p;byP[p]=(byP[p]||0)+1});const mx=Math.max(1,...Object.values(byP));
+app.innerHTML=`<h2>復習テスト</h2><p class="lead">間違えた問題だけを解き直します。正解すると、このリストから消えます。0問になるまで続けてみましょう。</p>
+${S.wrong.length?`<div class="stats"><div class="stat"><b>${S.wrong.length}</b><span>復習する問題</span></div></div>
+<div class="btns"><button class="btn red" id="rv">復習テストを始める</button></div>
+<h3 style="margin:24px 0 8px">苦手なポイント</h3><div class="rank">${Object.entries(byP).sort((a,b)=>b[1]-a[1]).map(([p,n])=>`<span class="nm">${esc(P[p][0])}</span><span class="bar"><i class="top" style="width:${n/mx*100}%"></i></span><span class="v">${n}問</span>`).join("")}</div>`
+:`<div class="paper end"><div class="big">0</div><p>${Object.keys(S.ans).length?"復習する問題はありません。よくがんばりました！":"まだ入試問題を解いていません。まずは入試問題に挑戦しましょう。"}</p><div class="btns" style="justify-content:center"><button class="btn" data-tab="exam">入試問題へ</button></div></div>`}`;
+const b=document.getElementById("rv");if(b)b.onclick=()=>startQuiz(shuffle(S.wrong).map(i=>BY[i]),"exam","review","復習テスト");
+}
+function vWords(){
+const ws=S.words.filter(w=>D[w]);
+app.innerHTML=`<h2>単語帳</h2><p class="lead">問題文や例文の点線の単語にカーソルを置く（スマホはタップ）と出てくる「保存」ボタンで、ここに集まります。4択テストで意味を覚えましょう。</p>
+${ws.length?`<div class="btns" style="margin-bottom:12px"><button class="btn red" id="wq">4択テストを始める（${ws.length}語）</button></div>
+${ws.map(w=>`<div class="wrow"><span><b>${esc(w)}</b><small>${esc(D[w][1])}</small></span><span class="m">${esc(D[w][0])}${(S.wok[w]||0)>=2?' <span class="tag ok">覚えた</span>':""}</span><span class="ibs">${sayBtn(w)}<button class="ib done" data-del="${esc(w)}">削除</button></span></div>`).join("")}`
+:`<div class="paper end"><div class="big">0</div><p>まだ単語が保存されていません。単元の例文や問題文の点線の単語から保存してみましょう。</p></div>`}`;
+const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(D);startQuiz(shuffle(ws).map(w=>{const others=shuffle(all.filter(x=>x!==w&&D[x][0]!==D[w][0])).slice(0,3).map(x=>D[x][0]);return {word:true,q:w,c:[D[w][0],...others]}}),"word","words","単語テスト")};
+}
+function vRank(){
+const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+<div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
+return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
+<p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
+}
+function showPop(el){const b=el.dataset.w,d=D[b];if(!d)return;const saved=S.words.includes(b);SAY.push(b);
+pop.innerHTML=`<div><b>${esc(b)}</b><span class="ipa">${esc(d[1])}</span></div><p>${esc(d[0])}</p><div class="ibs"><button class="ib" data-say="${SAY.length-1}">${SPK}発音</button><button class="ib ${saved?"done":""}" data-save="${esc(b)}">${saved?"保存済み":"保存"}</button></div>`;
+pop.hidden=false;const r=el.getBoundingClientRect(),w=pop.offsetWidth;pop.style.left=Math.max(16,Math.min(r.left+window.scrollX,window.scrollX+document.documentElement.clientWidth-w-16))+"px";pop.style.top=(r.bottom+window.scrollY+6)+"px";pop.dataset.for=b}
+function hidePop(){pop.hidden=true}
+let hideT=null;
+document.addEventListener("mouseover",e=>{const w=e.target.closest(".w");if(w){clearTimeout(hideT);if(pop.hidden||pop.dataset.for!==w.dataset.w)showPop(w)}else if(e.target.closest("#pop"))clearTimeout(hideT)});
+document.addEventListener("mouseout",e=>{if(e.target.closest(".w")||e.target.closest("#pop")){clearTimeout(hideT);hideT=setTimeout(hidePop,400)}});
+document.addEventListener("focusin",e=>{const w=e.target.closest&&e.target.closest(".w");if(w)showPop(w)});
+document.addEventListener("click",e=>{
+if(e.target===modal){closeDet();return}
+const t=e.target.closest("[data-sum],[data-jump],[data-close],[data-det],[data-test],[data-tp],[data-chk],[data-tab],[data-unit],[data-pick],[data-set],[data-pt],[data-say],[data-save],[data-del],[data-tk],[data-un],.w");
+if(!e.target.closest("#pop")&&!e.target.closest(".w"))hidePop();
+if(!t)return;
+if(t.classList.contains("w")){showPop(t);return}
+if(t.dataset.sum){showSum();return}
+if(t.dataset.jump!==undefined){e.preventDefault();const el=document.getElementById("sum-"+t.dataset.jump);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}
+if(t.dataset.close!==undefined){closeDet();return}
+if(t.dataset.det!==undefined){showDet(+t.dataset.det);return}
+if(t.dataset.test!==undefined){closeDet();startTest(+t.dataset.test);return}
+if(t.dataset.tp){const [n,m]=t.dataset.tp.split("-").map(Number);tpick(n,m);return}
+if(t.dataset.chk!==undefined){const i=+t.dataset.chk;S.chk[i]=!S.chk[i];save();render();return}
+if(t.dataset.say!==undefined){say(SAY[+t.dataset.say]||"");return}
+if(t.dataset.save){const b=t.dataset.save;if(!S.words.includes(b)){S.words.push(b);save()}t.textContent="保存済み";t.classList.add("done");head();return}
+if(t.dataset.del){S.words=S.words.filter(w=>w!==t.dataset.del);save();render();return}
+if(t.dataset.tk!==undefined){quiz.sel.push(+t.dataset.tk);render();return}
+if(t.dataset.un!==undefined){quiz.sel.splice(+t.dataset.un,1);render();return}
+if(t.dataset.tab){view=t.dataset.tab;quiz=null;render()}
+else if(t.dataset.unit!==undefined){const i=+t.dataset.unit;openU=openU===i?null:i;view="check";const y=window.scrollY;render();window.scrollTo({top:y})}
+else if(t.dataset.pick!==undefined)pick(+t.dataset.pick);
+else if(t.dataset.set!==undefined){const v=t.dataset.set,k=+v.slice(1),real=v[0]==="r";startQuiz((real?RSETS:OSETS)[k].map(i=>BY[i]),"exam","exam",`${real?"入試問題":"オリジナル演習"} セット${k+1}`)}
+else if(t.dataset.pt){if(!open()){view="exam";return render()}const p=t.dataset.pt;startQuiz(shuffle([...RQ,...OQ].filter(q=>q.p===p)),"exam","rank",P[p][0])}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){hidePop();closeDet()}});
+function sakura(){
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+const cv=document.createElement("canvas");cv.id="sakura";document.body.appendChild(cv);const x=cv.getContext("2d");if(!x){cv.remove();return}
+const W=cv.width=innerWidth,H=cv.height=innerHeight,cols=["#ffb7c5","#ff9eb5","#ffd1dc","#f7a1b8","#ffe4ea"];
+const ps=Array.from({length:110},()=>({x:Math.random()*W,y:-Math.random()*H*.8-20,s:7+Math.random()*9,vx:-.6+Math.random()*1.6,vy:1.4+Math.random()*2.2,r:Math.random()*6.28,vr:-.06+Math.random()*.12,ph:Math.random()*6.28,c:cols[Math.floor(Math.random()*cols.length)]}));
+const t0=performance.now();
+function fr(t){const el=t-t0;x.clearRect(0,0,W,H);x.globalAlpha=el>3800?Math.max(0,1-(el-3800)/900):1;
+for(const p of ps){p.x+=p.vx+Math.sin(el/500+p.ph)*.8;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.scale(1,.6+.4*Math.sin(el/300+p.ph));x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.bezierCurveTo(p.s*.9,-p.s*.6,p.s*.7,p.s*.6,0,p.s);x.bezierCurveTo(-p.s*.7,p.s*.6,-p.s*.9,-p.s*.6,0,-p.s);x.fill();x.restore()}
+if(el<4700)requestAnimationFrame(fr);else cv.remove()}
+requestAnimationFrame(fr);
+}
+render();
+(async()=>{try{if(!window.claude||!window.claude.use)return;try{tts=await window.claude.use("tts")}catch(e){}const db=await window.claude.use("db"),user=await window.claude.use("user");if(!db||!user)return;const id=await user.id();if(!id)return;const ref=db.collection("data/users/"+id).doc("progress");const snap=await ref.get();if(snap.metadata&&snap.metadata.fromCache)return;dbRef=ref;if(snap.exists){const d=snap.data();if(d&&d.t>(S.t||0)){S=Object.assign(blank(),JSON.parse(d.s));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(view!=="quiz")render();else head()}else if(S.t)save()}else if(S.t)save()}catch(e){}})();
+}
+</script>
+</body>
+</html>

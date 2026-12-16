@@ -219,7 +219,7 @@ const EXAM=[
 "suggest / demand / recommend の後の that節で「原形」を選ぶ問題が非常によく出ます。過去の文でも原形です。",
 "lest の後に not を付けないこと、so as not to の not の位置、Try as you may の形がねらわれます。"
 ];
-const SRC={NS:"Next Stage",SC:"Scramble",KS:"基礎問題集"};
+const SRC={NS:"",SC:"",KS:""};
 const R=[
 ["桃山学院大","NS","“Have you seen Jim?” “No, but he ( ) be at his desk.”",["may","ought","must not","can't"],"may","may は「〜かもしれない」という推量。「見ていないけど、席にいるかもしれない」という流れです。","「ジムを見ましたか」「いいえ、でも彼は自分の席にいるかもしれません」"],
 ["亜細亜大","NS","(a) He wished me success. (b) “( ) you succeed!” he said to me.",["May","Wanting","Had","Wished"],"may","May＋S＋原形！で「Sが〜しますように」という祈願の文になります。","「あなたがうまくいきますように！」と彼は私に言った。"],
@@ -530,7 +530,7 @@ if(pass){S.mini[ut.i]=true;S.chk[ut.i]=true;save()}
 SAY=[];hidePop();head();vTest();window.scrollTo({top:y});if(S.auto)say(fill(q));if(pass)sakura();
 if(all){const e=document.querySelector(".end");if(e&&e.scrollIntoView)e.scrollIntoView({behavior:"smooth",block:"center"})}}
 function startQuiz(items,mode,tab,title){quiz={items,mode,tab,title,i:0,ok:0,picked:null,order:null,sel:[],res:[]};view="quiz";render()}
-function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}<span class="tag" style="margin-left:8px;font-weight:400">出典：${esc(it.src)}</span></div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
+function label(it){if(it.kind==="real")return `<div class="univ">${esc(it.u)}</div>`;if(it.kind==="orig")return `<div class="univ">オリジナル演習</div>`;return ""}
 function vQuiz(){
 const z=quiz;
 if(z.i>=z.items.length)return vEnd();
@@ -552,7 +552,7 @@ ${it.word?`<p>${esc(it.q)}（${esc(D[it.q][1])}）＝ ${esc(D[it.q][0])}</p>`:`$
 <div class="btns"><button class="btn" id="next">${z.i+1<z.items.length?"次の問題へ":"結果を見る"}</button></div>`}
 app.innerHTML=`<div class="qhead"><span>${esc(z.title||(z.mode==="mini"?`単元${cur+1} 確認テスト`:""))}</span><span style="display:flex;gap:12px;align-items:center"><label class="tog"><input type="checkbox" id="auto" ${S.auto?"checked":""}>答えのあと自動で読み上げ</label>${z.i+1} / ${z.items.length} 問</span></div>
 <div class="paper">${label(it)}${body}${fb}</div>
-${it.kind==="real"?'<p class="note">大学名と出典は、先生の問題集に掲載されている出題大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
+${it.kind==="real"?'<p class="note">大学名は、実際にその問題が出題された大学です。「改題」は4択などに形式を変えたものです。</p>':""}`;
 document.getElementById("auto").onchange=e=>{S.auto=e.target.checked;save()};
 if(done)document.getElementById("next").onclick=()=>{z.i++;z.picked=null;z.order=null;z.sel=[];render()};
 const c=document.getElementById("chk");if(c)c.onclick=()=>{const toks=[...it.ord,...(it.extra||[])];finish(z.sel.map(k=>toks[k]).join(" ")===it.ord.join(" "))};
@@ -584,7 +584,7 @@ function setCards(sets,pre){return `<div class="sets">${sets.map((s,k)=>{const d
 function vExam(){
 if(!open())return vLock();
 const ra=realAns(),ok=ra.filter(q=>S.ans[q.id]).length,rest=RSETS.flat().filter(i=>S.ans[i]===undefined);
-app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">先生の問題集（Next Stage・Scramble・基礎問題集）に載っている大学入試問題です。1問ごとに正解・和訳・解説が出ます。may well や cannot help ~ing など大切な表現は、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
+app.innerHTML=`<h2>大学入試問題（${NR}問）</h2><p class="lead">実際の大学入試で出された問題です。1問ごとに正解・和訳・解説が出ます。may well や cannot help ~ing など大切な表現は、何度もくり返し出てきます。合格ラインは各セット8割です。</p>
 <div class="stats"><div class="stat"><b>${NR}</b><span>入試問題数</span></div><div class="stat"><b style="color:var(--red)">${ok}</b><span>達成（正解）</span></div><div class="stat"><b>${ra.length-ok}</b><span>不合格（不正解）</span></div><div class="stat"><b>${NR-ra.length}</b><span>未挑戦</span></div></div><div class="meter" style="height:14px;margin:-6px 0 18px;display:flex"><i style="width:${ok/NR*100}%"></i><i style="width:${(ra.length-ok)/NR*100}%;background:var(--sub)"></i></div><p class="note" style="margin-top:-8px">不合格の問題は「復習テスト」で解き直して正解すると、達成に変わります。</p>
 ${rest.length?`<div class="btns"><button class="btn red" id="cont">続きから解く（残り${rest.length}問）</button></div>`:""}
 ${setCards(RSETS,"r")}
@@ -612,7 +612,7 @@ const b=document.getElementById("wq");if(b)b.onclick=()=>{const all=Object.keys(
 }
 function vRank(){
 const list=Object.keys(P).filter(p=>TOT[p]).sort((a,b)=>TOT[b]-TOT[a]),max=TOT[list[0]];
-app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">先生の問題集に載っている大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
+app.innerHTML=`<h2>頻出ポイントランキング</h2><p class="lead">大学入試問題${NR}問の中で、どのポイントが何回出てくるかを数えました。回数が多いものほど入試でねらわれやすい大切なポイントです。名前をタップすると、そのポイントの問題だけを解けます。</p>
 <div class="rank">${list.map((p,k)=>{const ids=[...RQ,...OQ].filter(q=>q.p===p).map(q=>q.id),d=ids.filter(i=>S.ans[i]!==undefined),o=d.filter(i=>S.ans[i]).length;
 return `<button data-pt="${p}"><span class="nm">${k+1}. ${esc(P[p][0])}</span></button><span class="bar"><i class="${k<5?"top":""}" style="width:${TOT[p]/max*100}%"></i></span><span class="v">${TOT[p]}問　${d.length?`正解 ${o}/${d.length}`:"未挑戦"}</span>`}).join("")}</div>
 <p class="note">赤い棒は上位5ポイントです。ポイント別に解くときは、オリジナル演習の同じポイントの問題も一緒に出ます。</p>`;
