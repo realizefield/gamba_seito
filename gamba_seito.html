@@ -160,6 +160,13 @@
   .mpanel.full .mpanel-title::after { content:" ⭐ コンプリート"; font-size:0.72rem; color:#c97a2c; }
   .mcard { display:flex; flex-direction:column; }
   .mcard .subject-card { flex:1; border-bottom-left-radius:0; border-bottom-right-radius:0; }
+  /* 漢文パネル 閲覧・印刷ボタン */
+  .kb-row { display:flex; gap:6px; padding:8px 10px; background:#fff; border-top:1px solid #f0f0f0; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+  .kb-btn { flex:1; text-align:center; text-decoration:none; font-weight:700; font-size:0.76rem; padding:9px 6px; border-radius:8px; white-space:nowrap; transition:filter .15s; }
+  .kb-btn:hover { filter:brightness(0.94); }
+  .kb-view { background:#e91e8c; color:#fff; }
+  .kb-print { background:#fdf0f8; color:#e91e8c; border:1px solid #f5c6e0; }
+  .kb-ans { flex:0.8; background:#f3f3f3; color:#666; font-size:0.7rem; }
   .mdone { border:0; font-family:inherit; font-weight:700; font-size:0.74rem; padding:10px 16px; cursor:pointer; background:#eceff3; color:#666; border-radius:0 0 12px 12px; text-align:left; }
   .mdone:hover { background:#e2e7ee; }
   .mdone.on { background:#2e7d5e; color:#fff; }
@@ -1836,44 +1843,68 @@
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
 
-    <a class="subject-card s5" href="https://realizefield.github.io/kanbun/" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">🏮</div>
-        <div class="card-info">
-          <div class="card-category">国語</div>
-          <div class="card-name">漢文 はじめから<br><span style="font-size:0.75rem;font-weight:400">返り点・再読文字・否定から疑問・反語・使役・比較・抑揚まで 全23講</span></div>
-          <div class="card-level">⭐　ゼロから基礎レベル</div>
+    <div class="mcard">
+      <a class="subject-card s5" href="https://realizefield.github.io/kanbun/" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">🏮</div>
+          <div class="card-info">
+            <div class="card-category">国語</div>
+            <div class="card-name">漢文 はじめから<br><span style="font-size:0.75rem;font-weight:400">返り点・再読文字・否定から疑問・反語・使役・比較・抑揚まで 全23講</span></div>
+            <div class="card-level">⭐　ゼロから基礎レベル</div>
+          </div>
         </div>
+        <div class="card-desc">縦書きの漢文を、読む順にタップして返り点から練習。四国めたんの音声説明とポップアップ解説つき。各講の4択テストと進捗表で、どこまでできたかが分かります。再読文字の4択・カード合わせも。</div>
+        <div class="card-footer-link">学習する <span>→</span></div>
+      </a>
+      <div class="kb-row">
+        <a class="kb-btn kb-view" href="https://realizefield.github.io/kanbun/" target="_blank" rel="noopener">📖 閲覧</a>
+        <a class="kb-btn kb-print" href="https://realizefield.github.io/kanbun/print/renshu-01-23.pdf" target="_blank" rel="noopener">🖨️ 印刷</a>
+        <a class="kb-btn kb-ans" href="https://realizefield.github.io/kanbun/print/kaitou-01-23.pdf" target="_blank" rel="noopener">解答・解説</a>
       </div>
-      <div class="card-desc">縦書きの漢文を、読む順にタップして返り点から練習。四国めたんの音声説明とポップアップ解説つき。各講の4択テストと進捗表で、どこまでできたかが分かります。再読文字の4択・カード合わせも。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
+      <button type="button" class="mdone">☐ 確認問題を学習したらチェック</button>
+    </div>
 
-    <a class="subject-card s5" href="https://realizefield.github.io/kanbun/goi-drill.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">📚</div>
-        <div class="card-info">
-          <div class="card-category">国語</div>
-          <div class="card-name">漢文 和漢異義語・漢文常識語<br><span style="font-size:0.75rem;font-weight:400">和漢異義語30語・漢文常識語40語</span></div>
-          <div class="card-level">⭐⭐　基礎〜共通テスト対策</div>
+    <div class="mcard">
+      <a class="subject-card s5" href="https://realizefield.github.io/kanbun/goi-drill.html" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">📚</div>
+          <div class="card-info">
+            <div class="card-category">国語</div>
+            <div class="card-name">漢文 和漢異義語・漢文常識語<br><span style="font-size:0.75rem;font-weight:400">和漢異義語30語・漢文常識語40語</span></div>
+            <div class="card-level">⭐⭐　基礎〜共通テスト対策</div>
+          </div>
         </div>
+        <div class="card-desc">「故人＝旧友」「人間＝世の中」のように現代語と意味がちがう語や、人の呼び方・年齢・思想などの常識語を、一覧表（赤シートつき）と4択で覚えます。2回続けて正解した語は「覚えた」になり、覚えていない語だけが出題されます。</div>
+        <div class="card-footer-link">学習する <span>→</span></div>
+      </a>
+      <div class="kb-row">
+        <a class="kb-btn kb-view" href="https://realizefield.github.io/kanbun/goi-drill.html" target="_blank" rel="noopener">📖 閲覧</a>
+        <a class="kb-btn kb-print" href="https://realizefield.github.io/kanbun/print/renshu-goi-enshu.pdf" target="_blank" rel="noopener">🖨️ 印刷</a>
+        <a class="kb-btn kb-ans" href="https://realizefield.github.io/kanbun/print/kaitou-goi-enshu.pdf" target="_blank" rel="noopener">解答・解説</a>
       </div>
-      <div class="card-desc">「故人＝旧友」「人間＝世の中」のように現代語と意味がちがう語や、人の呼び方・年齢・思想などの常識語を、一覧表（赤シートつき）と4択で覚えます。2回続けて正解した語は「覚えた」になり、覚えていない語だけが出題されます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
+      <button type="button" class="mdone">☐ 確認問題を学習したらチェック</button>
+    </div>
 
-    <a class="subject-card s5" href="https://realizefield.github.io/kanbun/enshu.html" target="_blank">
-      <div class="card-top">
-        <div class="card-emoji">📝</div>
-        <div class="card-info">
-          <div class="card-category">国語</div>
-          <div class="card-name">漢文 問題演習編<br><span style="font-size:0.75rem;font-weight:400">矛盾・守株・蛇足・虎の威など 入試によく出る話 8題</span></div>
-          <div class="card-level">⭐⭐　基礎〜共通テスト対策</div>
+    <div class="mcard">
+      <a class="subject-card s5" href="https://realizefield.github.io/kanbun/enshu.html" target="_blank">
+        <div class="card-top">
+          <div class="card-emoji">📝</div>
+          <div class="card-info">
+            <div class="card-category">国語</div>
+            <div class="card-name">漢文 問題演習編<br><span style="font-size:0.75rem;font-weight:400">矛盾・守株・蛇足・虎の威など 入試によく出る話 8題</span></div>
+            <div class="card-level">⭐⭐　基礎〜共通テスト対策</div>
+          </div>
         </div>
+        <div class="card-desc">縦書きの本文を読んで、語句・句形・訓読・内容の4択6問に挑戦。書き下し文と現代語訳つきで、句形のポイントから「漢文 はじめから」の各講へ戻って復習できます。印刷用プリントも作れます。</div>
+        <div class="card-footer-link">学習する <span>→</span></div>
+      </a>
+      <div class="kb-row">
+        <a class="kb-btn kb-view" href="https://realizefield.github.io/kanbun/enshu.html" target="_blank" rel="noopener">📖 閲覧</a>
+        <a class="kb-btn kb-print" href="https://realizefield.github.io/kanbun/print/renshu-goi-enshu.pdf" target="_blank" rel="noopener">🖨️ 印刷</a>
+        <a class="kb-btn kb-ans" href="https://realizefield.github.io/kanbun/print/kaitou-goi-enshu.pdf" target="_blank" rel="noopener">解答・解説</a>
       </div>
-      <div class="card-desc">縦書きの本文を読んで、語句・句形・訓読・内容の4択6問に挑戦。書き下し文と現代語訳つきで、句形のポイントから「漢文 はじめから」の各講へ戻って復習できます。印刷用プリントも作れます。</div>
-      <div class="card-footer-link">学習する <span>→</span></div>
-    </a>
+      <button type="button" class="mdone">☐ 確認問題を学習したらチェック</button>
+    </div>
 
     <a class="subject-card s5" href="https://realizefield.github.io/Japanese/yondeikou_index.html" target="_blank">
       <div class="card-top">
