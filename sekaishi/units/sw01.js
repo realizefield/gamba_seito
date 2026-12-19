@@ -184,9 +184,9 @@ Object.assign(TERMS,{
 /* ---------- 単元1 さわれる図解 ---------- */
 SIMS.sw01_jinrui = {
   title:"人類の進化を1段ずつ",
-  html:`<svg viewBox="0 0 360 170" role="img" aria-label="猿人・原人・旧人・新人の進化の図">
-    <line x1="20" y1="120" x2="340" y2="120" style="stroke:var(--line);stroke-width:4"/>
-    ${[["猿人","700万年前",40],["原人","180万年前",133],["旧人","60万年前",226],["新人","20万年前",319]].map(([n,y,x],i)=>`<g class="c${i}" style="transition:opacity .5s"><circle cx="${x}" cy="120" r="10" style="fill:var(--red)"/><text x="${x}" y="${100-i*14}" font-size="${20+i*4}" text-anchor="middle">${["🐒","🔥","⚱️","🎨"][i]}</text><text x="${x}" y="146" font-size="16" text-anchor="middle" style="fill:var(--ink)">${n}</text><text x="${x}" y="164" font-size="11" text-anchor="middle" style="fill:var(--sub)">${y}</text></g>`).join("")}
+  html:`<svg viewBox="0 0 360 178" role="img" aria-label="猿人・原人・旧人・新人の進化と特徴の図">
+    <line x1="20" y1="58" x2="340" y2="58" style="stroke:var(--line);stroke-width:4"/>
+    ${[["猿人","約700万年前","二足歩行","礫石器"],["原人","約180万年前","火・言葉","ハンドアックス"],["旧人","約60万年前","埋葬","剥片石器"],["新人","約20万年前","洞穴絵画","骨角器"]].map(([n,y,f1,f2],i)=>{const x=45+i*90;return `<g class="c${i}" style="transition:opacity .5s"><text x="${x}" y="22" font-size="18" text-anchor="middle" style="fill:var(--ink)">${n}</text><text x="${x}" y="40" font-size="11" text-anchor="middle" style="fill:var(--sub)">${y}</text><circle cx="${x}" cy="58" r="9" style="fill:var(--red)"/><rect x="${x-42}" y="76" width="84" height="44" rx="8" style="fill:var(--redbg);stroke:var(--red)"/><text x="${x}" y="91" font-size="9" text-anchor="middle" style="fill:var(--sub)">できること</text><text x="${x}" y="111" font-size="14" text-anchor="middle" style="fill:var(--red)">${f1}</text><rect x="${x-42}" y="126" width="84" height="44" rx="8" style="fill:var(--greenbg);stroke:var(--green)"/><text x="${x}" y="141" font-size="9" text-anchor="middle" style="fill:var(--sub)">道具</text><text x="${x}" y="161" font-size="${f2.length>5?11:14}" text-anchor="middle" style="fill:var(--green)">${f2}</text></g>`}).join("")}
   </svg>`+SV.stepBtns,
   init(el){
     const M=["人類の進化は4段階。「次へ」で1段ずつ見てみよう。",
