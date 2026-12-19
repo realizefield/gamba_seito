@@ -239,7 +239,7 @@ SIMS.sw02_egypt = {
   title:"エジプトの王国と都",
   html:`<svg viewBox="0 0 360 160" role="img" aria-label="エジプトの古王国・中王国・新王国と都">
     <path d="M300 150 C 290 120, 310 90, 285 60 S 270 20, 250 8" style="fill:none;stroke:#3b82c4;stroke-width:6"/>
-    <text x="318" y="140" font-size="12" style="fill:#3b82c4">ナイル川</text>
+    <text x="352" y="146" font-size="12" text-anchor="end" style="fill:#3b82c4">ナイル川</text>
     <g class="m0"><circle cx="254" cy="22" r="8" style="fill:var(--red)"/><text x="240" y="27" font-size="14" text-anchor="end" style="fill:var(--ink)">メンフィス（古王国）</text></g>
     <g class="m2"><circle cx="279" cy="70" r="8" style="fill:var(--red)"/><text x="265" y="75" font-size="14" text-anchor="end" style="fill:var(--ink)">テル＝エル＝アマルナ</text></g>
     <g class="m1"><circle cx="296" cy="125" r="8" style="fill:var(--red)"/><text x="282" y="130" font-size="14" text-anchor="end" style="fill:var(--ink)">テーベ（中・新王国）</text></g>

@@ -212,7 +212,7 @@ SIMS.sw03_darius = {
   title:"ダレイオス1世のしくみ ― タップしよう",
   html:`<svg viewBox="0 0 360 170" role="img" aria-label="アケメネス朝の支配のしくみ">
     <g data-k2="king" style="cursor:pointer"><circle cx="180" cy="40" r="28" style="fill:var(--redbg);stroke:var(--red);stroke-width:2"/><text x="180" y="46" font-size="22" text-anchor="middle">👑</text></g>
-    ${[0,1,2].map(i=>`<g data-k2="sat" style="cursor:pointer"><rect x="${30+i*110}" y="110" width="80" height="44" rx="10" style="fill:var(--paper);stroke:var(--green);stroke-width:2"/><text x="${70+i*110}" y="137" font-size="13" text-anchor="middle" style="fill:var(--ink)">州・サトラップ</text></g><line x1="180" y1="68" x2="${70+i*110}" y2="108" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:6 4"/>`).join("")}
+    ${[0,1,2].map(i=>`<g data-k2="sat" style="cursor:pointer"><rect x="${16+i*114}" y="110" width="100" height="44" rx="10" style="fill:var(--paper);stroke:var(--green);stroke-width:2"/><text x="${66+i*114}" y="137" font-size="12" text-anchor="middle" style="fill:var(--ink)">州・サトラップ</text></g><line x1="180" y1="68" x2="${66+i*114}" y2="108" style="stroke:var(--gold);stroke-width:2;stroke-dasharray:6 4"/>`).join("")}
     <g data-k2="eye" style="cursor:pointer"><text x="300" y="44" font-size="26" text-anchor="middle">👁️👂</text><text x="300" y="66" font-size="11" text-anchor="middle" style="fill:var(--sub)">王の目・王の耳</text></g>
     <g data-k2="road" style="cursor:pointer"><text x="60" y="44" font-size="26" text-anchor="middle">🐎</text><text x="60" y="66" font-size="11" text-anchor="middle" style="fill:var(--sub)">王の道・駅伝制</text></g>
   </svg><p class="simmsg">王・州・目と耳・馬をタップすると、しくみがわかるよ。</p>`,

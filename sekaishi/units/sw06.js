@@ -179,7 +179,7 @@ Object.assign(TERMS,{
 SIMS.sw06_mibun = {
   title:"平民の権利の階段",
   html:`<svg viewBox="0 0 360 170" role="img" aria-label="身分闘争の階段">
-    ${[["護民官",0],["十二表法",1],["リキニウス・セクスティウス法",2],["ホルテンシウス法",3]].map(([n,i])=>`<g class="st${i}" style="transition:opacity .4s"><rect x="${10+i*86}" y="${128-i*30}" width="${340-i*86}" height="30" style="fill:${["#fde9ea","#fbd3d6","#f7b8bd","#f19aa1"][i]};stroke:var(--red)"/><text x="${16+i*86}" y="${148-i*30}" font-size="${n.length>8?10:13}" style="fill:#5a1420">${n}</text></g>`).join("")}
+    ${[["護民官",0],["十二表法",1],["リキニウス・セクスティウス法",2],["ホルテンシウス法",3]].map(([n,i])=>`<g class="st${i}" style="transition:opacity .4s"><rect x="${10+i*50}" y="${128-i*30}" width="${340-i*50}" height="30" style="fill:${["#fde9ea","#fbd3d6","#f7b8bd","#f19aa1"][i]};stroke:var(--red)"/><text x="${18+i*50}" y="${148-i*30}" font-size="13" style="fill:#5a1420">${n}</text></g>`).join("")}
     <text class="me" x="30" y="122" font-size="22">🧑‍🌾</text>
   </svg>`+SV.stepBtns,
   init(el){
@@ -189,7 +189,7 @@ SIMS.sw06_mibun = {
       "前5世紀半ば：<b>十二表法</b>。ローマ最古の成文法。法が貴族だけのものではなくなる。",
       "前367年：<b>リキニウス・セクスティウス法</b>。コンスル2人のうち1人を<b>平民</b>から。",
       "前287年：<b>ホルテンシウス法</b>。平民会の決議が<b>元老院の承認なしで国法</b>に。身分闘争の終わり！（でも元老院の指導は続く）"];
-    SV.steps(el,M,i=>{for(let k=0;k<4;k++)SV.q(el,".st"+k).style.opacity=i===0||k<i?1:.25;const k=Math.max(0,i-1);me.style.transform=i===0?"":`translate(${k*86}px,${-k*30-4}px)`});
+    SV.steps(el,M,i=>{for(let k=0;k<4;k++)SV.q(el,".st"+k).style.opacity=i===0||k<i?1:.25;const k=Math.max(0,i-1);me.style.transform=i===0?"":`translate(${k*50}px,${-k*30-4}px)`});
   }
 };
 SIMS.sw06_poeni = {

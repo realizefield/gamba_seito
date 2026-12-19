@@ -210,8 +210,8 @@ Object.assign(TERMS,{
 SIMS.sw07_gokentei = {
   title:"五賢帝を順番にタップ",
   html:(()=>{const N=[["ネルウァ","五賢帝の最初。次のトラヤヌスを養子にして後継ぎにした（養子による継承）。"],["トラヤヌス","ダキアなどを征服し、<b>ローマ帝国の領土が最大</b>に！"],["ハドリアヌス","拡大をやめて国境を守る。ブリテン島に<b>ハドリアヌスの長城</b>。"],["アントニヌス＝ピウス","平和な時代を保った「敬虔な」皇帝。"],["マルクス＝アウレリウス","<b>ストア派の哲学者皇帝</b>。『自省録』。中国の史書の「大秦王安敦」とされる。"]];
-    let s=`<svg viewBox="0 0 360 120" role="img" aria-label="五賢帝">`;
-    N.forEach(([n,d],i)=>{s+=`<g class="kt" data-d="${d}" data-n="${n}" style="cursor:pointer"><circle cx="${40+i*70}" cy="46" r="28" style="fill:var(--paper);stroke:var(--gold);stroke-width:2"/><text x="${40+i*70}" y="52" font-size="18" text-anchor="middle">👑</text><text x="${40+i*70}" y="96" font-size="${n.length>6?9:12}" text-anchor="middle" style="fill:var(--ink)">${n}</text><text x="${40+i*70}" y="112" font-size="10" text-anchor="middle" style="fill:var(--sub)">${i+1}</text></g>`});
+    let s=`<svg viewBox="0 0 360 126" role="img" aria-label="五賢帝">`;
+    N.forEach(([n,d],i)=>{s+=`<g class="kt" data-d="${d}" data-n="${n}" style="cursor:pointer"><circle cx="${40+i*70}" cy="46" r="28" style="fill:var(--paper);stroke:var(--gold);stroke-width:2"/><text x="${40+i*70}" y="52" font-size="18" text-anchor="middle">👑</text>${n.split("＝").length>1?`<text x="${40+i*70}" y="92" font-size="11" text-anchor="middle" style="fill:var(--ink)">${n.split("＝")[0]}＝</text><text x="${40+i*70}" y="106" font-size="11" text-anchor="middle" style="fill:var(--ink)">${n.split("＝").slice(1).join("＝")}</text>`:`<text x="${40+i*70}" y="96" font-size="12" text-anchor="middle" style="fill:var(--ink)">${n}</text>`}<text x="${40+i*70}" y="${n.includes("＝")?120:112}" font-size="10" text-anchor="middle" style="fill:var(--sub)">${i+1}</text></g>`});
     return s+`</svg><p class="simmsg">皇帝をタップしよう。「ネ・ト・ハ・ア・マ」！</p>`})(),
   init(el){
     el.addEventListener("click",ev=>{const c=ev.target.closest(".kt");if(!c)return;SV.qa(el,".kt circle").forEach(r=>r.style.strokeWidth=2);SV.q(c,"circle").style.strokeWidth=5;SV.msg(el,`<b>${c.dataset.n}</b>：${c.dataset.d}`)});
