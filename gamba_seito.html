@@ -254,6 +254,28 @@
   .epanel-steps span { background:#fff; border:1px solid #f3c9a4; color:#a14e10; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:20px; }
   .eq-ribbon { position:absolute; top:-1px; right:-1px; background:var(--orange); color:#fff; font-size:0.66rem; font-weight:700; padding:3px 10px; border-radius:0 12px 0 8px; letter-spacing:0.06em; }
   .epanel-note { font-size:0.72rem; color:var(--muted); margin:-4px 2px 12px; }
+
+  /* 江原予備校テキスト */
+  .ktx { background:linear-gradient(135deg,#f2f6ff 0%,#fff 60%); border:2px solid #b9cdf3; border-radius:14px; padding:18px 16px 14px; margin-bottom:36px; }
+  .ktx-desc { font-size:0.8rem; color:#4a5568; line-height:1.8; margin-bottom:12px; }
+  .ktx-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .ktx-tab { font:inherit; font-size:0.9rem; font-weight:700; padding:8px 20px; border-radius:24px; border:2px solid #2055b0; background:#fff; color:#2055b0; cursor:pointer; }
+  .ktx-tab.on { background:#2055b0; color:#fff; }
+  .ktx-b { display:none; background:#fff; border:1px solid #d6e0f3; border-radius:12px; padding:14px; }
+  .ktx-b.on { display:block; }
+  .ktx-h { font-family:'Noto Serif JP',serif; font-weight:700; color:var(--navy); border-left:4px solid #2055b0; padding-left:10px; margin-bottom:6px; }
+  .ktx-note { font-size:0.74rem; color:var(--muted); margin-bottom:10px; line-height:1.7; }
+  .ktx-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:10px 4px; border-top:1px dashed #d6e0f3; }
+  .ktx-name { min-width:170px; font-weight:700; color:#1f2d4d; }
+  .ktx-ic { margin-right:6px; }
+  .ktx-sub { display:inline-block; font-size:0.68rem; font-weight:700; color:#fff; background:#2055b0; border-radius:10px; padding:1px 8px; margin-right:8px; vertical-align:2px; }
+  .ktx-btns { display:flex; flex-wrap:wrap; gap:8px 14px; }
+  .ktx-pair { display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .ktx-kind { font-size:0.78rem; color:#333; white-space:nowrap; }
+  .ktx-kind small { color:var(--muted); margin-left:4px; }
+  .ktx-btn { white-space:nowrap; font:inherit; font-size:0.78rem; font-weight:700; padding:5px 12px; border-radius:16px; border:1px solid #2055b0; background:#fff; color:#2055b0; text-decoration:none; cursor:pointer; }
+  .ktx-btn:hover { background:#eaf1ff; }
+  .ktx-soon { font-size:0.85rem; color:var(--muted); padding:8px 2px; }
 </style>
 <script>
 /* 生徒ページの入口：高認体験版の目印を消す（体験版を先に開いた方も教材を見られるように）。 */
@@ -2046,6 +2068,22 @@ try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_d
     </div>
   </div>
 
+  <!-- 江原予備校テキスト（add_ehara.py） -->
+  <div class="section-title" id="sec-ehara" style="font-size:1rem;margin-bottom:16px;">江原予備校テキスト</div>
+  <div class="ktx" id="ktx">
+    <div class="ktx-desc">江原予備校のテキストです。科目のボタンを押すと、その科目のテキストが出ます。「📖 閲覧」で画面で読み、「🖨️ 印刷」で紙に印刷できます。</div>
+    <div class="ktx-tabs"><button type="button" class="ktx-tab" data-subj="kokugo">📜 国語</button><button type="button" class="ktx-tab" data-subj="sugaku">📐 数学</button><button type="button" class="ktx-tab" data-subj="eigo">📘 英語</button><button type="button" class="ktx-tab" data-subj="shakai">🌏 社会</button></div>
+    <div class="ktx-b" data-subj="kokugo"><div class="ktx-soon">国語のテキストは準備中です。</div></div>
+    <div class="ktx-b" data-subj="sugaku">
+      <div class="ktx-h">📐 数学　統一テキスト</div>
+      <div class="ktx-note">GAMBA と同じ章立て・同じ解き方でまとめたテキストです。本編は例題・練習（答えは空らん）、別冊は解答と補充問題です。本編で学んだあと、GAMBA の同じ章でくり返し練習しましょう。</div>
+      <div class="ktx-row"><div class="ktx-name"><span class="ktx-ic">📈</span><span class="ktx-sub">数学Ⅰ</span>二次関数</div><div class="ktx-btns"><span class="ktx-pair"><span class="ktx-kind">本編<small>76ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/niji_honpen.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/niji_honpen.pdf">🖨️ 印刷</button></span><span class="ktx-pair"><span class="ktx-kind">別冊（解答・補充問題）<small>60ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/niji_bessatsu.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/niji_bessatsu.pdf">🖨️ 印刷</button></span></div></div><div class="ktx-row"><div class="ktx-name"><span class="ktx-ic">📐</span><span class="ktx-sub">数学Ⅰ</span>三角比</div><div class="ktx-btns"><span class="ktx-pair"><span class="ktx-kind">本編<small>61ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/sankakuhi_honpen.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/sankakuhi_honpen.pdf">🖨️ 印刷</button></span><span class="ktx-pair"><span class="ktx-kind">別冊（解答・補充問題）<small>41ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/sankakuhi_bessatsu.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/sankakuhi_bessatsu.pdf">🖨️ 印刷</button></span></div></div><div class="ktx-row"><div class="ktx-name"><span class="ktx-ic">🔢</span><span class="ktx-sub">数学B</span>数列</div><div class="ktx-btns"><span class="ktx-pair"><span class="ktx-kind">本編<small>63ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/suuretsu_honpen.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/suuretsu_honpen.pdf">🖨️ 印刷</button></span><span class="ktx-pair"><span class="ktx-kind">別冊（解答・補充問題）<small>45ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/suuretsu_bessatsu.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/suuretsu_bessatsu.pdf">🖨️ 印刷</button></span></div></div><div class="ktx-row"><div class="ktx-name"><span class="ktx-ic">➡️</span><span class="ktx-sub">数学C</span>ベクトル</div><div class="ktx-btns"><span class="ktx-pair"><span class="ktx-kind">本編<small>105ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/vector_honpen.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/vector_honpen.pdf">🖨️ 印刷</button></span><span class="ktx-pair"><span class="ktx-kind">別冊（解答・補充問題）<small>102ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/vector_bessatsu.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/vector_bessatsu.pdf">🖨️ 印刷</button></span></div></div><div class="ktx-row"><div class="ktx-name"><span class="ktx-ic">🌀</span><span class="ktx-sub">数学Ⅲ</span>複素数平面</div><div class="ktx-btns"><span class="ktx-pair"><span class="ktx-kind">本編<small>82ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/fukuso_honpen.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/fukuso_honpen.pdf">🖨️ 印刷</button></span><span class="ktx-pair"><span class="ktx-kind">別冊（解答・補充問題）<small>87ページ</small></span><a class="ktx-btn" href="ehara_text/sugaku/fukuso_bessatsu.pdf" target="_blank" rel="noopener">📖 閲覧</a><button type="button" class="ktx-btn ktx-print" data-pdf="ehara_text/sugaku/fukuso_bessatsu.pdf">🖨️ 印刷</button></span></div></div>
+    </div>
+    <div class="ktx-b" data-subj="eigo"><div class="ktx-soon">英語のテキストは準備中です。</div></div>
+    <div class="ktx-b" data-subj="shakai"><div class="ktx-soon">社会のテキストは準備中です。</div></div>
+  </div>
+  <!-- /江原予備校テキスト -->
+
   <div class="section-title">GAMBAシステムの3つの特長</div>
   <div class="features-grid">
     <div class="feature-item">
@@ -2421,5 +2459,31 @@ try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_d
 })();
 </script>
 
+<script>/* 江原予備校テキスト：科目ボタンと印刷（add_ehara.py） */
+(function(){
+  var box=document.getElementById('ktx'); if(!box) return;
+  box.querySelectorAll('.ktx-tab').forEach(function(t){
+    t.addEventListener('click',function(){
+      var on=!t.classList.contains('on');
+      box.querySelectorAll('.ktx-tab').forEach(function(x){x.classList.remove('on');});
+      box.querySelectorAll('.ktx-b').forEach(function(x){x.classList.remove('on');});
+      if(on){ t.classList.add('on'); box.querySelector('.ktx-b[data-subj="'+t.dataset.subj+'"]').classList.add('on'); }
+    });
+  });
+  box.querySelectorAll('.ktx-print').forEach(function(b){
+    b.addEventListener('click',function(){
+      var u=b.dataset.pdf;
+      if(window.matchMedia('(pointer:coarse)').matches){ window.open(u,'_blank'); return; }
+      var f=document.createElement('iframe');
+      f.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+      f.src=u; document.body.appendChild(f);
+      f.addEventListener('load',function(){
+        setTimeout(function(){ try{ f.contentWindow.focus(); f.contentWindow.print(); }catch(e){ window.open(u,'_blank'); } },600);
+        setTimeout(function(){ f.remove(); },60000);
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
