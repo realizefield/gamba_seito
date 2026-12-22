@@ -22,11 +22,11 @@ function mk(c,tm){
   function A(a,fn){if(a<=0)return;c.save();c.globalAlpha*=Math.min(1,a);fn();c.restore();}
   g.alpha=A;
   g.at=function(x,y,r,fn){c.save();c.translate(x,y);if(r)c.rotate(r);fn();c.restore();};
-  g.line=function(x1,y1,x2,y2,o){o=o||{};var k=o.k===undefined?1:o.k;if(k<=0)return;c.save();c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;c.lineCap=o.dash?'butt':'round';if(o.dash)c.setLineDash(o.dash===1?[5,4]:o.dash);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1+(x2-x1)*k,y1+(y2-y1)*k);c.stroke();c.restore();};
-  g.poly=function(p,o){o=o||{};c.save();c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});if(o.close!==false)c.closePath();if(o.f){c.fillStyle=o.f;c.fill();}if(o.c!==0){c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;c.lineJoin='round';if(o.dash)c.setLineDash(o.dash===1?[5,4]:o.dash);c.stroke();}c.restore();};
+  g.line=function(x1,y1,x2,y2,o){o=o||{};var k=o.k===undefined?1:o.k;if(k<=0)return;c.save();c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;c.lineCap=o.dash?'butt':'round';if(o.dash)c.setLineDash(Array.isArray(o.dash)?o.dash:[5,4]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x1+(x2-x1)*k,y1+(y2-y1)*k);c.stroke();c.restore();};
+  g.poly=function(p,o){o=o||{};c.save();c.beginPath();p.forEach(function(q,i){i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]);});if(o.close!==false)c.closePath();if(o.f){c.fillStyle=o.f;c.fill();}if(o.c!==0){c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;c.lineJoin='round';if(o.dash)c.setLineDash(Array.isArray(o.dash)?o.dash:[5,4]);c.stroke();}c.restore();};
   g.path=function(p,o){o=o||{};var k=o.k===undefined?1:o.k;if(k<=0||p.length<2)return;var n=(p.length-1)*k,m=Math.floor(n),q=p.slice(0,m+1);if(m<p.length-1){var a=p[m],b=p[m+1],f=n-m;q.push([a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]);}g.poly(q,{close:false,c:o.c,w:o.w,dash:o.dash});return q[q.length-1];};
   g.fn=function(f,a,b,o){var p=[],n=(o&&o.n)||90;for(var i=0;i<=n;i++){var x=a+(b-a)*i/n;p.push([x,f(x)]);}return g.path(p,o);};
-  g.circ=function(x,y,r,o){o=o||{};if(r<=0)return;c.save();c.beginPath();c.arc(x,y,r,o.a||0,o.b===undefined?2*PI:o.b,!!o.ccw);if(o.f){c.fillStyle=o.f;c.fill();}if(o.c!==0){c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;if(o.dash)c.setLineDash(o.dash===1?[5,4]:o.dash);c.stroke();}c.restore();};
+  g.circ=function(x,y,r,o){o=o||{};if(r<=0)return;c.save();c.beginPath();c.arc(x,y,r,o.a||0,o.b===undefined?2*PI:o.b,!!o.ccw);if(o.f){c.fillStyle=o.f;c.fill();}if(o.c!==0){c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;if(o.dash)c.setLineDash(Array.isArray(o.dash)?o.dash:[5,4]);c.stroke();}c.restore();};
   /* 文字：{a/b}＝分数　_x _{xy}＝下付き　^x ^{xy}＝上付き　√(…)＝根号 */
   function parse(s){var out=[],i=0,b='';function fl(){if(b){out.push({t:b});b='';}}
     function grp(o,e){var d=0,j=i;for(;j<s.length;j++){if(s[j]===o)d++;if(s[j]===e&&--d===0)break;}var r=s.slice(i+1,j);i=j+1;return r;}
