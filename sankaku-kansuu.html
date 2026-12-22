@@ -165,6 +165,8 @@ nav.chap button{min-width:118px;font-size:.8rem}
 <footer>江原予備校 GAMBA　／　当校テキスト「数学Ⅱ　第6章　三角関数，加法定理」をもとに作成</footer>
 <canvas id="cf"></canvas>
 
+<script src="vxh/sankaku-kansuu.js?v=1"></script>
+<script src="vxh/vx-h.js?v=1"></script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
@@ -302,7 +304,7 @@ const exPage=c=>h=>{
   const show=i=>{[...tabs.children].forEach((b,j)=>b.classList.toggle('on',j===i));area.innerHTML='';
     const e=list[i];const card=el('div','card');
     card.innerHTML=`<h2>【${e.no}】</h2><div class="big" style="font-size:1.5rem">${TX(e.stem)}</div><p>まず自分で考えてみましょう。困ったらヒントを押してください。その後「解説を始める」で確かめます。</p>`;
-    card.appendChild(hintBox(e.hints.map(TX)));
+    if(window.VXH_ex)VXH_ex(card,e,DATA.EX.indexOf(e));card.appendChild(hintBox(e.hints.map(TX)));
     const sh=el('div');
     const ansHtml=/[<]/.test(e.ans)||e.ans.indexOf('$')>=0||/[^\x00-\x7f]/.test(e.ans)?TX(e.ans):TX('$'+e.ans+'$');
     stepper(sh,e.steps.map(s=>'<p>'+TX(s)+'</p>').concat(['<div class="ok big" style="font-size:1.4rem">答え　'+ansHtml+'</div>']));
