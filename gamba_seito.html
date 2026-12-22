@@ -237,6 +237,10 @@
   .eq-ribbon { position:absolute; top:-1px; right:-1px; background:var(--orange); color:#fff; font-size:0.66rem; font-weight:700; padding:3px 10px; border-radius:0 12px 0 8px; letter-spacing:0.06em; }
   .epanel-note { font-size:0.72rem; color:var(--muted); margin:-4px 2px 12px; }
 </style>
+<script>
+/* 生徒ページの入口：高認体験版の目印を消す（体験版を先に開いた方も教材を見られるように）。 */
+try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_demo_token');}catch(e){}
+</script>
 </head>
 <body>
 
