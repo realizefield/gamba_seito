@@ -8,6 +8,7 @@ var css=`
 .vxb button,.vxp button{font-family:inherit;font-size:.92em;font-weight:700;border:none;border-radius:999px;padding:7px 14px;cursor:pointer;background:#e64980;color:#fff;box-shadow:0 2px 0 #a61e4d;margin:0}
 .vxb button:active,.vxp button:active{transform:translateY(2px);box-shadow:none}
 .vxb .cr{font-size:10.5px;color:#868e96;margin-left:auto}
+@media(max-width:480px){.vxp .bd table{width:100%;min-width:0!important}.vxp .bd table th,.vxp .bd table td{padding:6px 1px!important;min-width:0!important;font-size:.84em!important;text-align:center}}
 .vxo,.vxo *,.vxb,.vxb *,.vxf{box-sizing:border-box}
 .vxo{position:fixed;inset:0;background:rgba(30,41,59,.55);z-index:9998;display:flex;align-items:center;justify-content:center;padding:8px;animation:vxfade .2s}
 @keyframes vxfade{from{opacity:0}to{opacity:1}}
