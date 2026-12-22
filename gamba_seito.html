@@ -31,6 +31,24 @@
   .subject-nav { position:sticky; top:0; z-index:50; display:flex; flex-wrap:wrap; gap:8px; justify-content:center; background:rgba(255,255,255,0.96); padding:10px 8px; margin:0 0 20px; border-bottom:1px solid #e3e8f0; }
   .subject-nav a { background:var(--navy); color:#fff; text-decoration:none; font-weight:700; font-size:0.9rem; padding:8px 20px; border-radius:24px; letter-spacing:0.08em; }
   .subject-nav a:hover { background:var(--orange); }
+  /* ===== 江原予備校テキスト（PDF）の欄：中学GAMBAと同じ形 ===== */
+  .tpdf-panel-wrap { background:var(--white); border-radius:var(--radius); overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); margin-bottom:48px; }
+  .tpdf-panel-head { background:var(--navy); color:white; padding:20px 24px; display:flex; align-items:center; gap:14px; }
+  .tpdf-panel-icon { font-size:2rem; flex-shrink:0; }
+  .tpdf-panel-title { font-size:1rem; font-weight:700; margin-bottom:3px; }
+  .tpdf-panel-sub { font-size:0.75rem; color:rgba(255,255,255,0.75); }
+  .tx-body { padding:14px 24px 18px; border-bottom:1px solid #f0f0f0; }
+  .tx-h { font-weight:800; color:var(--navy); font-size:0.95rem; margin-bottom:6px; }
+  .tx-list { display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:4px 20px; }
+  .tx-u { display:flex; align-items:center; gap:8px; font-size:0.85rem; border-bottom:1px dashed #e3e3e3; padding:8px 0; }
+  .tx-u .t { flex:1; min-width:0; }
+  .tx-u .d { display:block; font-size:0.7rem; color:var(--muted); line-height:1.5; }
+  .tx-u a { font-size:0.75rem; font-weight:700; text-decoration:none; padding:6px 11px; border-radius:12px; background:#fdeceb; color:#b3261e; white-space:nowrap; }
+  .tx-u a.k { background:#eef3fb; color:var(--navy); }
+  .tx-u a:hover { opacity:0.75; }
+  .tpdf-footer { padding:16px 24px; background:#fafaf8; font-size:0.72rem; color:var(--muted); line-height:1.6; }
+  @media(max-width:560px){ #sec-text { scroll-margin-top:165px; } .tx-body { padding:14px 16px 18px; } .tx-list { grid-template-columns:1fr; } .tx-u { flex-wrap:wrap; } .tx-u .t { flex-basis:100%; } }
+
   .section-title[id] { scroll-margin-top:70px; }
   .section-title { font-family:'Noto Serif JP',serif; font-size:1.1rem; font-weight:700; color:var(--navy); margin-bottom:24px; padding-left:14px; border-left:4px solid var(--orange); }
 
@@ -273,6 +291,7 @@ try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_d
     <a href="#sec-soc">社会</a>
     <a href="#sec-jpn">国語</a>
     <a href="#sec-info">情報</a>
+    <a href="#sec-text">テキスト</a>
   </nav>
 
   <!-- ===== ホームパネル（科目から選ぶ） ===== -->
@@ -1996,6 +2015,35 @@ try{localStorage.removeItem('gamba_demo_start');localStorage.removeItem('gamba_d
       <div class="card-desc">共通テスト「情報Ⅰ」のプログラミング問題を、予想→1行ずつ実行→トレース表を埋める→共通テスト形式の順で学べます。共通テスト用プログラム表記の読み方から、長文問題・模擬試験まで全4章（32単元）。</div>
       <div class="card-footer-link">学習する <span>→</span></div>
     </a>
+  </div>
+
+  <!-- ===== 江原予備校テキスト（PDF） ===== -->
+  <div class="section-title" id="sec-text">江原予備校テキスト（PDF・オリジナル教材）</div>
+  <div class="tpdf-panel-wrap">
+    <div class="tpdf-panel-head">
+      <div class="tpdf-panel-icon">📄</div>
+      <div>
+        <div class="tpdf-panel-title">江原予備校　高校生 テキスト</div>
+        <div class="tpdf-panel-sub">化学（理論化学） ／ PDF閲覧・印刷対応</div>
+      </div>
+    </div>
+    <div class="tx-body">
+      <div class="tx-h">🌡️ 化学（理論化学）　GAMBAと同じ章立てで、例題＋練習問題</div>
+      <div class="tx-list">
+        <div class="tx-u"><span class="t"><b>三態と状態変化</b><span class="d">三態・蒸気圧・状態図・熱量の計算</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/01_santai_honpen.pdf" target="_blank" rel="noopener">本編 18p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/01_santai_bessatsu.pdf" target="_blank" rel="noopener">別冊 14p</a></div>
+        <div class="tx-u"><span class="t"><b>気体の法則</b><span class="d">状態方程式・分圧・水上置換・実在気体</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/02_kitai_honpen.pdf" target="_blank" rel="noopener">本編 23p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/02_kitai_bessatsu.pdf" target="_blank" rel="noopener">別冊 17p</a></div>
+        <div class="tx-u"><span class="t"><b>溶解度</b><span class="d">溶解度曲線・析出量・水和物</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/03_youkaido_honpen.pdf" target="_blank" rel="noopener">本編 20p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/03_youkaido_bessatsu.pdf" target="_blank" rel="noopener">別冊 15p</a></div>
+        <div class="tx-u"><span class="t"><b>粒子の結合と結晶</b><span class="d">単位格子・密度・充填率・イオン結晶</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/04_kesshou_honpen.pdf" target="_blank" rel="noopener">本編 16p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/04_kesshou_bessatsu.pdf" target="_blank" rel="noopener">別冊 15p</a></div>
+        <div class="tx-u"><span class="t"><b>沸点上昇・凝固点降下・コロイド</b><span class="d">濃度の換算・分子量・浸透圧・コロイド</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/05_kihaku_honpen.pdf" target="_blank" rel="noopener">本編 20p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/05_kihaku_bessatsu.pdf" target="_blank" rel="noopener">別冊 16p</a></div>
+        <div class="tx-u"><span class="t"><b>熱化学</b><span class="d">反応エンタルピー・ヘスの法則・結合エネルギー</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/06_netsukagaku_honpen.pdf" target="_blank" rel="noopener">本編 22p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/06_netsukagaku_bessatsu.pdf" target="_blank" rel="noopener">別冊 20p</a></div>
+        <div class="tx-u"><span class="t"><b>電池と電気分解</b><span class="d">イオン化傾向・鉛蓄電池・燃料電池・電気分解</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/07_denchi_honpen.pdf" target="_blank" rel="noopener">本編 17p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/07_denchi_bessatsu.pdf" target="_blank" rel="noopener">別冊 16p</a></div>
+        <div class="tx-u"><span class="t"><b>化学平衡</b><span class="d">平衡定数・pH・緩衝液・溶解度積</span></span><a href="https://realizefield.github.io/r-kagaku-riron/text/08_heikou_honpen.pdf" target="_blank" rel="noopener">本編 27p</a><a class="k" href="https://realizefield.github.io/r-kagaku-riron/text/08_heikou_bessatsu.pdf" target="_blank" rel="noopener">別冊 20p</a></div>
+      </div>
+    </div>
+    <div class="tpdf-footer">
+      本編は、空らんをうめながら解き方をたどるテキストです。別冊は、解答と補充問題です。<br>
+      スマホ・タブレット・PCで開けます。印刷もできます。
+    </div>
   </div>
 
   <div class="section-title">GAMBAシステムの3つの特長</div>
