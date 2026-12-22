@@ -111,9 +111,15 @@ function open(d,no,box){
     };});
   }
   function hasQ(k){return Q&&Q[0]===k;}
+  /* せまい画面で長い式がはみ出すときは、その式だけ小さくして全部見えるようにする */
+  function fit(){P.querySelectorAll('.bd .st.now .katex,.qq .katex').forEach(function(e){var b=e.closest('.st,.qq'),w=0;e.style.fontSize='';
+    var B=e.querySelectorAll('.base,.katex-base');B.forEach(function(x){w=Math.max(w,x.offsetWidth);});
+    var a=b.clientWidth-26,r=a/w;if(!(w>a&&a>0))return;
+    if(r<.7)B.forEach(function(x){if(x.offsetWidth>a){x.style.whiteSpace='normal';x.style.width='auto';}});
+    else e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*r*.98).toFixed(1)+'px';});}
   function go(k,auto){
     if(k<0||k>=n)return;cur=k;waitQ=false;qz.classList.remove('on');
-    dots.forEach(function(e,i){e.classList.toggle('on',i===k);});board(k);show(k,0);bar.style.width='0';
+    dots.forEach(function(e,i){e.classList.toggle('on',i===k);});board(k);fit();show(k,0);bar.style.width='0';
     P.querySelector('.try').classList.toggle('on',k===n-1);
     au.src=A(k);if(k+1<n){var pre=new Audio();pre.preload='auto';pre.src=A(k+1);}
     if(auto){au.play().then(function(){if(cur===k)setPlay(true);}).catch(function(){if(cur!==k)return;show(k,1);setPlay(false);if(hasQ(k))quiz(k);});}
