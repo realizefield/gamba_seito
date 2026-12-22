@@ -151,7 +151,7 @@ nav.chap button{min-width:118px;font-size:.8rem}
 .open,.star,.tabs button,.choice,.btn{min-height:44px}.star{min-width:44px}
 @media(max-width:560px){.ra{flex-direction:column;padding:6px}.rn{width:34px}.stat{gap:12px}}
 .katex svg{display:block!important;position:absolute!important;width:100%!important;height:inherit!important;max-width:none!important;margin:0!important}
-.katex .overlay{position:relative!important}
+.katex .overlay,.katex .katex-overlay{position:relative!important}
 </style>
 </head>
 <body>
@@ -177,7 +177,7 @@ const store={
   set(k,v){MEM[k]=v;try{const o=JSON.parse(localStorage.getItem('gk_vector_v1')||'{}');o[k]=v;localStorage.setItem('gk_vector_v1',JSON.stringify(o));}catch(e){}}
 };
 /* 分数・ルートは KaTeX で表示（読み込めないときだけ、簡易表示に切りかえ） */
-const KX=t=>{try{return window.katex?katex.renderToString(t,{throwOnError:false,output:'html',strict:false}):null;}catch(e){return null;}};
+const KX=t=>{try{return window.katex?katex.renderToString(t.replace(/&gt;/g,'>').replace(/&lt;/g,'<'),{throwOnError:false,output:'html',strict:false}):null;}catch(e){return null;}};
 const tx=s=>/[^\x00-\x7F]/.test(String(s))?`\\text{${s}}`:String(s).replace('−','-');
 const F=(n,d)=>KX(`\\dfrac{${tx(n)}}{${tx(d)}}`)||`<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`;
 function stepper(host,steps,startMsg){
@@ -510,7 +510,7 @@ window.__BANK=BANK;window.__DATA=DATA;
 </style>
 <script>
 (function(){
-const K=(t)=>{try{return window.katex?katex.renderToString(t,{throwOnError:false}):t}catch(e){return t}};
+const K=(t)=>{try{return window.katex?katex.renderToString(t.replace(/&gt;/g,'>').replace(/&lt;/g,'<'),{throwOnError:false}):t}catch(e){return t}};
 const VV=s=>s.length==1?'\\vec{'+s+'}':'\\overrightarrow{\\mathrm{'+s+'}}';
 const par=v=>v<0?'('+v+')':''+v;
 function init(el){
