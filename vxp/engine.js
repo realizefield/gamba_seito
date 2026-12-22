@@ -109,6 +109,8 @@ function mk(c,tm){
   g.rect=function(x,y,w,h,o){o=o||{};c.save();if(o.al!==undefined)c.globalAlpha*=o.al;if(o.f){c.fillStyle=o.f;c.fillRect(x,y,w,h);}if(o.c!==0){c.strokeStyle=o.c||C.K;c.lineWidth=o.w||2;if(o.dash)c.setLineDash([5,4]);c.strokeRect(x,y,w,h);}c.restore();};
   // 長さを示す両矢印
   g.dim=function(x1,y1,x2,y2,lab,k,o){o=o||{};if(k===undefined)k=1;if(k<=0)return;A(k,function(){var mx=(x1+x2)/2,my=(y1+y2)/2;g.arr(mx,my,x2-mx,y2-my,o.c||C.S,1,'',{w:1.6,h:8});g.arr(mx,my,x1-mx,y1-my,o.c||C.S,1,'',{w:1.6,h:8});if(lab)g.txt(mx+(o.lx||0),my+(o.ly===undefined?0:o.ly),lab,{c:o.lc||C.K,z:o.z||14});});};
+  // 滑車。u＝糸が動いた長さ（回る）
+  g.pulley=function(x,y,r,u){g.circ(x,y,r,{f:'#e6e9ef',w:2});g.circ(x,y,2.6,{f:C.K});var a=(u||0)/r;for(var i=0;i<3;i++){var b=a+i*2*PI/3;g.line(x+r*.35*Math.cos(b),y+r*.35*Math.sin(b),x+r*.8*Math.cos(b),y+r*.8*Math.sin(b),{c:C.S,w:2});}};
   // 棒グラフ
   g.bar=function(x,y,w,h,col,lab,o){o=o||{};var y0=h>=0?y-h:y;g.rect(x-w/2,y0,w,Math.abs(h),{f:col,c:C.K,w:1.3});if(lab)g.txt(x,y+(h>=0?12:-12),lab,{z:o.z||13,c:o.c});};
   return g;}
