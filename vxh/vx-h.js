@@ -90,12 +90,13 @@ function open(d,no,box){
   var au=new Audio(),fx=new Audio();au.preload='none';
   var cur=-1,playing=false,waitQ=false,lastG=-9;
   function board(k){
-    var h='',j=0;for(var i=0;i<=k;i++){if(S[i][0]===null)continue;j++;h+='<div class="st'+(i===k?' now':'')+'"><span class="badge">STEP '+j+'</span>'+T(S[i][0])+'</div>';}
+    var h='',j=d.g?-1:0,w=k;while(w>0&&S[w][0]===null)w--; /* 板書のない場面は、前の板書を出したままにする */
+    for(var i=0;i<=k;i++){if(S[i][0]===null)continue;j++;h+='<div class="st'+(i===w?' now':'')+'"><span class="badge">'+(j?'STEP '+j:'💡 考え方')+'</span>'+T(S[i][0])+'</div>';}
     if(k===n-1)h+='<div class="ansb">答え　'+T(d.a)+'</div>';
     bd.innerHTML=h;var nw=bd.querySelector('.now')||bd.querySelector('.ansb');if(nw)requestAnimationFrame(function(){bd.scrollTop=Math.max(0,nw.offsetTop-8);});
     var g=S[k][2];if(g!==lastG){lastG=g;fg.innerHTML=g<0?'':d.fs[g];}
   }
-  function A(k){return LIB+V+'/'+no+'-'+k+'.mp3';}
+  function A(k){return LIB+(d.v||V+'/'+no)+'-'+k+'.mp3';}  // d.v … 音声が別の単元・別の置き場所にあるとき
   function show(k,p){var t=C(S[k][1]),m=Math.round(t.length*p);bub.innerHTML=t.slice(0,m).join('')+'<span class="rest">'+t.slice(m).join('')+'</span>';}
   function setPlay(on){playing=on;P.classList.toggle('play',on);pb.textContent=on?'⏸ 一時停止':(cur>=n-1&&au.ended?'↻ もう一度':'▶ つづき');}
   function quiz(k){waitQ=true;
@@ -156,6 +157,22 @@ window.VXH_ex=function(card,e,i){
   if(d.q!==e.stem.replace(/<svg[\s\S]*?<\/svg>/g,'')||d.a0!==e.ans){console.warn('vx: 例題が変わっています',i);return;}
   VXH_btn(card,i);
 };
+function hs(t){var h=5381;for(var i=0;i<t.length;i++)h=((h*33)^t.charCodeAt(i))>>>0;return h.toString(36);}
+// これだけは（math1a/2b_koredakewa）用：単元の画面を作ったあとに呼ぶ。問題と答えが同じときだけボタンを出す
+window.VXH_kd=function(u){
+  u.pats.forEach(function(p){var k=u.ch.key+'-'+p.id,d=window.VXH.ex[k],e=p.ex[0],c=document.getElementById('p-'+p.id),q=c&&c.querySelector('.exq');if(!d||!q)return;
+    if(d.c!==hs(e.stem+e.ans)){console.warn('vx: 例題が変わっています',k);return;}
+    var b=document.createElement('div');q.after(b);VXH_btn(b,k);});
+};
+// 数学トレーニング用：板書はページの「考え方・STEP」をそのまま使う。tr={id:[問題のしるし,[字幕…],[クイズの選択肢…]]}
+window.VXH_trs=function(DATA){var V=window.VXH;V.ex={};
+  DATA.forEach(function(p,x){var t=V.tr[p.id];if(!t)return;
+    if(t[0]!==hs(p.q+p.gaiyo+p.steps.join('')+p.ans)){console.warn('vx: 問題が変わっています',p.id);return;}
+    var b=[p.gaiyo].concat(p.steps),o=t[2];
+    V.ex[p.id]={g:1,t:'問題'+(x+1)+'　'+p.cat,q:p.q,a:p.ans,fs:[],v:V.v+p.id,sc:t[1].map(function(s,i){return [b[i],s,-1];}),
+      k:o?[b.length-2,'つづきを自分で計算してみましょう。答えはどれ？',o.map(function(i){return p.ch.opts[i];}),o.indexOf(p.ch.ok),'STEP '+(b.length-2)+' までの式を見ながら、紙に書いて計算してみましょう。']:null};});
+};
+window.VXH_tr=function(p){if(!window.VXH.ex||!window.VXH.ex[p.id])return;var c=document.querySelector('#main .card'),b=c&&c.querySelector('.btns');if(b)VXH_btn(c,p.id,b);};
 // 数学B 数列（EX3-*.html）用
 window.VXH_page=function(){
   [].forEach.call(document.querySelectorAll('.ex-step-btn'),function(b,i){
