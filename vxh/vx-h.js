@@ -101,7 +101,7 @@ function open(d,no,box){
   function setPlay(on){playing=on;P.classList.toggle('play',on);pb.textContent=on?'⏸ 一時停止':(cur>=n-1&&au.ended?'↻ もう一度':'▶ つづき');}
   function quiz(k){waitQ=true;
     qz.innerHTML='<div class="k">🤔 '+T(Q[1])+'</div>'+Q[2].map(function(o,i){return '<button data-o="'+i+'">'+T(o)+'</button>';}).join('')+'<div class="hint"></div>';
-    qz.classList.add('on');
+    qz.classList.add('on');fit();
     [].forEach.call(qz.querySelectorAll('[data-o]'),function(b){b.onclick=function(){
       if(!waitQ)return;var i=+b.dataset.o;
       if(i===Q[3]){b.classList.add('ok');waitQ=false;fx.src=LIB+'ok.mp3';fx.play().catch(function(){});
@@ -113,9 +113,9 @@ function open(d,no,box){
   }
   function hasQ(k){return Q&&Q[0]===k;}
   /* せまい画面で長い式がはみ出すときは、その式だけ小さくして全部見えるようにする */
-  function fit(){P.querySelectorAll('.bd .st.now .katex,.qq .katex').forEach(function(e){var b=e.closest('.st,.qq'),w=0;e.style.fontSize='';
+  function fit(){P.querySelectorAll('.bd .st.now .katex,.qq .katex,.qz .katex').forEach(function(e){var b=e.closest('.st,.qq,.qz'),w=0;e.style.fontSize='';
     var B=e.querySelectorAll('.base,.katex-base');B.forEach(function(x){w=Math.max(w,x.offsetWidth);});
-    var a=b.clientWidth-26,r=a/w;if(!(w>a&&a>0))return;
+    var a=b.clientWidth-(b===qz?56:26),r=a/w;if(!(w>a&&a>0))return;
     if(r<.7)B.forEach(function(x){if(x.offsetWidth>a){x.style.whiteSpace='normal';x.style.width='auto';}});
     else e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*r*.98).toFixed(1)+'px';});}
   function go(k,auto){
