@@ -113,7 +113,7 @@ function open(d,no,box){
   }
   function hasQ(k){return Q&&Q[0]===k;}
   /* せまい画面で長い式がはみ出すときは、その式だけ小さくして全部見えるようにする */
-  function fit(){P.querySelectorAll('.bd .st.now .katex,.qq .katex,.qz .katex').forEach(function(e){var b=e.closest('.st,.qq,.qz'),w=0;e.style.fontSize='';
+  function fit(){P.querySelectorAll('.bd .st.now .katex,.bd .ansb .katex,.qq .katex,.qz .katex').forEach(function(e){var b=e.closest('.st,.ansb,.qq,.qz'),w=0;e.style.fontSize='';
     var B=e.querySelectorAll('.base,.katex-base');B.forEach(function(x){w=Math.max(w,x.offsetWidth);});
     var a=b.clientWidth-(b===qz?56:26),r=a/w;if(!(w>a&&a>0))return;
     if(r<.7)B.forEach(function(x){if(x.offsetWidth>a){x.style.whiteSpace='normal';x.style.width='auto';}});
