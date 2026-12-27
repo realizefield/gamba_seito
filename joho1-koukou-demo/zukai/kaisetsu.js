@@ -11,6 +11,8 @@ var WORDS=[
  [/そうでなければ/,'<code>そうでなければ</code>：上の条件がどれも違ったときに実行します。'],
  [/ながら繰り返す/,'<code>○を A から B まで C ずつ増やしながら繰り返す</code>：○を A にして中を実行し、C を足してまた実行します。B を超えたら終わります。B のときも実行します。'],
  [/の間繰り返す/,'<code>条件 の間繰り返す</code>：条件が真の間、中の行を何度も実行します。毎回、先に条件を調べます。'],
+ [/\*\*/,'<code>**</code>：累乗です。2 ** 3 は 2×2×2 で 8 です。'],
+ [/[^*]\*[^*]/,'<code>*</code>：掛け算（×）です。'],
  [/表示する/,'<code>表示する( )</code>：かっこの中の値を画面に出します。<code>"　"</code> で囲んだ部分は、そのままの文字です。'],
  [/÷/,'<code>÷</code>：割り算の答えの整数の部分（商）です。17 ÷ 5 は 3 です。'],
  [/%/,'<code>%</code>：割り算の余りです。17 % 5 は 2 です。'],
@@ -23,14 +25,52 @@ function words(lines){var w=WORDS.filter(function(p){return lines.some(function(
  return w.length?'<p><b>使われている書き方</b></p><ul>'+w.map(function(p){return '<li>'+p[1]+'</li>';}).join('')+'</ul>':'';}
 function trace(lines,inputs){try{return run(lines,inputs).filter(function(s){return s.l>=0;});}catch(e){return [];}}
 function vals(s){return Object.keys(s.v).map(function(k){return k+' = '+fmtVal(s.v[k]);}).join('、')||'まだありません';}
+/* 計算の順番を1つずつ */
+var SYM={'**':['累乗','を'],'*':['掛け算'],'/':['割り算'],'÷':['割り算の商（整数の部分）'],'%':['割り算の余り'],'+':['足し算'],'-':['引き算']};
+function calcSteps(expr){
+ var tk=String(expr).match(/\d+(\.\d+)?|\*\*|[+\-*\/÷%()]|\S/g)||[];
+ if(!tk.every(function(t){return /^(\d+(\.\d+)?|\*\*|[+\-*\/÷%()])$/.test(t);}))return null;
+ for(var i=0;i<tk.length;i++)if(tk[i]==='-'&&(i===0||/^(\*\*|[+\-*\/÷%(])$/.test(tk[i-1])))return null;
+ var out=[],g=0;
+ function num(x){return /^-?\d/.test(x);}
+ while(tk.length>1&&g++<20){
+  var l=0,r=tk.length,c=tk.indexOf(')');
+  if(c>=0){l=tk.lastIndexOf('(',c)+1;r=c;if(l<1)return null;
+   if(r-l===1){tk.splice(l-1,3,tk[l]);continue;}}
+  var at=-1,j;
+  for(j=r-2;j>l;j--)if(tk[j]==='**'){at=j;break;}
+  [['*','/','÷','%'],['+','-']].forEach(function(set){if(at<0)for(var k=l+1;k<r-1;k++)if(set.indexOf(tk[k])>=0){at=k;break;}});
+  if(at<0||!num(tk[at-1])||!num(tk[at+1]))return null;
+  var a=+tk[at-1],o=tk[at],b=+tk[at+1],v=o==='**'?Math.pow(a,b):o==='*'?a*b:o==='/'?a/b:o==='÷'?Math.floor(a/b):o==='%'?a%b:o==='+'?a+b:a-b;
+  v=Math.round(v*1e10)/1e10;
+  var how=o==='**'?a+' を '+b+' 回かけます（'+(b>0&&b<9?Array(b+1).join(a+'×').slice(0,-1):a+'の'+b+'乗')+'）':o==='*'?a+' × '+b:o==='/'?a+' ÷ '+b:o==='÷'?a+' の中に '+b+' は '+v+' 回入ります':o==='%'?a+' を '+b+' で割ると '+Math.floor(a/b)+' 余り '+(a%b):a+' '+o+' '+b;
+  tk.splice(at-1,3,String(v));
+  for(var m=0;m<tk.length-2;m++)if(tk[m]==='('&&tk[m+2]===')'){tk.splice(m,3,tk[m+1]);}
+  out.push({part:a+' '+o+' '+b,kind:SYM[o][0],how:how,v:v,rest:tk.join(' '),done:tk.length===1});
+ }
+ return tk.length===1&&out.length?out:null;}
+function calcLi(x){return '<li><b>'+x.kind+'</b>　<code>'+E(x.part)+'</code><br>'+E(x.how)+' ＝ <b>'+x.v+'</b>'+(x.done?'':'<br><span class="ksv">式はこうなります：'+E(x.rest)+'</span>')+'</li>';}
+function lineCalc(line,before){
+ var t=bare(line),m=t.match(/^表示する\((.*)\)$/)||t.match(/^[\w\[\]]+\s*=(?!=)\s*(.+)$/);if(!m||/["',]/.test(m[1]))return '';
+ var e=m[1];try{e=substExpr(e,before||{});}catch(x){return '';}
+ var c=calcSteps(e);return c&&c.length>1?'<br><span class="ksv">計算の順番：</span><ol>'+c.map(calcLi).join('')+'</ol>':'';}
+var RULE='<p><b>計算する順番</b></p><ol><li>かっこ ( ) の中</li><li><code>**</code>（累乗：何回もかける）</li><li><code>*</code>（掛け算）、<code>/</code>（割り算）、<code>÷</code>（商）、<code>%</code>（余り）</li><li><code>+</code>（足し算）、<code>-</code>（引き算）</li></ol><p>同じ順番の記号が並んでいるときは、左から計算します。</p>';
+function exprList(lines,hint,why,answer){
+ if(lines.length!==1)return null;var m=bare(lines[0]).match(/^表示する\((.*)\)$/);if(!m||/["',A-Za-z]/.test(m[1]))return null;
+ var c=calcSteps(m[1]);if(!c)return null;
+ var head='<p><code>表示する( )</code> は、かっこの中を<b>計算して、その結果を画面に出す</b>命令です。ここで計算する式は <code>'+E(m[1])+'</code> です。</p>';
+ return [['ヒント1',head+RULE+'<p><b>考えてみましょう：</b>この式で、いちばん先に計算するのはどこですか。</p>'],
+  ['ヒント2','<p>いちばん先に計算するのは、この部分です。'+(hint?'（'+hint+'）':'')+'</p><ol>'+calcLi(c[0])+'</ol>'+(c[0].done?'<p>この結果が画面に出ます。</p>':'<p>残った式を、自分で計算してみましょう。</p>')],
+  ['詳しい解説','<ol>'+c.map(calcLi).join('')+'</ol><p>画面に出るのは <b>'+c[c.length-1].v+'</b> です。</p>'+(why?'<p><b>まとめ：</b>'+why+'</p>':'')+(answer||'')]];}
 function steps(lines,st,from,to){
- return '<ol start="'+(from+1)+'" class="ksl">'+st.slice(from,to).map(function(s){return '<li><code>'+(s.l+1)+'行目　'+E(bare(lines[s.l]))+'</code><br>'+s.n+'<br><span class="ksv">この時点の値：'+E(vals(s))+'</span></li>';}).join('')+'</ol>';}
+ return '<ol start="'+(from+1)+'" class="ksl">'+st.slice(from,to).map(function(s){var i=st.indexOf(s);return '<li><code>'+(s.l+1)+'行目　'+E(bare(lines[s.l]))+'</code><br>'+s.n+lineCalc(lines[s.l],i>0?st[i-1].v:{})+'<br><span class="ksv">この時点の値：'+E(vals(s))+'</span></li>';}).join('')+'</ol>';}
 function staged(host,list){
  var box=document.createElement('div'),btn=document.createElement('button'),n=0;box.className='ks';btn.type='button';btn.className='btn sub2 ksb';
  function label(){btn.textContent=list[n][0]+'を見る';}
  btn.addEventListener('click',function(){var d=document.createElement('div');d.className='ksp'+(n===list.length-1?' last':'');d.innerHTML='<h4>'+list[n][0]+'</h4>'+list[n][1];box.insertBefore(d,btn);n++;if(n<list.length)label();else btn.remove();});
  label();box.appendChild(btn);host.appendChild(box);return box;}
 function progList(lines,inputs,h1,why,answer){
+ var x=exprList(lines,h1,why,answer);if(x)return x;
  var st=trace(lines,inputs),n=st.length,a=Math.min(2,n-1),b=Math.max(a,Math.min(n-1,Math.ceil(n/2)));
  var h2='<p>プログラムは、上から1行ずつ実行します。最初の'+a+'手順を一緒に追います。</p>'+steps(lines,st,0,a)+'<p>続きを、同じように自分で書いてみましょう。</p>';
  var h3=(b>a?'<p>途中の'+b+'手順目まで進めます。</p>'+steps(lines,st,a,b):'<p>残りの行で、値がどう変わるかを1つずつ確かめます。</p>')+'<p>ここから先の行が、答えを決めます。「この行は実行するか」「値はいくつになるか」を順に書きましょう。</p>';
