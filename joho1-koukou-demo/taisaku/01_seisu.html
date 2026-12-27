@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>共通テスト対策編① 整数にする</title><style>
+body{margin:0;font-family:sans-serif;background:#f4fbf7;color:#1b2622;line-height:1.8}main{max-width:640px;margin:auto;padding:12px}h1{font-size:22px;color:#14693f;margin:8px 0}h2{font-size:18px;margin:0 0 8px;color:#a3154a}
+section{background:#fff;border:2px solid #9ad7b0;border-radius:16px;padding:12px;margin:14px 0}button{font:inherit;font-weight:700;border:2px solid #14693f;border-radius:999px;background:#fff;color:#14693f;padding:8px 16px;margin:4px;min-width:52px;cursor:pointer}
+.say{background:#ffe4ef;border-radius:12px;padding:10px 12px;min-height:3.6em;font-weight:700}.cars{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;min-height:64px}
+.car{border:3px solid #1565c0;border-radius:14px 14px 8px 8px;background:#d3e7ff;padding:4px 6px;display:flex;gap:3px}.car.add{border-color:#ef6c00;background:#ffeb8a}
+.p{width:18px;height:18px;border-radius:50%;background:#14693f}.p.e{background:#fff;border:2px dashed #789;box-sizing:border-box}.p.r{background:#ef6c00}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #9ad7b0;padding:6px;text-align:center}.ctl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px}
+.q{font-size:18px;font-weight:700}.ok{color:#14693f}.ng{color:#c62828}a{color:#14693f}.note{font-size:13px;color:#556}</style></head><body><main>
+<p><a href="../index.html">目次</a></p><h1>共通テスト対策編① 整数にする</h1>
+<p>プログラムの問題では、最初に「何個分か」「何が余るか」を整数で求めることがよくあります。</p>
+<section><h2>まず3つの記号</h2><table><tr><th>記号</th><th>意味</th><th>17と5なら</th></tr><tr><td>/</td><td>ふつうの割り算</td><td>3.4</td></tr><tr><td>÷</td><td>整数の商（切り捨て）</td><td>3</td></tr><tr><td>%</td><td>余り</td><td>2</td></tr></table><p class="note">共通テスト用プログラム表記の記号です。算数の「÷」とは意味が違います。</p></section>
+<section><h2>四国めたんと見る</h2><div class="say" id="say" aria-live="polite">「自動で見る」を押してください。</div><div class="cars" id="c1"></div><button id="auto">▶ 自動で見る</button><button id="prev">◀ 前</button><button id="next">次 ▶</button><p class="note">音声：VOICEVOX:四国めたん</p></section>
+<section><h2>人数を変えて確かめる</h2><div class="ctl">人数 <button data-v="n" data-d="-1" aria-label="人数を減らす">−</button><b id="vn"></b><button data-v="n" data-d="1" aria-label="人数を増やす">＋</button></div><div class="ctl">1台に <button data-v="k" data-d="-1" aria-label="定員を減らす">−</button><b id="vk"></b><button data-v="k" data-d="1" aria-label="定員を増やす">＋</button></div><div class="cars" id="c2"></div><div id="r2"></div></section>
+<section><h2>自分で練習する</h2><p class="q" id="pq"></p><div id="pa"></div><p id="pm" aria-live="polite"></p><button id="pn">次の問題</button></section>
+</main><script>
+var S=[["17人が、5人乗りの車に乗ります。車は何台必要でしょうか。", "", 0], ["ふつうに割ると 17 / 5 ＝ 3.4 です。でも、3.4台の車はありません。", "", 1], ["17 ÷ 5 ＝ 3。「÷」は整数の商です。満員の車が3台できます。", "", 2], ["17 % 5 ＝ 2。「%」は余りです。まだ2人が乗っていません。", "", 3], ["余りがあるので、もう1台。3 ＋ 1 ＝ 4台です。これが切り上げです。", "", 4], ["1つの式なら (17 ＋ 4) ÷ 5 ＝ 4。「1台の人数 − 1」を足してから割ります。", "", 4]],i=-1,au=new Audio(),run=false,N=17,K=5,$=function(x){return document.getElementById(x)};
+function cars(el,n,k,stage){var q=Math.floor(n/k),r=n%k,h='';function car(m,c){var s='';for(var j=0;j<k;j++)s+='<span class="p'+(j<m?(c?' r':''):' e')+'"></span>';return '<span class="car'+(c?' add':'')+'">'+s+'</span>'}
+if(stage<2){for(var j=0;j<n;j++)h+='<span class="p"></span>'}else{for(var j=0;j<q;j++)h+=car(k,false);if(r){if(stage==3){for(var j=0;j<r;j++)h+='<span class="p r"></span>'}else if(stage>=4)h+=car(r,true)}}el.innerHTML=h}
+function show(x){i=Math.max(0,Math.min(S.length-1,x));$('say').textContent=(i+1)+'. '+S[i][0];cars($('c1'),17,5,S[i][2]);au.src='audio/s'+i+'.mp3';var p=au.play();if(p)p.catch(function(){})}
+function stop(){run=false;au.pause();$('auto').textContent='▶ 自動で見る'}
+au.onended=function(){if(run){if(i<S.length-1)setTimeout(function(){if(run)show(i+1)},600);else stop()}};
+$('auto').onclick=function(){if(run){stop();return}run=true;this.textContent='■ 停止';show(0)};$('prev').onclick=function(){stop();show(i-1)};$('next').onclick=function(){stop();show(i+1)};
+function calc(){var q=Math.floor(N/K),r=N%K;$('vn').textContent=N+'人';$('vk').textContent=K+'人';cars($('c2'),N,K,4);$('r2').innerHTML='<table><tr><th>'+N+' ÷ '+K+'</th><th>'+N+' % '+K+'</th><th>必要な台数</th></tr><tr><td>'+q+'</td><td>'+r+'</td><td>'+(r?q+1:q)+'台</td></tr></table>'}
+document.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var d=+b.dataset.d;if(b.dataset.v=='n')N=Math.max(1,Math.min(40,N+d));else K=Math.max(2,Math.min(8,K+d));calc()}});
+function rnd(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+var Q,t=0,step=0;
+function make(){var type=t++%3,n,k;if(type<2){k=rnd(3,8);n=rnd(k+1,k*6)}
+if(type==0)Q={text:n+'個の飴を'+k+'個ずつ袋に入れます。',asks:[['満杯の袋はいくつ？　'+n+' ÷ '+k,Math.floor(n/k)],['余りは何個？　'+n+' % '+k,n%k]]};
+else if(type==1)Q={text:n+'人が'+k+'人がけの長いすに座ります。全員が座ります。',asks:[[n+' ÷ '+k+' は？',Math.floor(n/k)],[n+' % '+k+' は？',n%k],['長いすは何脚必要？',Math.ceil(n/k)]]};
+else{var m=rnd(11,99)*10;Q={text:m+'円を、100円玉と10円玉で、枚数が少なくなるように払います。',asks:[['100円玉は何枚？　'+m+' ÷ 100',Math.floor(m/100)],['残りは何円？　'+m+' % 100',m%100],['10円玉は何枚？　'+(m%100)+' ÷ 10',(m%100)/10]]}}
+step=0;$('pq').textContent=Q.text;$('pm').textContent='';ask()}
+function ask(){var a=Q.asks[step],c=[a[1]];[1,-1,2,-2,10].forEach(function(d){var v=a[1]+d;if(c.length<4&&v>=0&&c.indexOf(v)<0)c.push(v)});c.sort(function(x,y){return x-y});
+$('pa').innerHTML='<p>'+a[0]+'</p>'+c.map(function(v){return '<button data-a="'+v+'">'+v+'</button>'}).join('');
+$('pa').querySelectorAll('button').forEach(function(b){b.onclick=function(){var m=$('pm');if(+b.dataset.a==a[1]){step++;if(step<Q.asks.length){m.className='ok';m.textContent='正解です。'+a[1]+'でした。次へ進みます。';ask()}else{m.className='ok';m.textContent='正解です。全部できました。';$('pa').innerHTML=''}}else{m.className='ng';m.textContent='おしいです。何個分かと、残りを分けて考えてみましょう。'}}})}
+$('pn').onclick=make;calc();cars($('c1'),17,5,0);make();
+</script></body></html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめに：共通テストで使う「プログラム表記」｜情報Ⅰ プログラミング編｜江原予備校 GAMBA</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--c:#7C3AED;--bg:#f3edff}
+  body{margin:0;background:#f4f6fa;color:#1f2937;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.85}
+  .wrap{max-width:860px;margin:0 auto;padding:16px}
+  h1{font-size:1.5rem;margin:8px 0 2px;color:var(--c)}
+  .sub{color:#6b7280;margin-bottom:10px}
+  .card{background:#fff;border:2px solid var(--c);border-radius:14px;padding:14px 18px;margin:16px 0;position:relative;overflow:hidden}
+  .card h2{margin:0 0 6px;font-size:1.2rem;color:var(--c)}
+  .box{border-left:6px solid var(--c);background:var(--bg);padding:8px 14px;border-radius:8px;margin:10px 0}
+  .warn{border-left:6px solid #dc2626;background:#fef2f2;padding:8px 14px;border-radius:8px;margin:10px 0}
+  pre{background:#1f2937;color:#e5e7eb;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:.92rem;line-height:1.7;margin:8px 0}
+  pre .hl{background:#7C3AED;color:#fff;display:inline-block;width:100%}
+  table{border-collapse:collapse;margin:8px 0;font-size:.92rem;width:100%}
+  th,td{border:1px solid #9ca3af;padding:5px 10px;text-align:left;vertical-align:top}
+  th{background:var(--bg)}
+  td.code,th.code{font-family:Consolas,Menlo,monospace;white-space:pre}
+  code{background:#ede9fe;padding:1px 6px;border-radius:4px;font-family:Consolas,Menlo,monospace}
+  .step{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:1px 12px;font-size:.8rem;margin-right:6px}
+  .vars{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:34px}
+  .var{background:#fff;border:2px solid var(--c);border-radius:8px;padding:2px 12px;font-family:Consolas,Menlo,monospace}
+  .out{background:#111827;color:#a7f3d0;border-radius:8px;padding:6px 12px;font-family:Consolas,Menlo,monospace;min-height:34px;white-space:pre}
+  .note{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:6px 12px;margin:6px 0;min-height:36px}
+  button{font-family:inherit}
+  .btn{background:var(--c);color:#fff;border:none;border-radius:8px;padding:6px 16px;cursor:pointer;margin-right:6px}
+  .btn.sub2{background:#fff;color:var(--c);border:2px solid var(--c)}
+  .q{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:14px}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{text-align:left;background:#fff;border:2px solid #d1d5db;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.98rem}
+  .opt:hover{border-color:var(--c)}
+  .opt.ok{border-color:#16a34a;background:#dcfce7}
+  .opt.ng{border-color:#dc2626;background:#fee2e2}
+  .exp{display:none;margin-top:10px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:10px 14px}
+  .exp.show{display:block}
+  .score{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 14px;margin:10px 0}
+  .conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+  .conf i{position:absolute;top:-20px;font-style:normal;animation:fall 2.6s linear forwards}
+  @keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:.2}}
+  .foot{font-size:.8rem;color:#6b7280;text-align:center;margin:20px 0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../zukai/theme.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>はじめに：共通テストで使う「プログラム表記」</h1>
+  <div class="sub">情報Ⅰ プログラミング編　江原予備校 GAMBA</div>
+
+  <link rel="stylesheet" href="../zukai/anim.css"><div id="mz"></div><script>window.MZ={"title": "処理の流れ", "nodes": [["表記を読む", "1行ずつ意味を確認"], ["変数を追う", "値を表に書きます"], ["結果を確認", "表示される値を答えます"]], "path": [[0, "まず、「表記を読む」です。1行ずつ意味を確認。"], [1, "次に、「変数を追う」です。値を表に書きます。"], [2, "最後に、「結果を確認」です。表示される値を答えます。"], [2, "今回の流れは、表記を読む、変数を追う、結果を確認の順番です。矢印に沿って追ってみましょう。"]], "audio": "../zukai/P00_hajimeni"};</script><script src="../zukai/anim.js"></script>
+<div class="card">
+    <h2><span class="step">1</span>まず、いちばん大事なこと</h2>
+    <p>共通テスト「情報Ⅰ」のプログラミングの問題は、<b>「共通テスト用プログラム表記」</b>という書き方で出題されます。大学入試センターが公表している表記で、令和7年度（2025年1月）の試験から使われています。</p>
+    <div class="box">
+      <b>この表記は、プログラミング言語ではありません。</b><br>
+      「疑似コード」といって、アルゴリズム（処理の手順）を、実際のプログラミング言語に近い形で書き表したものです。
+    </div>
+    <p><b>なぜ、こういう表記なのでしょうか。</b><br>
+    学校によって、習うプログラミング言語はさまざまです（Python、JavaScript、VBA、Scratchなど）。特定の言語で出題すると、その言語を習っていない人が不利になってしまいます。そこで、どの言語を習った人でも、読めばわかる表記が使われます。</p>
+    <div class="warn">
+      <b>気をつけること：</b>実際のプログラミング言語に書き直すと、そのままでは動かないところがあります。試験中に「これは実際には動かないのでは？」と思っても、<b>気にせず、書かれたとおりに読んで解きます。</b>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">2</span>基本の書き方（ルール一覧）</h2>
+    <table>
+      <tr><th style="width:30%">やりたいこと</th><th>書き方</th></tr>
+      <tr><td>画面に表示する</td><td><code>表示する("おはよう")</code>　<code>表示する(x)</code>　複数なら <code>表示する(x, "円です")</code></td></tr>
+      <tr><td>変数に値を入れる（代入）</td><td><code>kazu = 5</code>　右辺を先に計算して、左辺の変数に入れます。<code>kazu = kazu + 1</code> は「kazuに1を足して、kazuに入れ直す」という意味です。</td></tr>
+      <tr><td>文字列</td><td>ダブルクォーテーション「"」で囲みます。<code>"こんにちは"</code></td></tr>
+      <tr><td>コメント（説明書き）</td><td><code>#</code> のあとは説明です。実行には影響しません。</td></tr>
+      <tr><td>処理のまとまり（制御範囲）</td><td>縦線 <code>|</code> で示します。まとまりの<b>最後の行</b>は <code>L</code> で示します。</td></tr>
+      <tr><td>配列</td><td><code>Foods = ["りんご", "ぶどう", "桃"]</code>　配列名は<b>1文字目を大文字</b>にするルールがあります。</td></tr>
+      <tr><td>配列の要素を取り出す</td><td><code>Foods[0]</code> は「りんご」です。<b>番号（添字）は0から</b>数えます。</td></tr>
+      <tr><td>二次元配列</td><td><code>Data = [["A","B"],["C","D"]]</code>　<code>Data[1][0]</code> は「C」です（行の添字, 列の添字の順）。</td></tr>
+      <tr><td>外部からの入力</td><td>問題文の中で<code>【外部からの入力】</code>のように示されます。入力する値は、問題文の指示に従います。</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">3</span>演算子（記号）の一覧</h2>
+    <p><b>算術演算子</b></p>
+    <table>
+      <tr><th>記号</th><th>意味</th><th>例</th><th>結果</th></tr>
+      <tr><td><code>+</code></td><td>足し算</td><td class="code">7 + 3</td><td>10</td></tr>
+      <tr><td><code>-</code></td><td>引き算</td><td class="code">7 - 3</td><td>4</td></tr>
+      <tr><td><code>*</code></td><td>掛け算（「×」ではありません）</td><td class="code">7 * 3</td><td>21</td></tr>
+      <tr><td><code>/</code></td><td>割り算</td><td class="code">9 / 2</td><td>4.5</td></tr>
+      <tr><td><code>÷</code></td><td>割り算の<b>商の整数部分</b></td><td class="code">9 ÷ 2</td><td>4</td></tr>
+      <tr><td><code>%</code></td><td>割り算の<b>余り</b></td><td class="code">9 % 2</td><td>1</td></tr>
+      <tr><td><code>**</code></td><td>べき乗</td><td class="code">2 ** 3</td><td>8</td></tr>
+    </table>
+    <p><b>比較演算子</b>（結果は「真」か「偽」になります）</p>
+    <table>
+      <tr><th>記号</th><th>意味</th><th>記号</th><th>意味</th></tr>
+      <tr><td><code>==</code></td><td>等しい（「＝」ひとつは代入です）</td><td><code>!=</code></td><td>等しくない</td></tr>
+      <tr><td><code>&gt;</code></td><td>より大きい</td><td><code>&gt;=</code></td><td>以上</td></tr>
+      <tr><td><code>&lt;</code></td><td>より小さい</td><td><code>&lt;=</code></td><td>以下</td></tr>
+    </table>
+    <p><b>論理演算子</b>　<code>and</code>（かつ：両方が真なら真）／ <code>or</code>（または：どちらかが真なら真）／ <code>not</code>（否定：真と偽を入れかえる）</p>
+    <div class="box"><b>「÷」と「%」はセットで覚えましょう。</b>17 ÷ 5 は 3、17 % 5 は 2 です（5が3回入って、2余る）。偶数・奇数の判定（<code>n % 2 == 0</code>）や、桁を取り出す問題でよく使います。</div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">4</span>3つの基本構造</h2>
+    <p>どんなプログラムも、「順次」「分岐」「反復」の3つの組み合わせでできています。</p>
+    <p><b>① 順次：</b>上から順に1行ずつ実行します。</p>
+    <p><b>② 分岐：</b>条件によって、実行する処理を選びます。</p>
+<pre>もし ten &gt;= 80 ならば:
+| 表示する("A")
+そうでなくもし ten &gt;= 60 ならば:
+| 表示する("B")
+そうでなければ:
+L 表示する("C")</pre>
+    <p><b>③ 反復：</b>同じ処理を繰り返します。2種類あります。</p>
+<pre># 条件が真の間、繰り返す
+i = 1
+i &lt;= 3 の間繰り返す:
+| 表示する(i)
+L i = i + 1
+
+# 回数を決めて繰り返す（カウントアップ）
+i を 1 から 3 まで 1 ずつ増やしながら繰り返す:
+L 表示する(i)</pre>
+    <p>どちらも、実行結果は「1、2、3」と表示されます。</p>
+    <div class="box">Pythonを習った人向けの対応：「もし〜ならば」は <code>if</code>、「そうでなくもし」は <code>elif</code>、「そうでなければ」は <code>else</code>、「〜の間繰り返す」は <code>while</code>、「〜から〜まで〜ずつ増やしながら」は <code>for ... in range(...)</code> にあたります。<b>Pythonを知らなくても、まったく問題ありません。</b></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="step">5</span>関数について</h2>
+    <p>関数は、決まった働きをする「処理のかたまり」です。<code>表示する( )</code> も関数のひとつです。</p>
+    <ul>
+      <li><b>戻り値：</b>関数が返してくれる結果のことです。</li>
+      <li><b>引数：</b>関数に渡す値のことです。</li>
+      <li>自分で作る関数（ユーザ定義関数）では、結果を返す行を「〜を返す」と書きます。</li>
+    </ul>
+<pre>keisan(atai1, atai2):
+| kekka = atai1 * atai2 / 2
+L kekka を返す
+
+kazu = keisan(4, 5)
+表示する(kazu)       # 10 と表示される</pre>
+    <div class="warn"><b>試験での大原則：</b>関数の書き方や、使える関数の働きは、<b>問題文の中に説明があります。</b>覚えた書き方と違っていても、問題文の説明を最優先で読み、それに従って解きます。</div>
+  </div>
+
+  <div class="card" id="stepcard">
+    <h2><span class="step">6</span>動かして確かめよう（トレース）</h2>
+    <p>プログラムは、<b>1行ずつ、変数の値を追いかける</b>（トレース）と、必ず解けます。「次へ」を押して、動きを追ってみましょう。</p>
+    <div>
+      <button class="btn sub2" id="p1">例1：分岐（ten = 65）</button>
+      <button class="btn sub2" id="p2">例2：繰り返し（合計）</button>
+    </div>
+    <pre id="code"></pre>
+    <div class="note" id="note"></div>
+    <div><b>変数の値：</b><div class="vars" id="vars"></div></div>
+    <div><b>表示：</b><div class="out" id="out"></div></div>
+    <p><button class="btn" id="next">次へ ▶</button><button class="btn sub2" id="reset">はじめから</button></p>
+  </div>
+
+  <div class="card" id="quizcard">
+    <h2><span class="step">7</span>確認問題</h2>
+    <div class="score"><span>全6問</span><span id="sc">0 / 6 問正解</span><button class="btn sub2" id="qreset">もう一度</button></div>
+    <div id="quiz"></div>
+  </div>
+
+  <div class="foot">© 江原予備校 GAMBA　情報Ⅰ プログラミング編（試作版）</div>
+</div>
+
+<script>
+var PROGS = {
+ p1:{ lines:[
+  'ten = 65',
+  'もし ten >= 80 ならば:',
+  '| 表示する("A")',
+  'そうでなくもし ten >= 60 ならば:',
+  '| 表示する("B")',
+  'そうでなければ:',
+  'L 表示する("C")'],
+  steps:[
+   {l:0,v:{},o:'',n:'さあ、始めます。「次へ」を押してください。'},
+   {l:0,v:{ten:65},o:'',n:'1行目：変数 ten に 65 を入れます。'},
+   {l:1,v:{ten:65},o:'',n:'2行目：ten >= 80 は 65 >= 80 なので「偽」です。だから3行目は実行しません。'},
+   {l:3,v:{ten:65},o:'',n:'4行目：ten >= 60 は 65 >= 60 なので「真」です。5行目を実行します。'},
+   {l:4,v:{ten:65},o:'B',n:'5行目：「B」と表示します。分岐のどれかひとつが実行されたら、残り（6〜7行目）は飛ばします。'},
+   {l:-1,v:{ten:65},o:'B',n:'おわりです。表示は「B」になりました。'}]},
+ p2:{ lines:[
+  'goukei = 0',
+  'i を 1 から 3 まで 1 ずつ増やしながら繰り返す:',
+  '| goukei = goukei + i',
+  '表示する(goukei)'],
+  steps:[
+   {l:0,v:{},o:'',n:'さあ、始めます。「次へ」を押してください。'},
+   {l:0,v:{goukei:0},o:'',n:'1行目：goukei に 0 を入れます（合計の入れ物を、0で準備します）。'},
+   {l:1,v:{goukei:0,i:1},o:'',n:'2行目：繰り返し1周目。i に 1 を入れます。'},
+   {l:2,v:{goukei:1,i:1},o:'',n:'3行目：goukei = 0 + 1 = 1 になります。'},
+   {l:1,v:{goukei:1,i:2},o:'',n:'2周目。i に 2 を入れます。'},
+   {l:2,v:{goukei:3,i:2},o:'',n:'goukei = 1 + 2 = 3 になります。'},
+   {l:1,v:{goukei:3,i:3},o:'',n:'3周目。i に 3 を入れます。'},
+   {l:2,v:{goukei:6,i:3},o:'',n:'goukei = 3 + 3 = 6 になります。i は3まで行ったので、繰り返しは終わりです。'},
+   {l:3,v:{goukei:6,i:3},o:'6',n:'4行目：goukei の値「6」を表示します。'},
+   {l:-1,v:{goukei:6,i:3},o:'6',n:'おわりです。表示は「6」になりました。'}]}
+};
+var cur='p1', idx=0;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(){
+  var P=PROGS[cur], st=P.steps[idx];
+  var h='';
+  P.lines.forEach(function(t,i){
+    var n=(i+1)+'  ';
+    h+= (i===st.l?'<span class="hl">':'<span>')+esc(n+t)+'</span>\n';
+  });
+  document.getElementById('code').innerHTML=h;
+  document.getElementById('note').textContent=st.n;
+  var v='';
+  Object.keys(st.v).forEach(function(k){ v+='<span class="var">'+k+' = '+st.v[k]+'</span>'; });
+  document.getElementById('vars').innerHTML=v;
+  document.getElementById('out').textContent=st.o;
+  document.getElementById('next').disabled=(idx>=P.steps.length-1);
+}
+document.getElementById('next').addEventListener('click',function(){ if(idx<PROGS[cur].steps.length-1){idx++;render();} });
+document.getElementById('reset').addEventListener('click',function(){ idx=0;render(); });
+document.getElementById('p1').addEventListener('click',function(){ cur='p1';idx=0;render(); });
+document.getElementById('p2').addEventListener('click',function(){ cur='p2';idx=0;render(); });
+render();
+
+var QS=[
+ {t:'「共通テスト用プログラム表記」について、正しい説明はどれですか。',
+  o:['Pythonというプログラミング言語そのものである','特定の言語に依存しない、疑似コードによる表記である','実際のパソコンで、必ずそのまま動く','Scratchを習った人だけが読める'],
+  a:1,e:'この表記は、プログラミング言語ではなく疑似コードです。どの言語を習った人でも読めるように作られています。実際の言語で、そのままは動かない部分があってもかまいません。'},
+ {t:'次のプログラムを実行したとき、表示される値はどれですか。',
+  pre:'表示する(17 ÷ 5)',
+  o:['2','3','3.4','12'],
+  a:1,e:'「÷」は商の整数部分を求めます。17 ÷ 5 は、5が3回入るので 3 です（余りの2は「%」で求めます）。3.4 になるのは「/」です。'},
+ {t:'次のプログラムを実行したとき、表示される値はどれですか。',
+  pre:'Fruit = ["りんご", "みかん", "もも"]\n表示する(Fruit[2])',
+  o:['りんご','みかん','もも','エラーになる'],
+  a:2,e:'配列の添字は0から数えます。Fruit[0]はりんご、Fruit[1]はみかん、Fruit[2]はももです。'},
+ {t:'次のプログラムを実行したとき、表示される値はどれですか。',
+  pre:'Data = [["A", "B"], ["C", "D"]]\n表示する(Data[1][0])',
+  o:['A','B','C','D'],
+  a:2,e:'Data[行の添字][列の添字]です。Data[1] は2行目 ["C","D"]、その[0]番目なので「C」です。'},
+ {t:'次のプログラムを実行したとき、表示される値はどれですか。',
+  pre:'x = 85\nもし x >= 60 and x < 80 ならば:\n| 表示する("中")\nそうでなければ:\nL 表示する("その他")',
+  o:['中','その他','中 その他','何も表示されない'],
+  a:1,e:'「and」は、両方が真のときだけ真になります。x >= 60 は真ですが、x < 80 は 85 < 80 で偽です。だから条件全体は偽になり、「そうでなければ」の側が実行されて、「その他」と表示されます。'},
+ {t:'試験で、問題文の中に、覚えた書き方と違う書き方の説明がありました。どうしますか。',
+  o:['覚えた書き方を優先する','問題文の説明に従って読む','その問題は飛ばす','実際のPythonの書き方に直して解く'],
+  a:1,e:'この表記は、問題文の中の説明が最優先です。覚えた書き方とちがっていても、問題文のとおりに読んで解きます。'}
+];
+var qs=0,qn=0;
+function buildQuiz(){
+  var box=document.getElementById('quiz'); box.innerHTML=''; qs=0; qn=0;
+  document.getElementById('sc').textContent='0 / '+QS.length+' 問正解';
+  QS.forEach(function(q,qi){
+    var d=document.createElement('div'); d.className='q';
+    var t=document.createElement('div'); t.textContent='問'+(qi+1)+'　'+q.t; d.appendChild(t);
+    if(q.pre){ var p=document.createElement('pre'); p.textContent=q.pre; d.appendChild(p); }
+    var os=document.createElement('div'); os.className='opts';
+    q.o.forEach(function(o,oi){
+      var b=document.createElement('button'); b.className='opt'; b.textContent=(oi+1)+'　'+o;
+      b.addEventListener('click',function(){ ans(d,q,oi); });
+      os.appendChild(b);
+    });
+    d.appendChild(os);
+    var e=document.createElement('div'); e.className='exp'; d.appendChild(e);
+    box.appendChild(d);
+  });
+}
+function ans(d,q,oi){
+  var bs=d.querySelectorAll('.opt');
+  bs.forEach(function(b,i){ b.disabled=true; if(i===q.a)b.classList.add('ok'); else if(i===oi)b.classList.add('ng'); });
+  var good=(oi===q.a), e=d.querySelector('.exp');
+  e.innerHTML='';
+  var r=document.createElement('b'); r.style.color=good?'#16a34a':'#dc2626';
+  r.textContent=good?'⭕ 正解です！':'❌ 惜しい！ 正解は「'+(q.a+1)+'」です';
+  e.appendChild(r); e.appendChild(document.createElement('br'));
+  e.appendChild(document.createTextNode('💡解説：'+q.e));
+  e.classList.add('show');
+  qn++; if(good)qs++;
+  document.getElementById('sc').textContent=qs+' / '+QS.length+' 問正解';
+  if(qn===QS.length && qs===QS.length) confetti(document.getElementById('quizcard'));
+}
+function confetti(sec){
+  var layer=document.createElement('div'); layer.className='conf';
+  var em=['🎉','✨','🌸','⭐','🎊'];
+  for(var i=0;i<40;i++){
+    var s=document.createElement('i'); s.textContent=em[i%em.length];
+    s.style.left=(Math.random()*95)+'%'; s.style.fontSize=(14+Math.random()*16)+'px';
+    s.style.animationDelay=(Math.random()*0.8)+'s'; layer.appendChild(s);
+  }
+  sec.appendChild(layer);
+  setTimeout(function(){ if(layer.parentNode) layer.parentNode.removeChild(layer); },4200);
+}
+document.getElementById('qreset').addEventListener('click',buildQuiz);
+buildQuiz();
+</script>
+</body>
+</html>

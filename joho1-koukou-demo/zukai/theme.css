@@ -1,0 +1,10 @@
+/* 基礎・プログラミングのページをアルゴリズム単元の配色と書体にそろえる */
+:root{--primary:#0f8a52!important;--primary-dark:#0f5e3e!important;--teal:#0f5e3e!important;--c:#0f8a52!important;--bg:#eaf8f0!important}
+body{background:#fff!important;font-family:"BIZ UDPGothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif!important;color:#1b2622}
+h1,h2,h3,.sec-h1,.sec-h2,.unit-title{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif!important}
+.sticky-header{background:linear-gradient(120deg,#0f5e3e,#0f8a52)!important}
+.sec-h1{background:#0f8a52!important;border-radius:14px!important}
+.card,.intro-box,.memo-box,.trap-box{border-radius:16px!important}
+.card{border-color:#cfe8da!important}
+.nav a,.page-nav a,.page-nav button{border-radius:999px!important}
+.wrap>h1{background:linear-gradient(120deg,#e3f7ea,#fff6cf);border-radius:16px;padding:14px 16px;color:#0f5e3e!important}

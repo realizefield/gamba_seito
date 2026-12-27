@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>情報Ⅰ（高校）｜GAMBA</title><style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+
+</head><body><div style="background:#fff1a8;color:#1b2622;padding:10px 16px;text-align:center;font-weight:700">体験版：前半の単元をお試しいただけます。続きは本科の内容です。</div><header class="top"><div class="wrap" style="padding-bottom:10px"><div class="crumb">江原予備校 GAMBA</div><h1>情報Ⅰ（高校）</h1><p>共通テスト対策　基礎・アルゴリズム・プログラミング・過去問の類題</p></div></header><main class="wrap"><h2 style="color:var(--green);margin:28px 0 6px">1　情報社会の問題解決</h2><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho1.html"><h3 style="color:var(--green);margin:0 0 4px">1. 情報社会と権利</h3><p style="margin:0">情報の特性、個人情報、著作権と産業財産権</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho2.html"><h3 style="color:var(--green);margin:0 0 4px">2. 情報社会の課題</h3><p style="margin:0">サイバー犯罪、テクノ依存、デジタルデバイド</p></a><h2 style="color:var(--green);margin:28px 0 6px">2　コミュニケーションと情報デザイン</h2><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho3.html"><h3 style="color:var(--green);margin:0 0 4px">3. メディアと通信</h3><p style="margin:0">電子商取引、SNS、プル型とプッシュ型</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J1_digital.html"><h3 style="color:var(--green);margin:0 0 4px">4. デジタル化（文字・画像・音）</h3><p style="margin:0">写真も音楽も、コンピュータの中ではすべて0と1です。身の回りの情報がどうやって数字になるのか、データの大きさはどう計算するのかを練習しましょう。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J7_design.html"><h3 style="color:var(--green);margin:0 0 4px">5. 情報デザイン</h3><p style="margin:0">伝えたい内容を、相手に分かりやすく届けるための工夫を学びます。</p></a><h2 style="color:var(--green);margin:28px 0 6px">3　コンピュータとプログラミング</h2><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho4.html"><h3 style="color:var(--green);margin:0 0 4px">6. コンピュータの基礎</h3><p style="margin:0">発達史、五大装置、CPU、2進数</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J2_nishinhou.html"><h3 style="color:var(--green);margin:0 0 4px">7. 2進法と計算</h3><p style="margin:0">普段使う10進法と、コンピュータの2進法。位の考え方は同じです。変換と四則計算を、手を動かして身につけましょう。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J3_hosuu_16shin.html"><h3 style="color:var(--green);margin:0 0 4px">8. 補数と16進数</h3><p style="margin:0">コンピュータは「引き算」を「足し算」で計算します。その道具が補数です。長い2進数を短く書ける16進数も練習しましょう。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J4_fudou.html"><h3 style="color:var(--green);margin:0 0 4px">9. 浮動小数点数</h3><p style="margin:0">とても大きな数や小さな数を、コンピュータはどう表すのでしょうか。「正規化」して、符号・指数・仮数の3つに分ける方法（IEEE 754）を学びます。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J5_ronri.html"><h3 style="color:var(--green);margin:0 0 4px">10. 論理回路</h3><p style="margin:0">コンピュータの計算は、0と1を出し入れする小さな回路の組み合わせです。スイッチと電球から始めて、図記号・真理値表・論理式を結びつけましょう。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J6_algorithm.html"><h3 style="color:var(--green);margin:0 0 4px">11. アルゴリズムと流れ図</h3><p style="margin:0">問題を解くための手順がアルゴリズムです。流れ図（フローチャート）で「順番に・分かれて・繰り返す」の3つを読めるようになりましょう。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho6.html"><h3 style="color:var(--green);margin:0 0 4px">12. アルゴリズムとプログラミング（総合）</h3><p style="margin:0">順次・分岐・繰り返し、流れ図、関数</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="prog/johoI_prog_index.html"><h3 style="color:var(--green);margin:0 0 4px">13. プログラミング編（共通テスト用プログラム表記）</h3><p style="margin:0">基本文法、組み合わせ、長文問題、予想問題の4章</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J9_model.html"><h3 style="color:var(--green);margin:0 0 4px">14. モデル化とシミュレーション</h3><p style="margin:0">現実の出来事を単純な形にして、コンピュータで試して予想します。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J11_program.html"><h3 style="color:var(--green);margin:0 0 4px">15. プログラミング（過去問型）</h3><p style="margin:0">共通テスト用プログラム表記で、配列と繰り返しを使う問題を解けるようにします。</p></a><h2 style="color:var(--green);margin:28px 0 6px">4　情報通信ネットワークとデータの活用</h2><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="kiso/kouninjoho5.html"><h3 style="color:var(--green);margin:0 0 4px">16. 問題解決とデータ</h3><p style="margin:0">PDCA、グラフ、代表値、相関</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J8_network.html"><h3 style="color:var(--green);margin:0 0 4px">17. 情報通信ネットワークと情報システム</h3><p style="margin:0">メールやWebページが相手に届く仕組みと、データベースを学びます。</p></a><a class="card" style="display:block;text-decoration:none;color:inherit;margin:10px 0" href="algo/J10_data.html"><h3 style="color:var(--green);margin:0 0 4px">18. データの活用</h3><p style="margin:0">代表値やグラフを使って、データから正しく読み取る力をつけます。</p></a><p style="max-width:760px;margin:16px auto;padding:14px;background:#fff;border:2px solid #f48fb1;border-radius:16px;text-align:center"><a href="taisaku/01_seisu.html" style="font-weight:700;color:#a3154a">共通テスト対策編① 整数にする</a><br><a href="taisaku/02_honban.html" style="font-weight:700;color:#a3154a">共通テスト対策編② 本番型に挑戦（知識とプログラム）</a></p>
+</main><footer class="wrap">江原予備校 GAMBA 情報Ⅰ（高校）</footer></body></html>

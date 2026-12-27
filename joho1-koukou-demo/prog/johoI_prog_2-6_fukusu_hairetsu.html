@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2-6 複数の配列の操作｜情報Ⅰ プログラミング編｜江原予備校 GAMBA</title>
+<style>
+  *{box-sizing:border-box}
+  :root{--c:#7C3AED;--bg:#f3edff}
+  body{margin:0;background:#f4f6fa;color:#1f2937;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.85}
+  .wrap{max-width:860px;margin:0 auto;padding:16px}
+  h1{font-size:1.5rem;margin:8px 0 2px;color:var(--c)}
+  .sub{color:#6b7280;margin-bottom:10px}
+  .nav{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:6px 0}
+  .nav a{color:var(--c);text-decoration:none;font-weight:bold;border:2px solid var(--c);border-radius:8px;padding:4px 12px;background:#fff}
+  .card{background:#fff;border:2px solid var(--c);border-radius:14px;padding:14px 18px;margin:16px 0;position:relative;overflow:hidden}
+  .card h2{margin:0 0 6px;font-size:1.2rem;color:var(--c)}
+  .step{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:1px 12px;font-size:.8rem;margin-right:6px}
+  .box{border-left:6px solid var(--c);background:var(--bg);padding:8px 14px;border-radius:8px;margin:10px 0}
+  .warn{border-left:6px solid #dc2626;background:#fef2f2;padding:8px 14px;border-radius:8px;margin:10px 0}
+  pre{background:#1f2937;color:#e5e7eb;padding:10px 14px;border-radius:8px;overflow-x:auto;font-size:.95rem;line-height:1.7;margin:8px 0}
+  pre .hl{background:#7C3AED;color:#fff;display:inline-block;width:100%}
+  code{background:#ede9fe;padding:1px 6px;border-radius:4px;font-family:Consolas,Menlo,monospace}
+  .phase{border:1px dashed #a78bfa;border-radius:10px;padding:8px 14px;margin:10px 0;background:#fcfbff}
+  .phase h3{margin:0 0 4px;font-size:1rem}
+  .vars{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0;min-height:36px}
+  .var{background:#fff;border:2px solid var(--c);border-radius:8px;padding:2px 12px;font-family:Consolas,Menlo,monospace}
+  .var.chg{background:#fde68a;border-color:#d97706}
+  .out{background:#111827;color:#a7f3d0;border-radius:8px;padding:6px 12px;font-family:Consolas,Menlo,monospace;min-height:34px;white-space:pre}
+  .note{background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:6px 12px;margin:6px 0;min-height:38px}
+  .btn{font-family:inherit;background:var(--c);color:#fff;border:none;border-radius:8px;padding:6px 16px;cursor:pointer;margin:2px 6px 2px 0}
+  .btn.sub2{background:#fff;color:var(--c);border:2px solid var(--c)}
+  .btn:disabled{opacity:.4;cursor:default}
+  .opts{display:grid;gap:8px;margin-top:8px}
+  .opt{font-family:inherit;text-align:left;background:#fff;border:2px solid #d1d5db;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:.98rem}
+  .opt:hover:not(:disabled){border-color:var(--c)}
+  .opt.ok{border-color:#16a34a;background:#dcfce7}
+  .opt.ng{border-color:#dc2626;background:#fee2e2}
+  .exp{display:none;margin-top:10px;background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:10px 14px}
+  .exp.show{display:block}
+  .hint{display:none;margin-top:8px;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;padding:8px 12px}
+  .hint.show{display:block}
+  table.tr{border-collapse:collapse;margin:8px 0;font-size:.92rem}
+  table.tr th,table.tr td{border:1px solid #9ca3af;padding:4px 10px;text-align:center}
+  table.tr th{background:var(--bg)}
+  table.tr td.l{text-align:left;font-family:Consolas,Menlo,monospace}
+  table.tr td.n{text-align:left}
+  table.tr input{width:70px;font-size:1rem;text-align:center;border:2px solid #d1d5db;border-radius:6px;padding:2px}
+  table.tr input.ok{border-color:#16a34a;background:#dcfce7}
+  table.tr input.ng{border-color:#dc2626;background:#fee2e2}
+  .q{border-top:1px solid #e5e7eb;padding-top:12px;margin-top:14px}
+  .score{display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-radius:10px;padding:8px 14px;margin:10px 0}
+  .conf{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+  .conf i{position:absolute;top:-20px;font-style:normal;animation:fall 2.6s linear forwards}
+  @keyframes fall{to{transform:translateY(900px) rotate(540deg);opacity:.2}}
+  .foot{font-size:.8rem;color:#6b7280;text-align:center;margin:20px 0}
+  .tblwrap{overflow-x:auto}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="../zukai/theme.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav" id="nav1"></div>
+  <h1 id="h1"></h1>
+  <div class="sub">情報Ⅰ プログラミング編　第2章 複数の文法を組み合わせよう　江原予備校 GAMBA</div>
+  <link rel="stylesheet" href="../zukai/anim.css"><div id="mz"></div><script>window.MZ={"title": "処理の流れ", "nodes": [["同じ添字を使う", "i番目どうしが対応"], ["2つの配列を読む", "名前と点数などです"], ["組で処理する", "結果を表示します"]], "path": [[0, "まず、「同じ添字を使う」です。i番目どうしが対応。"], [1, "次に、「2つの配列を読む」です。名前と点数などです。"], [2, "最後に、「組で処理する」です。結果を表示します。"], [2, "今回の流れは、同じ添字を使う、2つの配列を読む、組で処理するの順番です。矢印に沿って追ってみましょう。"]], "audio": "../zukai/P2-6_fukusu_hairetsu"};</script><script src="../zukai/anim.js"></script>
+<div id="main"></div>
+  <div class="nav" id="nav2"></div>
+  <div class="foot">© 江原予備校 GAMBA　情報Ⅰ プログラミング編（試作版）</div>
+</div>
+<script>
+var SPEC = {"no": "2-6", "title": "複数の配列の操作", "goals": ["同じ番号どうしで対応する、2つの配列を同時に使うプログラムを読める。", "「位置（添字）を求めて、別の配列から取り出す」型を使える。", "配列の要素ごとの計算（合計・積）を追える。"], "points": ["<code>Namae<\/code>（名前）と <code>Ten<\/code>（点数）のように、<b>同じ添字が、同じ人（もの）を表す<\/b>2つの配列がよく出ます。", "<b>型：<\/b>点数の配列で「最高点の位置」を求め、同じ位置で名前の配列から取り出します（<code>Namae[imax]<\/code>）。", "要素ごとに計算するときは、<code>A[i] * B[i]<\/code> のように、<b>同じ i<\/b> を使います。"], "warn": "<b>共通テストでのポイント：<\/b>配列が増えると混乱しやすくなります。<b>どの配列が何を表しているか<\/b>を、最初に1行ずつメモしてから読みましょう。", "examples": [{"title": "最高点の人の名前", "lines": ["Namae = [\"A\", \"B\", \"C\"]", "Ten = [70, 90, 80]", "imax = 0", "i を 1 から 2 まで 1 ずつ増やしながら繰り返す:", "| もし Ten[i] > Ten[imax] ならば:", "L L imax = i", "表示する(Namae[imax])"], "predict": {"q": "表示される内容は？", "o": ["A", "B", "C", "90"], "a": 1, "msg": "まず、最高点の位置を求めます。"}, "explain": "Ten の最大は 90 で、位置は 1。<code>imax<\/code> は 1 になります。Namae[1] は「B」なので、B が表示されます。<b>位置を求めて、別の配列から取り出す<\/b>のが、この型です。"}, {"title": "要素ごとに足す", "lines": ["A = [1, 2, 3]", "B = [10, 20, 30]", "C = [0, 0, 0]", "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:", "| C[i] = A[i] + B[i]", "L 表示する(C[i])"], "predict": {"q": "表示される値は、上から順にどれですか。", "o": ["11、22、33", "60", "1、2、3", "10、20、30"], "a": 0, "msg": "同じ添字どうしを足して、C に入れています。"}, "explain": "i=0：1＋10＝11、i=1：2＋20＝22、i=2：3＋30＝33。C の各要素に入れてから、その値を表示します。"}, {"title": "条件に合う人の名前を表示", "lines": ["Namae = [\"A\", \"B\", \"C\"]", "Ten = [70, 90, 80]", "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:", "| もし Ten[i] >= 80 ならば:", "L L 表示する(Namae[i])"], "explain": "Ten[1]=90 と Ten[2]=80 が 80以上なので、Namae[1]「B」、Namae[2]「C」が、この順に表示されます。<b>同じ i を2つの配列で使う<\/b>ことが、ポイントです。"}], "fill": {"lines": ["A = [1, 2]", "B = [3, 4]", "goukei = 0", "i を 0 から 1 まで 1 ずつ増やしながら繰り返す:", "L goukei = goukei + A[i] * B[i]"], "vars": ["i", "goukei"], "hint": "i=0：1×3＝3 → goukei は 3。i=1：2×4＝8 → goukei は 11。"}, "prac": [{"t": "次のプログラムを実行したとき、表示される内容はどれですか。", "lines": ["Namae = [\"P\", \"Q\", \"R\"]", "Ten = [60, 45, 70]", "imin = 0", "i を 1 から 2 まで 1 ずつ増やしながら繰り返す:", "| もし Ten[i] < Ten[imin] ならば:", "L L imin = i", "表示する(Namae[imin])"], "o": ["P", "Q", "R", "45"], "a": 1, "expect": "Q", "hint": "最低点の位置を求めて、名前を取り出します。", "e": "最低点は Ten[1]＝45 で、位置は 1。Namae[1] は「Q」です。"}, {"t": "次のプログラムを実行したとき、表示される値はどれですか。", "lines": ["A = [2, 3, 4]", "B = [1, 0, 2]", "goukei = 0", "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:", "L goukei = goukei + A[i] * B[i]", "表示する(goukei)"], "o": ["6", "9", "10", "24"], "a": 2, "expect": "10", "hint": "同じ添字どうしを、かけて足します。", "e": "2×1＋3×0＋4×2 ＝ 2＋0＋8 ＝ 10 です。"}, {"t": "次のプログラムを実行したとき、表示される値はどれですか。", "lines": ["Kosu = [3, 2, 5]", "Tanka = [100, 50, 200]", "goukei = 0", "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:", "L goukei = goukei + Kosu[i] * Tanka[i]", "表示する(goukei)"], "o": ["350", "1000", "1400", "2300"], "a": 2, "expect": "1400", "hint": "「個数 × 単価」を、品物ごとに足します。", "e": "3×100＋2×50＋5×200 ＝ 300＋100＋1000 ＝ 1400 です。"}, {"t": "次のプログラムを実行したとき、表示される内容を、順に答えなさい。", "lines": ["Namae = [\"X\", \"Y\", \"Z\"]", "Ten = [55, 82, 67]", "i を 0 から 2 まで 1 ずつ増やしながら繰り返す:", "| もし Ten[i] >= 60 ならば:", "L L 表示する(Namae[i])"], "o": ["Y、Z", "X、Y", "X、Y、Z", "Y"], "a": 0, "expect": "Y,Z", "hint": "60以上は、Ten のどの要素ですか。", "e": "Ten[1]＝82、Ten[2]＝67 が 60以上。Namae[1]「Y」、Namae[2]「Z」が表示されます。"}], "ct": {"title": "いちばん高い品物を調べるプログラム", "time": "5分", "story": "品名の配列 Hin と、値段の配列 Nedan があります。<b>同じ添字が、同じ品物<\/b>を表します。いちばん高い品物の名前を表示します。", "pre": "(1) Hin = [\"りんご\", \"みかん\", \"もも\"]\n(2) Nedan = [120, 80, 250]\n(3) imax = 0\n(4) i を 1 から ( ア ) まで 1 ずつ増やしながら繰り返す:\n(5) | もし Nedan[i] > Nedan[ ( イ ) ] ならば:\n(6) L L imax = i\n(7) 表示する(Hin[imax])", "verify": ["Hin = [\"りんご\", \"みかん\", \"もも\"]", "Nedan = [120, 80, 250]", "imax = 0", "i を 1 から 2 まで 1 ずつ増やしながら繰り返す:", "| もし Nedan[i] > Nedan[imax] ならば:", "L L imax = i", "表示する(Hin[imax])"], "expect": "もも", "qs": [{"t": "問1　( ア ) に入る数字を選びなさい。", "o": ["1", "2", "3", "4"], "a": 1, "e": "3個の配列なので、最後の添字は 2 です。"}, {"t": "問2　( イ ) に入るものを選びなさい。", "o": ["i", "imax", "i - 1", "0"], "a": 1, "e": "「これまでの最高値の位置」と比べます。imax は、これまでで最も高い品物の位置を覚えています。0 のままだと、最初の1つとしか比べられません。"}, {"t": "問3　このプログラムで表示される内容はどれですか。", "o": ["りんご", "みかん", "もも", "250"], "a": 2, "e": "最高値は 250 で、位置は 2。Hin[2] は「もも」です。250 は値段なので、表示されません。"}]}, "summary": ["同じ添字が同じ人（もの）を表す配列は、<b>同じ i<\/b> で使います。", "「位置を求めて、別の配列から取り出す」のは、よく出る型です。", "要素ごとの計算は、<code>A[i] * B[i]<\/code> のように、同じ i を使います。", "配列が増えたら、「どの配列が何を表すか」を、最初にメモします。"], "prev": {"href": "johoI_prog_2-5_kansu_kurikaeshi.html", "label": "2-5 関数の繰り返し呼び出し"}, "next": {"href": "johoI_prog_2-7_koukan.html", "label": "2-7 配列の値の入れかえ"}, "chapter": "第2章 複数の文法を組み合わせよう"};
+/* 共通テスト用プログラム表記 ミニ実行エンジン（トレース用） */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function clone(o){return JSON.parse(JSON.stringify(o));}
+function fmtVal(v){
+  if(Array.isArray(v)) return '['+v.map(fmtVal).join(', ')+']';
+  if(typeof v==='string') return '"'+v+'"';
+  if(typeof v==='boolean') return v?'真':'偽';
+  return String(v);
+}
+function jsExpr(e){
+  var parts=e.split(/("[^"]*")/);
+  for(var i=0;i<parts.length;i+=2){
+    var p=parts[i];
+    p=p.replace(/\bnot\s+/g,'!').replace(/\band\b/g,'&&').replace(/\bor\b/g,'||');
+    p=p.replace(/要素数\((\w+)\)/g,'$1.length');
+    var opd='(?:\\w+\\([^()]*\\)|\\w+(?:\\[[^\\]]*\\])*(?:\\.length)?|\\([^()]*\\))';
+    p=p.replace(new RegExp('('+opd+')\\s*÷\\s*('+opd+')','g'),'Math.floor($1/$2)');
+    parts[i]=p;
+  }
+  return parts.join('');
+}
+var CURF={};
+function mkFunc(name){
+  return function(){
+    var a=[].slice.call(arguments), F=CURF[name];
+    var pre=F.params.map(function(p,i){return p+' = '+JSON.stringify(a[i]);});
+    var st=run(pre.concat(F.body));
+    return st.retval;
+  };
+}
+function evalExpr(expr,vars){
+  var names=Object.keys(vars), vals=names.map(function(k){return vars[k];});
+  var fn=Object.keys(CURF).filter(function(k){return !(k in vars);});
+  var fv=fn.map(mkFunc);
+  var f=Function.apply(null,names.concat(fn,['return ('+jsExpr(expr)+');']));
+  return f.apply(null,vals.concat(fv));
+}
+function substExpr(expr,vars){
+  var parts=expr.split(/("[^"]*")/);
+  for(var i=0;i<parts.length;i+=2){
+    parts[i]=parts[i].replace(/([A-Za-z_]\w*)((?:\[[^\]]+\])*)/g,function(m,n,idx){
+      if(!(n in vars)) return m;
+      if(idx){ try{return fmtVal(evalExpr(m,vars));}catch(e){return m;} }
+      return fmtVal(vars[n]);
+    });
+  }
+  return parts.join('');
+}
+function parseProg(lines){
+  var N=[];
+  lines.forEach(function(raw,i){
+    var d=0, t=raw;
+    var m;
+    while((m=t.match(/^\s*([|L])\s?/))){ d++; t=t.slice(m[0].length); }
+    t=t.replace(/\s+$/,'');
+    var o={i:i,d:d,t:t,k:'other'};
+    if((m=t.match(/^もし\s*(.+?)\s*ならば:?$/))){o.k='if';o.c=m[1];}
+    else if((m=t.match(/^そうでなくもし\s*(.+?)\s*ならば:?$/))){o.k='elif';o.c=m[1];}
+    else if(/^そうでなければ:?$/.test(t)){o.k='else';}
+    else if((m=t.match(/^(.+?)\s*の間繰り返す:?$/))){o.k='while';o.c=m[1];}
+    else if((m=t.match(/^(\w+)\s*を\s*(.+?)\s*から\s*(.+?)\s*まで\s*(.+?)\s*ずつ(増やし|減らし)ながら繰り返す:?$/))){o.k='for';o.v=m[1];o.a=m[2];o.b=m[3];o.s=m[4];o.dec=(m[5]==='減らし');}
+    else if((m=t.match(/^表示する\((.*)\)$/))){o.k='print';o.args=splitArgs(m[1]);}
+    else if((m=t.match(/^(.+?)\s*を返す$/))){o.k='ret';o.e=m[1];}
+    else if((m=t.match(/^(\w+(?:\[[^\]]+\])*)\s*=\s*(.+)$/))){o.k='assign';o.target=m[1];o.e=m[2];}
+    else if(/^[A-Za-z_]\w*\(.*\)$/.test(t)){o.k='call';o.e=t;}
+    else if((m=t.match(/^(\w+)\s*=\s*(\[.*\])$/))){o.k='assign';o.target=m[1];o.e=m[2];}
+    N.push(o);
+  });
+  return N;
+}
+function splitArgs(s){
+  var out=[],cur='',q=false,dep=0;
+  for(var i=0;i<s.length;i++){var c=s[i];
+    if(c==='"')q=!q;
+    if(!q){ if(c==='['||c==='(')dep++; if(c===']'||c===')')dep--; }
+    if(c===','&&!q&&dep===0){out.push(cur.trim());cur='';} else cur+=c;
+  }
+  if(cur.trim()!=='')out.push(cur.trim());
+  return out;
+}
+function run(lines,inputs){
+  var N=parseProg(lines), vars={}, outs=[], steps=[], guard=0, retval, savedF=CURF, myF={}, inp=(inputs||[]).slice();
+  for(var a0 in savedF)myF[a0]=savedF[a0];
+  (function(){
+    for(var i=0;i<N.length;i++){
+      var m0=(N[i].d===0)?N[i].t.match(/^([A-Za-z_]\w*)\(([^)]*)\)\s*:$/):null;
+      if(m0){
+        N[i].k='def'; var j=i+1, body=[];
+        while(j<N.length&&N[j].d>0){body.push(lines[N[j].i].replace(/^\s*[|L]\s?/,''));j++;}
+        myF[m0[1]]={params:m0[2].split(',').map(function(x){return x.trim();}).filter(function(x){return x;}),body:body};
+      }
+    }
+  })();
+  CURF=myF;
+  function snap(i,note,type){
+    steps.push({l:i,v:clone(vars),o:outs.slice(),n:note,type:type||'x'});
+  }
+  steps.push({l:-1,v:{},o:[],n:'さあ、始めます。「次へ」を押してください。',type:'start'});
+  function setTarget(target,val){
+    var m=target.match(/^(\w+)((?:\[[^\]]+\])*)$/);
+    if(!m[2]){vars[m[1]]=val;return;}
+    var idx=[],r=/\[([^\]]+)\]/g,x;
+    while((x=r.exec(m[2])))idx.push(evalExpr(x[1],vars));
+    var ref=vars[m[1]];
+    for(var k=0;k<idx.length-1;k++)ref=ref[idx[k]];
+    ref[idx[idx.length-1]]=val;
+  }
+  function endOf(i,i1){var j=i+1;while(j<i1&&N[j].d>N[i].d)j++;return j;}
+  function cond(c){
+    var before=clone(vars), r=!!evalExpr(c,vars);
+    return {r:r,txt:'条件「'+c+'」を調べます：'+substExpr(c,before)+' → <b>'+(r?'真（成り立つ）':'偽（成り立たない）')+'</b>。'};
+  }
+  function block(i0,i1){
+    var i=i0;
+    while(i<i1){
+      if(++guard>400)throw new Error('too long');
+      var n=N[i], j=endOf(i,i1);
+      if(n.k==='assign'){
+        var before=clone(vars), isInp=(n.e.trim()==='【外部からの入力】'), val;
+        if(isInp){ if(!inp.length)throw new Error('no input'); val=inp.shift(); } else val=evalExpr(n.e,vars);
+        var note;
+        var simple=/^-?\d+(\.\d+)?$|^".*"$/.test(n.e.trim());
+        setTarget(n.target,val);
+        if(isInp) note='外部から入力された値 <b>'+fmtVal(val)+'</b> を、'+n.target+' に入れます。';
+        else if(/^\[.*\]$/.test(n.e.trim())) note=n.target+' に配列を入れます。';
+        else if(simple) note=n.target+' に '+fmtVal(val)+' を入れます。';
+        else if(/^\w+$/.test(n.e.trim())) note=n.target+' に '+n.e.trim()+' の値（'+fmtVal(val)+'）を<b>コピー</b>して入れます。';
+        else if(Object.keys(CURF).some(function(f){return new RegExp('\\b'+f+'\\(').test(n.e);})) note=n.target+' に、関数を呼び出した結果（戻り値）を入れます：'+substExpr(n.e,before)+' ＝ <b>'+fmtVal(val)+'</b>。';
+        else note=n.target+' に入れる値を計算します：'+substExpr(n.e,before)+' ＝ <b>'+fmtVal(val)+'</b>。';
+        if(/^\w+$/.test(n.target)&&(n.target in before)&&JSON.stringify(before[n.target])!==JSON.stringify(val)) note+=' 前の値（'+fmtVal(before[n.target])+'）は消えます。';
+        snap(n.i,note,'assign'); i=j;
+      } else if(n.k==='print'){
+        var vs=n.args.map(function(a){return evalExpr(a,vars);});
+        var txt=vs.map(function(v){return typeof v==='boolean'?(v?'真':'偽'):String(v);}).join(' ');
+        outs.push(txt); snap(n.i,'「'+txt+'」を表示します。','print'); i=j;
+      } else if(n.k==='if'){
+        var chain=[{n:n,e:j}], k=j;
+        while(k<i1&&N[k].d===n.d&&(N[k].k==='elif'||N[k].k==='else')){var e2=endOf(k,i1);chain.push({n:N[k],e:e2});k=e2;}
+        var done=false;
+        for(var c=0;c<chain.length&&!done;c++){
+          var ch=chain[c];
+          if(ch.n.k==='else'){ snap(ch.n.i,'どの条件も成り立たなかったので、「そうでなければ」の処理を実行します。','cond'); block(ch.n.i+1,ch.e); done=true; }
+          else { var cr=cond(ch.n.c); snap(ch.n.i,cr.txt+(cr.r?' この中の処理を実行します。':' この中の処理は飛ばします。'),'cond'); if(cr.r){ block(ch.n.i+1,ch.e); done=true; } }
+        }
+        i=k;
+      } else if(n.k==='while'){
+        while(true){
+          if(++guard>400)throw new Error('too long');
+          var wr=cond(n.c); snap(n.i,wr.txt+(wr.r?' 繰り返しの中の処理を実行します。':' 繰り返しを終わります。'),'cond');
+          if(!wr.r)break; block(n.i+1,j);
+        }
+        i=j;
+      } else if(n.k==='for'){
+        var a=evalExpr(n.a,vars), b=evalExpr(n.b,vars), s=evalExpr(n.s,vars), cnt=0;
+        for(var v=a; n.dec?(v>=b):(v<=b); v+=(n.dec?-s:s)){
+          if(++guard>400)throw new Error('too long');
+          cnt++; vars[n.v]=v; snap(n.i,n.v+' に '+v+' を入れます（'+cnt+'周目）。','for'); block(n.i+1,j);
+        }
+        snap(n.i,n.v+' が '+b+' をこえたので、繰り返しを終わります。','forend'); i=j;
+      } else if(n.k==='ret'){
+        var rv=evalExpr(n.e,vars); snap(n.i,'戻り値 <b>'+fmtVal(rv)+'</b> を返して、関数を終わります。','ret'); throw {ret:rv};
+      } else if(n.k==='call'){
+        var bv=clone(vars); evalExpr(n.e,vars); snap(n.i,'関数を呼び出しますが、戻り値を受け取っていないので、変数は変わりません。','call'); i=j;
+      } else if(n.k==='other'||n.k==='def'){ i=j; }
+      else { i=j; }
+    }
+  }
+  try{ block(0,N.length); }
+  catch(e){ if(e&&typeof e==='object'&&('ret' in e)){retval=e.ret;} else {CURF=savedF;throw e;} }
+  CURF=savedF;
+  if(retval===undefined)steps.push({l:-1,v:clone(vars),o:outs.slice(),n:'おわりです。',type:'end'});
+  else steps.push({l:-1,v:clone(vars),o:outs.slice(),n:'関数がおわりました。',type:'end'});
+  steps.retval=retval;
+  return steps;
+}
+function finalOut(lines,inputs){var s=run(lines,inputs);return s[s.length-1].o.join(',');}
+if(typeof module!=='undefined')module.exports={run:run,finalOut:finalOut,evalExpr:evalExpr};
+
+</script>
+<script>
+function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!==undefined)e.innerHTML=html;return e;}
+function confetti(sec){
+  var layer=el('div','conf'), em=['🎉','✨','🌸','⭐','🎊'];
+  for(var i=0;i<40;i++){var s=el('i','',em[i%em.length]);s.style.left=(Math.random()*95)+'%';s.style.fontSize=(14+Math.random()*16)+'px';s.style.animationDelay=(Math.random()*0.8)+'s';layer.appendChild(s);}
+  sec.appendChild(layer);setTimeout(function(){if(layer.parentNode)layer.parentNode.removeChild(layer);},4200);
+}
+function codeHTML(lines,hl,numbered){
+  var c='';lines.forEach(function(t,i){c+=(i===hl?'<span class="hl">':'<span>')+esc((numbered?(i+1)+'  ':'')+t)+'</span>\n';});return c;
+}
+function cellVal(s,k){ if(k in s.v) return s.v[k]; try{return evalExpr(k,s.v);}catch(e){return undefined;} }
+function inputNote(a){return a&&a.length?'<div class="box"><b>外部から入力される値</b>（この順に、1つずつ使われます）：'+a.join('、')+'</div>':'';}
+function card(num,title){var c=el('div','card');c.innerHTML='<h2><span class="step">'+num+'</span>'+title+'</h2>';return c;}
+var main=document.getElementById('main'), S=SPEC, stepNo=0;
+document.getElementById('h1').textContent=S.no+'　'+S.title;
+['nav1','nav2'].forEach(function(id){
+  var n=document.getElementById(id), h='';
+  h+=S.prev?'<a href="'+S.prev.href+'">◀ '+S.prev.label+'</a>':'<a href="johoI_prog_index.html">◀ 目次</a>';
+  h+='<a href="johoI_prog_index.html">目次</a>';
+  h+=S.next?'<a href="'+S.next.href+'">'+S.next.label+' ▶</a>':'<span></span>';
+  n.innerHTML=h;
+});
+
+/* 1 目標と要点 */
+(function(){
+  var c=card(++stepNo,'この単元でできるようになること');
+  var h='<ul>'+S.goals.map(function(g){return '<li>'+g+'</li>';}).join('')+'</ul>';
+  h+='<div class="box"><b>要点</b><br>'+S.points.map(function(p,i){return '①②③④⑤'[i]+' '+p;}).join('<br>')+'</div>';
+  if(S.warn) h+='<div class="warn">'+S.warn+'</div>';
+  c.insertAdjacentHTML('beforeend',h); main.appendChild(c);
+})();
+
+/* 例題 */
+function renderEx(ex,k){
+  var c=card(++stepNo,(ex.label||('【例題'+(k+1)+'】'))+ex.title);
+  if(ex.intro) c.insertAdjacentHTML('beforeend','<p>'+ex.intro+'</p>');
+  var steps=run(ex.lines,ex.inputs), idx=0, id='ex'+k;
+  var pre=el('pre'); c.appendChild(pre);
+  if(ex.inputs) c.insertAdjacentHTML('beforeend',inputNote(ex.inputs));
+  var pred=null;
+  if(ex.predict){
+    pred=el('div','phase');pred.innerHTML='<h3>① 予想しよう：'+ex.predict.q+'</h3>';
+    var po=el('div','opts'), pe=el('div','exp');
+    ex.predict.o.forEach(function(o,oi){
+      var b=el('button','opt');b.textContent=(oi+1)+'　'+o;
+      b.addEventListener('click',function(){
+        po.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(i===ex.predict.a)x.classList.add('ok');else if(i===oi)x.classList.add('ng');});
+        pe.textContent=(oi===ex.predict.a?'⭕ 予想どおりです！ ':'❌ 予想とちがいました。 ')+(ex.predict.msg||'動かして確かめましょう。');
+        pe.classList.add('show'); tr.style.display='block';
+      });po.appendChild(b);
+    });
+    pred.appendChild(po);pred.appendChild(pe);c.appendChild(pred);
+  }
+  var tr=el('div','phase');
+  tr.innerHTML='<h3>'+(pred?'② ':'① ')+'動かして確かめよう</h3><div class="note"></div><div><b>変数（箱）：</b><div class="vars"></div></div><div><b>表示：</b><div class="out"></div></div>';
+  var nx=el('button','btn','次へ ▶'), rs=el('button','btn sub2','はじめから');
+  tr.appendChild(nx);tr.appendChild(rs);
+  if(pred) tr.style.display='none';
+  c.appendChild(tr);
+  var exp=el('div','box','<b>💡解説</b><br>'+ex.explain); exp.style.display='none'; c.appendChild(exp);
+  function draw(){
+    var st=steps[idx], prev=idx>0?steps[idx-1].v:{};
+    pre.innerHTML=codeHTML(ex.lines,st.l,true);
+    tr.querySelector('.note').innerHTML=st.n;
+    var v='';Object.keys(st.v).forEach(function(k2){
+      var chg=idx>0&&st.l>=0&&JSON.stringify(prev[k2])!==JSON.stringify(st.v[k2]);
+      v+='<span class="var'+(chg?' chg':'')+'">'+esc(k2)+' = '+esc(fmtVal(st.v[k2]))+'</span>';});
+    tr.querySelector('.vars').innerHTML=v;
+    tr.querySelector('.out').textContent=st.o.join('\n');
+    nx.disabled=(idx>=steps.length-1);
+    exp.style.display=(idx>=steps.length-1)?'block':'none';
+  }
+  nx.addEventListener('click',function(){if(idx<steps.length-1){idx++;draw();}});
+  rs.addEventListener('click',function(){idx=0;draw();});
+  draw(); main.appendChild(c);
+}
+S.examples.forEach(function(ex,k){renderEx(ex,k);});
+
+/* トレース表を埋める */
+if(S.fill){(function(){
+  var c=card(++stepNo,'自分でトレース表を埋めよう');
+  c.insertAdjacentHTML('beforeend','<p>'+(S.fill.intro||'1行（または1周）実行するごとに、変数の値を書き入れましょう。変わらない値も書いてください。まだ値が入っていない変数は、空らんのままで正解です。')+'</p>');
+  var lines=S.fill.lines, vn=S.fill.vars;
+  var steps=run(lines,S.fill.inputs).filter(function(s){return s.type==='assign'||s.type==='for';});
+  c.insertAdjacentHTML('beforeend','<pre>'+codeHTML(lines,-1,true)+'</pre>'+inputNote(S.fill.inputs));
+  var h='<div class="tblwrap"><table class="tr"><tr><th>実行した行</th>'+vn.map(function(v){return '<th>'+v+'</th>';}).join('')+'</tr>';
+  steps.forEach(function(s,i){
+    h+='<tr><td class="l">'+esc((s.l+1)+'行目：'+lines[s.l].replace(/^([|L]\s?)+/,''))+'</td>';
+    vn.forEach(function(k){h+='<td><input type="text" inputmode="numeric" data-r="'+i+'" data-k="'+k+'"></td>';});
+    h+='</tr>';
+  });
+  h+='</table></div>';
+  c.insertAdjacentHTML('beforeend',h);
+  var chk=el('button','btn','答えあわせ'), fe=el('div','exp'); c.appendChild(chk); c.appendChild(fe);
+  chk.addEventListener('click',function(){
+    var ok=0,tot=0;
+    c.querySelectorAll('input').forEach(function(inp){
+      var r=+inp.dataset.r,k=inp.dataset.k,e=cellVal(steps[r],k),val=inp.value.trim();tot++;
+      var good=(e===undefined)?(val===''):(val!==''&&String(e)===val.replace(/^"|"$/g,''));
+      if(typeof e==='number'&&val!=='')good=(Number(val)===e);
+      inp.classList.remove('ok','ng');inp.classList.add(good?'ok':'ng');if(good)ok++;
+    });
+    fe.innerHTML=(ok===tot?'⭕ 全部できました！':'あと '+(tot-ok)+' か所。赤いところを見直しましょう。')+'<br>💡 '+S.fill.hint;
+    fe.classList.add('show'); if(ok===tot)confetti(c);
+  });
+  main.appendChild(c);
+})();}
+
+/* 練習問題 */
+if(S.prac&&S.prac.length)(function(){
+  var c=card(++stepNo,'練習問題'); c.id='pracCard';
+  var sc=el('div','score','<span>全'+S.prac.length+'問</span><span class="psc">0 / '+S.prac.length+' 問正解</span>');var pscEl=sc.querySelector('.psc');
+  var rb=el('button','btn sub2','もう一度'); sc.appendChild(rb); c.appendChild(sc);
+  var box=el('div'); c.appendChild(box);
+  var ps=0,pn=0;
+  function autoTrace(lines,inputs){
+    var st=run(lines,inputs).filter(function(s){return s.l>=0;});
+    var h='<div class="tblwrap"><table class="tr"><tr><th>行</th><th>何が起きるか</th><th>変数の値</th></tr>';
+    st.forEach(function(s){
+      var t=[];Object.keys(s.v).forEach(function(k){t.push(k+'='+fmtVal(s.v[k]));});
+      h+='<tr><td class="l">'+(s.l+1)+'</td><td class="n">'+s.n+'</td><td class="l">'+esc(t.join('　'))+'</td></tr>';
+    });
+    return h+'</table></div>';
+  }
+  function build(){
+    box.innerHTML='';ps=0;pn=0;pscEl.textContent='0 / '+S.prac.length+' 問正解';
+    S.prac.forEach(function(q,qi){
+      var d=el('div','q');d.appendChild(el('div','','問'+(qi+1)+'　'+q.t));
+      var p=el('pre');p.innerHTML=codeHTML(q.lines,-1,true);d.appendChild(p);if(q.inputs)d.insertAdjacentHTML('beforeend',inputNote(q.inputs));
+      var os=el('div','opts');
+      q.o.forEach(function(o,oi){
+        var b=el('button','opt');b.textContent=(oi+1)+'　'+o;
+        b.addEventListener('click',function(){
+          os.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(i===q.a)x.classList.add('ok');else if(i===oi)x.classList.add('ng');});
+          var good=(oi===q.a),e=d.querySelector('.exp');
+          e.innerHTML='<b style="color:'+(good?'#16a34a':'#dc2626')+'">'+(good?'⭕ 正解です！':'❌ 惜しい！ 正解は「'+(q.a+1)+'」です')+'</b><br>💡解説：'+q.e+'<br><b>トレース（1行ずつ）</b>'+autoTrace(q.lines,q.inputs);
+          e.classList.add('show');pn++;if(good)ps++;
+          pscEl.textContent=ps+' / '+S.prac.length+' 問正解';
+          if(pn===S.prac.length&&ps===S.prac.length)confetti(c);
+        });os.appendChild(b);
+      });d.appendChild(os);
+      var hb=el('button','btn sub2','ヒントを見る');hb.style.marginTop='8px';
+      var hd=el('div','hint','💡 '+q.hint);
+      hb.addEventListener('click',function(){hd.classList.add('show');});
+      d.appendChild(hb);d.appendChild(hd);d.appendChild(el('div','exp'));box.appendChild(d);
+    });
+  }
+  rb.addEventListener('click',build);build();main.appendChild(c);
+})();
+
+/* 共通テスト形式 */
+(function(){
+  var T=S.ct, c=card(++stepNo,'共通テスト形式にチャレンジ　<small>（目標時間：'+T.time+'）</small>'); c.id='ctCard';
+  c.insertAdjacentHTML('beforeend','<p><b>'+T.title+'</b>について、次の問いに答えなさい。</p><div class="box">'+T.story+'</div><pre>'+esc(T.pre)+'</pre>');
+  var sc=0,n=0;
+  T.qs.forEach(function(q){
+    var d=el('div','q');d.appendChild(el('div','',q.t));
+    var os=el('div','opts');
+    q.o.forEach(function(o,oi){
+      var b=el('button','opt');b.textContent=(oi+1)+'　'+o;
+      b.addEventListener('click',function(){
+        os.querySelectorAll('.opt').forEach(function(x,i){x.disabled=true;if(i===q.a)x.classList.add('ok');else if(i===oi)x.classList.add('ng');});
+        var good=(oi===q.a),e=d.querySelector('.exp');
+        e.innerHTML='<b style="color:'+(good?'#16a34a':'#dc2626')+'">'+(good?'⭕ 正解です！':'❌ 惜しい！ 正解は「'+(q.a+1)+'」です')+'</b><br>💡解説：'+q.e;
+        e.classList.add('show');n++;if(good)sc++;
+        if(n===T.qs.length&&sc===T.qs.length)confetti(c);
+      });os.appendChild(b);
+    });d.appendChild(os);d.appendChild(el('div','exp'));c.appendChild(d);
+  });
+  main.appendChild(c);
+})();
+
+(S.after||[]).forEach(function(ex,k){renderEx(ex,100+k);});
+
+/* まとめ */
+(function(){
+  var c=card(++stepNo,'この単元のまとめ');
+  c.insertAdjacentHTML('beforeend','<ul>'+S.summary.map(function(s){return '<li>'+s+'</li>';}).join('')+'</ul>'+(S.next?'<p><b>次の単元：</b>'+S.next.label+'</p>':''));
+  main.appendChild(c);
+})();
+</script>
+<style>.ks{margin-top:10px}.ksp{background:#fff8e1;border:2px solid #ffd54f;border-radius:12px;padding:8px 12px;margin:8px 0;color:#1b2622;line-height:1.9}.ksp.last{background:#eef8ff;border-color:#64b5f6}.ksp h4{margin:0 0 4px;font-size:16px}.ksp ul,.ksp ol{padding-left:22px;margin:6px 0}.ksl li{margin-bottom:10px}.ksp code{overflow-wrap:anywhere;font-weight:700}.ksv{color:#455a64;font-size:14px;overflow-wrap:anywhere}.ksp pre{overflow-x:auto}</style>
+<script src="../zukai/kaisetsu.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>プログラミング（過去問型）｜情報Ⅰ（高校）共通テスト対策｜GAMBA</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+
+<style>.units{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0}.units a{font-size:13px;font-weight:700;text-decoration:none;color:var(--green);border:2px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--bg)}.units a[aria-current]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.code{font:15px/1.8 "BIZ UDGothic",ui-monospace,monospace;background:var(--paper);border-radius:12px;padding:12px 16px;overflow-x:auto;white-space:pre}.codettl{font-size:13px;color:var(--sub);margin:8px 0 2px}.ex ol{margin:6px 0;padding-left:1.4em}.ex li{margin:6px 0}
+.ex .bl{text-align:left}</style></head>
+<body>
+<header class="top"><div class="wrap"><div class="crumb">情報Ⅰ（高校）共通テスト対策 ／ 単元別学習</div><h1>プログラミング（過去問型）</h1><p>共通テスト用プログラム表記で、配列と繰り返しを使う問題を解けるようにします。</p><div class="units" aria-label="ほかの単元"><a href="J1_digital.html">デジタル化</a><a href="J2_nishinhou.html">2進法と計算</a><a href="J3_hosuu_16shin.html">補数と16進数</a><a href="J4_fudou.html">浮動小数点数</a><a href="J5_ronri.html">論理回路</a><a href="J6_algorithm.html">アルゴリズム</a><a href="J7_design.html">情報デザイン</a><a href="J8_network.html">ネットワーク</a><a href="J9_model.html">モデル化</a><a href="J10_data.html">データ活用</a><a href="J11_program.html" aria-current="page">プログラミング</a><a href="../index.html">目次</a></div><div class="hero" style="margin-top:12px"><svg viewBox="0 0 760 150" role="img" aria-label="読むと組み立てる"><g font-weight="700" text-anchor="middle"><rect x="40" y="25" width="320" height="100" rx="16" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="200" y="68" font-size="21" fill="#2a5bb8">読む</text><text x="200" y="100" font-size="15" fill="#2a5bb8">上から順に変数を追う</text><rect x="400" y="25" width="320" height="100" rx="16" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="560" y="68" font-size="21" fill="#8a6d00">組み立てる</text><text x="560" y="100" font-size="15" fill="#8a6d00">添字・条件・繰り返し</text></g></svg></div></div></header>
+<nav class="tabs" aria-label="この単元の中"><div class="wrap"><a class="tab" href="#s1">1 配列と要素数</a><a class="tab" href="#s2">2 最大値を探す</a><a class="tab" href="#s3">3 待ち時間を求める</a><a class="tab" href="#enshu">演習4問</a><a class="tab" href="#renshu">練習問題</a><a class="tab red" href="#akasheet">赤シートまとめ</a></div></nav>
+<main class="wrap">
+<link rel="stylesheet" href="../zukai/anim.css"><div id="mz"></div><script>window.MZ={"title": "変数の値を追う", "nodes": [["初期化", "goukei = 0"], ["条件", "i は 8 以下か"], ["処理", "goukei = goukei + i"], ["更新", "i を 2 増やす"], ["表示", "表示する(goukei)"]], "path": [[0, "プログラムを1行ずつ追います。はじめに、合計を0にします。i は2から始めます。", ["goukei = 0", "i = 2"]], [1, "i は2です。8以下なので、はい。中へ進みます。", ["goukei = 0", "i = 2"]], [2, "合計に2を足して、2になります。", ["goukei = 2", "i = 2"]], [3, "i を2増やして4にし、条件に戻ります。", ["goukei = 2", "i = 4"]], [1, "i は4です。8以下なので、はい。中へ進みます。", ["goukei = 2", "i = 4"]], [2, "合計に4を足して、6になります。", ["goukei = 6", "i = 4"]], [3, "i を2増やして6にし、条件に戻ります。", ["goukei = 6", "i = 6"]], [1, "i は6です。8以下なので、はい。中へ進みます。", ["goukei = 6", "i = 6"]], [2, "合計に6を足して、12になります。", ["goukei = 12", "i = 6"]], [3, "i を2増やして8にし、条件に戻ります。", ["goukei = 12", "i = 8"]], [1, "i は8です。8以下なので、はい。中へ進みます。", ["goukei = 12", "i = 8"]], [2, "合計に8を足して、20になります。", ["goukei = 20", "i = 8"]], [3, "i を2増やして10にし、条件に戻ります。", ["goukei = 20", "i = 10"]], [1, "i は10です。8以下ではないので、繰り返しを終わります。", ["goukei = 20", "i = 10"]], [4, "合計の20が表示されます。", ["goukei = 20"]]], "audio": "../zukai/J11"};</script><script src="../zukai/anim.js"></script>
+<section id="s1" data-sec="s1"><div class="sec-head"><h2><span class="no">1</span>配列と要素数</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>同じ種類の値を番号を付けて並べたものが <button class="bl" data-a="配列"></button>、番号を <button class="bl" data-a="添字"></button> といいます。添字が0から始まるか1から始まるかは、問題文で必ず確認します。この単元は <span class="mk">0から</span> です。</p>
+<div class="codettl">共通テスト用プログラム表記で書くと</div><div class="code">Ten = [62, 85, 47, 90, 73]
+goukei = 0
+i を 0 から 要素数(Ten)-1 まで 1 ずつ増やしながら繰り返す:
+⌞　goukei = goukei + Ten[i]
+表示する(goukei / 要素数(Ten))</div>
+<div class="card ex" style="margin:14px 0"><h3>練習</h3><ol><li>要素数(Ten) は　→　<button class="bl" data-a="5"></button></li><li>表示される値は　→　<button class="bl" data-a="71.4"></button></li></ol></div>
+<div class="tool"><button class="btn" data-all="s1">この節の答えを全て表示</button></div></section>
+<section id="s2" data-sec="s2"><div class="sec-head"><h2><span class="no">2</span>最大値を探す</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<div class="codettl">共通テスト用プログラム表記で書くと</div><div class="code">Ten = [62, 85, 47, 90, 73]
+saidai = Ten[0]
+i を 1 から 要素数(Ten)-1 まで 1 ずつ増やしながら繰り返す:
+｜　もし Ten[i] &gt; saidai ならば:
+⌞　⌞　saidai = Ten[i]
+表示する(saidai)</div>
+<div class="card ex" style="margin:14px 0"><h3>練習</h3><ol><li>表示される値は　→　<button class="bl" data-a="90"></button></li><li>saidai が更新される回数は　→　<button class="bl" data-a="2"></button></li></ol></div>
+<div class="point"><b class="lbl">必須ポイント</b>最初の要素を <b>仮の最大値</b> にして、順に比べます。</div>
+<div class="tool"><button class="btn" data-all="s2">この節の答えを全て表示</button></div></section>
+<section id="s3" data-sec="s3"><div class="sec-head"><h2><span class="no">3</span>待ち時間を求める</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>2026年度の本試験では、待ち行列を題材にしたプログラムが出題されました。ここでは数値と題材を変えた類題で練習します。</p>
+<div class="codettl">共通テスト用プログラム表記で書くと</div><div class="code">Touchaku = [0, 2, 9, 10]
+taiou = 4
+shuryo = 0
+i を 0 から 要素数(Touchaku)-1 まで 1 ずつ増やしながら繰り返す:
+｜　もし Touchaku[i] &gt; shuryo ならば:
+｜　｜　kaishi = Touchaku[i]
+｜　そうでなければ:
+｜　⌞　kaishi = shuryo
+｜　shuryo = kaishi + taiou
+⌞　表示する(kaishi - Touchaku[i])</div>
+<div class="card ex" style="margin:14px 0"><h3>練習</h3><ol><li>表示される4つの値を順に　→　<button class="bl" data-a="0, 2, 0, 3"></button></li></ol></div>
+<div class="tool"><button class="btn" data-all="s3">この節の答えを全て表示</button></div></section>
+<section id="enshu"><h2>演習と類題（全4問）</h2><p>まず自分でノートに解いてから、「答えと解き方」を開いて確かめましょう。</p><h3>共通テスト過去問の出題分野に合わせた類題</h3><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問1</b>　Data = [3, 8, 5, 8, 2]（添字は0から）で、値が8の要素を数えると cnt はいくつですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：2</b></p><ol style="margin:0;padding-left:1.4em"><li>i＝1 と i＝3 の2か所です。</li></ol></details></div><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問2</b>　A = [2, 4, 6, 8] に対し、i を 1 から 3 まで増やしながら A[i] = A[i] + A[i-1] を実行すると、A はどうなりますか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：[2, 6, 12, 20]</b></p><ol style="margin:0;padding-left:1.4em"><li>i＝1で4＋2＝6です。</li><li>i＝2で6＋6＝12、i＝3で8＋12＝20です。</li><li>更新後の値を次の計算に使う点が重要です。</li></ol></details></div><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問3</b>　x = 0 とし、i を 1 から 5 まで、その中で j を 1 から i まで繰り返して x = x + 1 とします。x はいくつですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：15</b></p><ol style="margin:0;padding-left:1.4em"><li>内側は1、2、3、4、5回です。</li><li>合計は15回です。</li></ol></details></div><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問4</b>　左端 0、右端 6 の配列 [3, 7, 12, 18, 25, 31, 40] から 31 を二分探索します。調べる回数は何回ですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：2回</b></p><ol style="margin:0;padding-left:1.4em"><li>1回目は中央の添字3（18）です。31は大きいので右側を調べます。</li><li>2回目は添字5（31）で見つかります。</li></ol></details></div></section>
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選択すると正誤が表示されます。間違えた場合は「解説に戻る」で確認しましょう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度解く</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えましょう。隠れた所をタップすると、そこだけ見えます。分からない所は「解説へ」で元のページに戻れます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートを使う</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 GAMBA 情報Ⅰ（高校） 共通テスト対策 ／ 11. プログラミング（過去問型）</footer>
+<script>
+{
+const Q=[{"q": "配列の位置を指定する番号は？", "c": ["添字", "引数", "要素数"], "a": 0, "s": "s1", "e": "添字で要素を指定します。"}, {"q": "添字が0から始まる要素数5の配列の、最後の添字は？", "c": ["4", "6", "5"], "a": 0, "s": "s1", "e": "要素数−1です。"}, {"q": "最大値を探すとき、最初に入れる値として適切なのは？", "c": ["0", "要素数", "先頭の要素"], "a": 2, "s": "s2", "e": "すべて負の値でも正しく動きます。"}];
+const S=[["s1", "番号を付けて並べたもの＝{配列}"], ["s1", "添字0始まりの最後の添字＝要素数−{1}"], ["s2", "仮の最大値には{先頭の要素}を入れる"]];
+const names={"s1": "配列と要素数", "s2": "最大値を探す", "s3": "待ち時間を求める"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えを戻す";
+$$(".bl").forEach(b=>{b.innerHTML=esc(b.dataset.a).replace(/~(.+?)~/g,'<span style="text-decoration:overline">$1</span>');b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">全ての答えを隠す</button><span class="note" style="align-self:center">まず答えを読んで覚え、次に隠して言えるか確認しましょう。[　]をタップすると1つずつ表示を切り替えられます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"全ての答えを隠す":"全ての答えを表示する";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-J11-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」に戻る →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度解きましょう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートを使う";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+<link rel="stylesheet" href="koe/koe.css">
+<script src="koe/goku.js"></script>
+<script src="koe/data/J11.js"></script>
+<script src="koe/koe.js" data-unit="J11"></script>
+</body>
+</html>

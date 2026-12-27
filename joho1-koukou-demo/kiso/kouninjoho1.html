@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><script>/* GAMBA体験版の見張り：体験版の入口を開いたブラウザだけで働きます */try{if(parseInt(localStorage.getItem("gamba_demo_start"),10)){var g=document.createElement("script");g.src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js";document.head.appendChild(g);}}catch(e){}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情報社会と権利｜高校 情報Ⅰ 共通テスト対策｜GAMBA</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121816);--paper:light-dark(#f4f7f5,#1b2420);--ink:light-dark(#1b2622,#e6eee9);--sub:light-dark(#55635d,#9fb0a8);
+--green:light-dark(#118a55,#46c08b);--band:light-dark(#0f5e3e,#0d3b29);--red:light-dark(#d32035,#ff5a6b);--mark:light-dark(#fff1a8,#5a4e12);--line:light-dark(#d8e1dc,#2c3933)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn{font-family:"Zen Maru Gothic","BIZ UDPGothic",sans-serif}
+rt{font-size:.55em;color:var(--sub)}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
+header.top{background:linear-gradient(135deg,light-dark(#dff7ea,#12352a),light-dark(#fff6d6,#2a2a14));color:var(--ink);padding:28px 0 0}
+header.top h1{color:var(--green)}
+.hero{box-shadow:0 -2px 0 var(--line)}
+.fig{background:light-dark(#f2fbf6,#18221e)!important;border:2px solid light-dark(#cdeedd,#2c3933)}
+svg .key{filter:drop-shadow(0 0 5px #ffd93d) drop-shadow(0 0 3px #ffd93d) drop-shadow(0 0 1px #ffb800)}
+svg .keybox{stroke:#ffc400;stroke-width:5;paint-order:stroke}
+@keyframes glow{50%{filter:drop-shadow(0 0 10px #ffd93d) drop-shadow(0 0 4px #ffb800)}}
+svg .key.pulse{animation:glow 2.4s ease-in-out infinite}
+header.top .crumb{font-size:14px;opacity:.85}
+header.top h1{font-size:clamp(30px,6vw,46px);line-height:1.1;margin:6px 0 4px}
+header.top p{margin:0 0 18px;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);background:var(--paper);border-radius:18px 18px 0 0;padding:14px 10px 4px}
+.hero svg{width:100%;height:auto;display:block}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+.tab{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:9px 16px;border-radius:999px;border:2px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tab:hover,.tab:focus-visible{border-color:var(--green);color:var(--green);outline:none}
+.tab.red{border-color:var(--red);color:var(--red)}
+section{padding:34px 0 10px;border-bottom:1px dashed var(--line)}
+.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:var(--mark)}100%{background:transparent}}
+.sec-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between}
+h2{font-size:clamp(24px,4.4vw,32px);line-height:1.2;margin:0;color:var(--green)}
+h2 .no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;border-radius:8px;background:var(--green);color:var(--bg);margin-right:8px;font-size:.8em}
+.abc{display:flex;gap:4px;align-items:center;font-size:13px;color:var(--sub)}
+.abc button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Zen Maru Gothic";cursor:pointer}
+.abc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:var(--bg)}
+.point{background:var(--paper);border-left:6px solid var(--green);border-radius:0 12px 12px 0;padding:12px 16px;margin:16px 0}
+.point b.lbl{display:block;font-family:"Zen Maru Gothic";color:var(--green);font-size:15px}
+.mk{background:linear-gradient(transparent 55%,var(--mark) 55%);font-weight:700}
+.bl{display:inline-block;min-width:5.5em;padding:0 8px;margin:0 2px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:transparent;font:inherit;font-weight:700;cursor:pointer;border-radius:4px 4px 0 0;line-height:1.5;vertical-align:baseline}
+.bl::before{content:"［";color:var(--sub)}.bl::after{content:"］";color:var(--sub)}
+.bl:hover{background:var(--paper)}
+.bl.open{color:var(--red)}
+.bl:focus-visible{outline:3px solid var(--green)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--green);background:var(--bg);color:var(--green);font-weight:700;font-size:15px;cursor:pointer}
+.btn.fill{background:var(--green);color:var(--bg)}
+.btn.redb{border-color:var(--red);color:var(--red)}
+.btn.redb.fill{background:var(--red);color:#fff}
+.fig{background:var(--paper);border-radius:14px;padding:12px;margin:14px 0}
+.fig svg{width:100%;height:auto;display:block}
+.fig .cap{font-size:13px;color:var(--sub);text-align:center;margin-top:4px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.card{border:2px solid var(--line);border-radius:14px;padding:12px 16px}
+.card h3{margin:0 0 4px;font-size:19px}
+.note{font-size:15px;color:var(--sub)}
+/* practice */
+.q{border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q .qt{font-weight:700;margin-bottom:8px}
+.q .ch{display:flex;flex-wrap:wrap;gap:8px}
+.q .ch button{min-height:44px;padding:6px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:16px "BIZ UDPGothic";cursor:pointer}
+.q .ch button.ok{border-color:var(--green);background:var(--green);color:var(--bg)}
+.q .ch button.ng{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.q .fb{margin-top:8px;display:none}
+.q.done .fb{display:block}
+.fb a{color:var(--green);font-weight:700}
+.score{font-family:"Zen Maru Gothic";font-size:20px;font-weight:900}
+/* red sheet */
+#akasheet{border:0}
+.sheet{position:relative;border-radius:16px;padding:6px 16px 10px;background:var(--paper)}
+.sheet.on{background:linear-gradient(var(--paper),var(--paper)),var(--paper)}
+.sheet ul{list-style:none;margin:0;padding:0}
+.sheet li{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.sheet li:last-child{border:0}
+.rs{border:0;background:transparent;font:inherit;font-weight:700;color:var(--red);padding:0 3px;border-radius:4px;cursor:pointer}
+.sheet.on .rs:not(.peek){color:transparent;background:color-mix(in srgb,var(--red) 70%,transparent)}
+.rs:focus-visible{outline:3px solid var(--green)}
+.go{flex:none;font-size:14px;text-decoration:none;color:var(--green);font-weight:700;border:2px solid var(--line);border-radius:999px;padding:4px 12px;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap}
+.go:hover{border-color:var(--green)}
+footer{padding:26px 0 40px;font-size:13px;color:var(--sub)}
+@media(max-width:600px){body{font-size:16px}.sheet li{flex-direction:column}.go{align-self:flex-end}}
+</style>
+<style id="tbcss">.tb{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb thead th{background:var(--paper);font-family:"Zen Maru Gothic",sans-serif}</style>
+
+<style>.units{display:flex;flex-wrap:wrap;gap:6px;padding:14px 0 0}.units a{font-size:13px;font-weight:700;text-decoration:none;color:var(--green);border:2px solid var(--line);border-radius:999px;padding:5px 11px;background:var(--bg)}.units a[aria-current]{background:var(--green);color:var(--bg);border-color:var(--green)}
+.code{font:15px/1.8 "BIZ UDGothic",ui-monospace,monospace;background:var(--paper);border-radius:12px;padding:12px 16px;overflow-x:auto;white-space:pre}.codettl{font-size:13px;color:var(--sub);margin:8px 0 2px}.ex ol{margin:6px 0;padding-left:1.4em}.ex li{margin:6px 0}
+.ex .bl{text-align:left}</style></head>
+<body>
+<header class="top"><div class="wrap"><div class="crumb">高校 情報Ⅰ 共通テスト対策 ／ 単元別学習</div><h1>情報社会と権利</h1><p>なぜSNSの投稿は消せないのか。情報の特性から著作権まで、ネットを使うすべての人が知っておきたい内容を学びます。</p><div class="units"><a href="../index.html">目次</a><a href="kouninjoho2.html">次の単元：情報社会の課題</a></div><div class="hero" style="margin-top:12px"><svg viewBox="0 0 760 150" role="img" aria-label="情報の特性と権利を守る"><g font-weight="700" text-anchor="middle"><rect x="40" y="25" width="320" height="100" rx="16" fill="#d6e6ff" stroke="#4d8dff" stroke-width="2"/><text x="200" y="68" font-size="21" fill="#2a5bb8">情報の特性</text><text x="200" y="100" font-size="15" fill="#2a5bb8">残存性・複製性・伝播性</text><rect x="400" y="25" width="320" height="100" rx="16" fill="#fff3a8" stroke="#e0b400" stroke-width="2"/><text x="560" y="68" font-size="21" fill="#8a6d00">権利を守る</text><text x="560" y="100" font-size="15" fill="#8a6d00">個人情報・著作権・産業財産権</text></g></svg></div></div></header>
+<nav class="tabs" aria-label="この単元の中"><div class="wrap"><a class="tab" href="#s1">1 情報の特性</a><a class="tab" href="#s2">2 個人情報とプライバシー</a><a class="tab" href="#s3">3 知的財産権</a><a class="tab" href="#s4">4 試験ではこう出る</a><a class="tab" href="#enshu">演習3問</a><a class="tab" href="#renshu">練習問題</a><a class="tab red" href="#akasheet">赤シートまとめ</a></div></nav>
+<main class="wrap">
+<link rel="stylesheet" href="../zukai/anim.css"><div id="mz"></div><script>window.MZ={"title": "知的財産権の分かれ方", "nodes": [["知的財産権", "人の知的な創作を守ります"], ["著作権", "創作した時点で発生します"], ["産業財産権", "特許庁に登録して発生します"]], "path": [[0, "まず、「知的財産権」です。人の知的な創作を守ります。"], [1, "次に、「著作権」です。創作した時点で発生します。"], [2, "最後に、「産業財産権」です。特許庁に登録して発生します。"], [2, "登録が必要かどうかで、著作権と産業財産権を区別しましょう。"]], "audio": "../zukai/K1"};</script><script src="../zukai/anim.js"></script>
+<section id="s1" data-sec="s1"><div class="sec-head"><h2><span class="no">1</span>情報の特性</h2><div class="abc" data-k="s1">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>「LINEで悪口を書いたら本人に伝わった」「昔のSNS投稿が今も検索に出てくる」。こうした身近な出来事は、「情報の特性」で説明できます。</p>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>ステップ</th><th>正体</th><th>身近な例（Instagramで考える）</th></tr></thead><tbody><tr><td><button class="bl" data-a="データ"></button></td><td>生の事実。数字・記号そのもの</td><td>いいね数が「127」と表示されている</td></tr><tr><td><button class="bl" data-a="情報"></button></td><td>データを加工して意味を持たせたもの</td><td>「普段は80前後なのに今回は127。この投稿は刺さった」</td></tr><tr><td><button class="bl" data-a="知識"></button></td><td>情報が蓄積して使えるようになったもの</td><td>「自分は朝より夜投稿の方が反応がいい」という経験則</td></tr></tbody></table></div>
+<p>情報には、モノにはない3つの性質があります。</p>
+<div class="two"><div class="card"><h3>残存性</h3><p>送っても手元から消えません。メールは送信済みフォルダに残り、相手と自分の両方に情報が存在します。</p></div><div class="card"><h3>複製性</h3><p>一瞬で何個でもコピーできます。オリジナルと完全に同じものが作れます。</p></div><div class="card"><h3>伝播性</h3><p>一気に世界中に広がります。一度広まると回収できません。</p></div></div>
+<p>情報には、送っても手元から消えない <button class="bl" data-a="残存性"></button>、容易にコピーできる <button class="bl" data-a="複製性"></button>、短時間で広く伝わる <button class="bl" data-a="伝播性"></button> があります。これらは <button class="bl" data-a="モノ"></button> にはない性質です。</p>
+<div class="point"><b class="lbl">必須ポイント</b>覚え方は「<b>ざん・ふく・でん</b>」です。ネットに出した情報が消えにくいことを <b>デジタルタトゥー</b> といいます。</div>
+<h3>用語の解説（タップで開く）</h3><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">デジタルタトゥー（digital tattoo）</summary><p>一度ネット上に公開された情報は、入れ墨のように消せない、という意味を込めた言葉です。SNSの投稿・コメント・写真などは、削除しても誰かがスクショで保存している可能性があります。</p><p style="color:var(--sub)">例：就職活動中に、学生時代のSNS投稿が人事担当者に見つかってトラブルになるケースも。</p></details>
+<div class="card wb" style="margin:14px 0"><h3>語句バンク（タイム計測）</h3><p class="note">「開始」を押し、語句を選んでから空欄をタップします。</p><p style="line-height:2.6">送っても手元から消えないのは<button type="button" class="wb-slot" data-a="残存性">　　　　</button>、何個でもコピーできるのは<button type="button" class="wb-slot" data-a="複製性">　　　　</button>、世界中に広がるのは<button type="button" class="wb-slot" data-a="伝播性">　　　　</button>です。これらは<button type="button" class="wb-slot" data-a="モノ">　　　　</button>にはない性質です。</p><div class="wb-words" data-w="モノ|伝播性|残存性|複製性"></div><p><b class="wb-time">0.0秒</b>　<span class="wb-msg"></span></p><button class="btn fill wb-start">開始</button> <button class="btn wb-check">答え合わせ</button> <button class="btn wb-show">答えを見る</button></div>
+<div class="tool"><button class="btn" data-all="s1">この節の答えをぜんぶ見る</button></div></section>
+<section id="s2" data-sec="s2"><div class="sec-head"><h2><span class="no">2</span>個人情報とプライバシー</h2><div class="abc" data-k="s2">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>生きている個人を特定できる情報を <button class="bl" data-a="個人情報"></button> といいます。単独でも、組み合わせでも、個人を識別できれば個人情報です。</p>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>分類</th><th>具体例</th><th>ポイント</th></tr></thead><tbody><tr><td>単独で特定</td><td>氏名、顔写真、マイナンバー、パスポート番号</td><td>それ1つだけで個人が分かる</td></tr><tr><td>組み合わせで特定</td><td>「○○高校3年A組の田中」</td><td>合わせると個人を特定できる</td></tr><tr><td>個人識別符号</td><td>マイナンバー、運転免許証番号、指紋データ</td><td>個人を確実に特定できる番号・記号</td></tr></tbody></table></div>
+<div class="point"><b class="lbl">必須ポイント</b><b>「氏名だけ」でも個人情報</b> です。SNSにフルネームを軽く書かないようにしましょう。</div>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>名称</th><th>内容</th><th>身近な例</th></tr></thead><tbody><tr><td><button class="bl" data-a="個人情報保護法"></button></td><td>事業者が個人情報を扱う際のルール（2005年全面施行）</td><td>企業は原則として、無断で第三者に渡せない</td></tr><tr><td><button class="bl" data-a="プライバシー"></button>の権利</td><td>私生活をみだりに公開されない権利</td><td>住所・病歴・宗教・交友関係</td></tr><tr><td><button class="bl" data-a="肖像権"></button></td><td>自分の容姿を勝手に撮影・公表されない権利</td><td>友達の顔写真を無断でSNSに載せない</td></tr><tr><td><button class="bl" data-a="パブリシティ権"></button></td><td>有名人の氏名・肖像の経済的価値を守る権利</td><td>芸能人の写真を勝手に広告に使えない</td></tr></tbody></table></div>
+<div class="two"><div class="card"><h3>オプトイン</h3><p>事前に同意をとる方式です。同意があって初めて使えます。例：メルマガの「受け取る」にチェックを入れる。</p></div><div class="card"><h3>オプトアウト</h3><p>同意なしで使い、拒否があれば止める方式です。例：「配信を止める」ボタン。</p></div></div>
+<p>同意があって初めて情報を使う方式を <button class="bl" data-a="オプトイン"></button>、拒否があれば止める方式を <button class="bl" data-a="オプトアウト"></button> といいます。</p>
+<h3>用語の解説（タップで開く）</h3><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">個人情報（personal information）</summary><p>生きている個人を特定できる情報のことです。氏名・顔写真・マイナンバーなど単独で特定できるものだけでなく、「○○高校3年A組の田中」のように組み合わせで特定できるものも含まれます。</p><p style="color:var(--sub)">例：電話番号単独では個人情報とは限らないが、氏名や住所と組み合わせれば完全に個人情報。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">個人情報保護法</summary><p>事業者が個人情報を扱う際のルールを定めた法律です。2005年に全面施行されました。本人の同意なしに第三者に提供することを原則禁止しています。</p><p style="color:var(--sub)">例：違反すると、個人情報保護委員会から指導や罰則が科されます。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">プライバシーの権利</summary><p>私生活をみだりに他人に公開されない権利です。住所・病歴・宗教・交友関係・位置情報・閲覧履歴などが含まれます。個人情報保護法とは別の概念で、判例で確立されてきた権利です。</p><p style="color:var(--sub)">例：許可なく友人の家の場所をSNSに投稿するのはプライバシー侵害になり得ます。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">肖像権</summary><p>自分の容姿を勝手に撮影・公表されない権利です。法律に明文化されていませんが、判例で認められています。SNS時代では特に重要な権利です。</p><p style="color:var(--sub)">例：友達の顔写真を本人の許可なくSNSにアップするのは肖像権侵害になり得ます。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">パブリシティ権</summary><p>有名人の氏名・肖像が持つ経済的価値を保護する権利です。芸能人やスポーツ選手の写真・名前には「客を呼ぶ力」があるため、無断で商用利用できません。</p><p style="color:var(--sub)">例：人気俳優の写真を勝手に広告に使ったら、パブリシティ権侵害になります。</p></details>
+<div class="card wb" style="margin:14px 0"><h3>語句バンク（タイム計測）</h3><p class="note">「開始」を押し、語句を選んでから空欄をタップします。</p><p style="line-height:2.6">生きている個人を特定できる情報を<button type="button" class="wb-slot" data-a="個人情報">　　　　</button>といいます。自分の容姿を勝手に撮影・公表されない権利を<button type="button" class="wb-slot" data-a="肖像権">　　　　</button>といい、事前に同意をとる方式を<button type="button" class="wb-slot" data-a="オプトイン">　　　　</button>といいます。</p><div class="wb-words" data-w="オプトイン|個人情報|肖像権"></div><p><b class="wb-time">0.0秒</b>　<span class="wb-msg"></span></p><button class="btn fill wb-start">開始</button> <button class="btn wb-check">答え合わせ</button> <button class="btn wb-show">答えを見る</button></div>
+<div class="tool"><button class="btn" data-all="s2">この節の答えをぜんぶ見る</button></div></section>
+<section id="s3" data-sec="s3"><div class="sec-head"><h2><span class="no">3</span>知的財産権</h2><div class="abc" data-k="s3">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<p>友達のために描いたイラストを、別の人が自分の作品として投稿したら困ります。これを守るのが <button class="bl" data-a="知的財産権"></button> です。</p>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>大分類</th><th>小分類</th><th>保護対象</th></tr></thead><tbody><tr><td>知的財産権</td><td>著作権</td><td>小説、音楽、イラスト、写真、プログラムなど</td></tr><tr><td>知的財産権</td><td>産業財産権</td><td>発明、デザイン、ロゴマークなど</td></tr></tbody></table></div>
+<h3>著作権：作った瞬間に発生</h3>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>発生</td><td><button class="bl" data-a="無方式主義"></button>：登録は不要で、作った瞬間に自動で発生</td></tr><tr><td>保護期間</td><td>原則、著作者の死後 <button class="bl" data-a="70年"></button></td></tr><tr><td>例外</td><td><button class="bl" data-a="引用"></button>：出典明記・必然性・主従関係などの条件を満たせば使える</td></tr></tbody></table></div>
+<h3>産業財産権：特許庁への登録が必要（方式主義）</h3>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>権利</th><th>保護対象</th><th>期間</th><th>身近な例</th></tr></thead><tbody><tr><td><button class="bl" data-a="特許権"></button></td><td>発明（高度な技術）</td><td>出願から20年</td><td>iPS細胞の作製技術、新薬の製法</td></tr><tr><td><button class="bl" data-a="実用新案権"></button></td><td>物品の形状・構造の工夫</td><td>出願から10年</td><td>文房具の構造の改良</td></tr><tr><td><button class="bl" data-a="意匠権"></button></td><td>デザイン（形・色）</td><td>出願から25年</td><td>ペットボトルの形、菓子の包装</td></tr><tr><td><button class="bl" data-a="商標権"></button></td><td>ロゴ・商品名</td><td>登録から10年（更新可）</td><td>企業ロゴ、ブランド名</td></tr></tbody></table></div>
+<div class="point"><b class="lbl">必須ポイント</b>覚え方は「<b>特20、実10、意25、商10更新</b>」です。</div>
+<p>著作権は <button class="bl" data-a="無方式主義"></button>、産業財産権は <button class="bl" data-a="特許庁"></button> への登録で発生する方式主義です。特許権は出願から <button class="bl" data-a="20年"></button>、商標権は10年ですが <button class="bl" data-a="更新"></button> できます。</p>
+<h3>用語の解説（タップで開く）</h3><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">著作権（copyright）</summary><p>思想や感情を創作的に表現した著作物を保護する権利です。著作者の許諾なく複製・公開・改変することを原則禁止します。保護期間は原則、著作者の死後70年です。</p><p style="color:var(--sub)">例：小説・漫画・音楽・イラスト・写真・プログラム・映画・YouTube動画など、創作物はすべて対象。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">無方式主義</summary><p>著作権を得るのに、登録や申請などの手続きが一切不要という考え方です。作品を創作したその瞬間に自動で発生します。日本を含め、多くの国が採用しています。</p><p style="color:var(--sub)">例：あなたが今ノートに絵を描いた瞬間、その絵の著作権はあなたにあります。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">引用（quotation）</summary><p>他人の著作物を、自分の著作物の中で利用すること。著作権の例外として、一定条件下で許諾なく使えます。条件：①公表された著作物であること、②出典を明記、③必然性がある、④自分の部分が「主」で引用が「従」の関係。</p><p style="color:var(--sub)">例：レポートで他人の文章を「」で囲み、著者名・書名・ページを明記すれば引用として合法。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">産業財産権</summary><p>特許権・実用新案権・意匠権・商標権の4つの総称です。著作権と違い、特許庁への出願・登録が必要な方式主義を採用しています。産業の発展を目的とする権利です。</p><p style="color:var(--sub)">例：企業のロゴマークは商標権、ペットボトルの形は意匠権、新薬の製法は特許権で保護されます。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">特許権（patent）</summary><p>新しく高度な発明を保護する権利です。出願から20年間、発明者が独占的に利用できます。期間が切れると誰でも自由に使えるようになり、技術が社会に還元されます。</p><p style="color:var(--sub)">例：iPS細胞の作製技術、青色LEDの製造法、新薬の製法など。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">実用新案権</summary><p>物品の形状・構造・組み合わせに関する小さな工夫（考案）を保護する権利です。特許ほど高度ではない「ちょっとした改良アイディア」が対象。出願から10年間保護されます。</p><p style="color:var(--sub)">例：便利な文房具の構造、使いやすい容器の改良など。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">意匠権（design right）</summary><p>製品のデザイン（形・模様・色彩）を保護する権利です。出願から25年間保護されます。見た目で消費者を引きつける価値を守ります。</p><p style="color:var(--sub)">例：独特な形のペットボトル、お菓子のパッケージデザイン、家電製品の外観。</p></details><details class="card" style="margin:8px 0"><summary style="font-weight:700;cursor:pointer;color:var(--green)">商標権（trademark）</summary><p>商品やサービスに使うロゴ・マーク・名前を保護する権利です。登録から10年間ですが、何度でも更新できるため、事実上半永久的に保有できます。これは企業ロゴが永続的である必要があるためです。</p><p style="color:var(--sub)">例：「コカ・コーラ」の文字、マクドナルドの「M」のロゴ、任天堂のキャラクター名など。</p></details>
+<div class="card wb" style="margin:14px 0"><h3>語句バンク（タイム計測）</h3><p class="note">「開始」を押し、語句を選んでから空欄をタップします。</p><p style="line-height:2.6">創作物を保護するのが<button type="button" class="wb-slot" data-a="著作権">　　　　</button>で、作った瞬間に発生する<button type="button" class="wb-slot" data-a="無方式主義">　　　　</button>が特徴です。発明やデザインを保護する<button type="button" class="wb-slot" data-a="産業財産権">　　　　</button>は、<button type="button" class="wb-slot" data-a="特許庁">　　　　</button>への登録が必要です。</p><div class="wb-words" data-w="無方式主義|特許庁|産業財産権|著作権"></div><p><b class="wb-time">0.0秒</b>　<span class="wb-msg"></span></p><button class="btn fill wb-start">開始</button> <button class="btn wb-check">答え合わせ</button> <button class="btn wb-show">答えを見る</button></div>
+<div class="tool"><button class="btn" data-all="s3">この節の答えをぜんぶ見る</button></div></section>
+<section id="s4" data-sec="s4"><div class="sec-head"><h2><span class="no">4</span>試験ではこう出る</h2><div class="abc" data-k="s4">理解度 <button>A</button><button>B</button><button>C</button></div></div>
+<div style="overflow-x:auto"><table class="tb"><thead><tr><th>出題パターン</th><th>問われ方の例</th><th>答え</th></tr></thead><tbody><tr><td>特性の判定</td><td>「メールを送っても送信済みに残る」はどの特性か</td><td><button class="bl" data-a="残存性"></button></td></tr><tr><td>データと情報の区別</td><td>「気温25度」と「今日は暖かい」の違い</td><td>前者は<button class="bl" data-a="データ"></button>、後者は情報</td></tr><tr><td>権利の発生</td><td>著作権はどうすれば発生するか</td><td>作品を<button class="bl" data-a="作った"></button>瞬間</td></tr><tr><td>期間</td><td>特許権の保護期間</td><td>出願から<button class="bl" data-a="20年"></button></td></tr><tr><td>同意の方式</td><td>「事前同意」はどちらか</td><td><button class="bl" data-a="オプトイン"></button></td></tr></tbody></table></div>
+<div class="tool"><button class="btn" data-all="s4">この節の答えをぜんぶ見る</button></div></section>
+<section id="enshu"><h2>演習と類題（全3問）</h2><p>まず自分でノートに解いてから、「答えと解き方」を開いて確かめましょう。</p><h3>共通テスト過去問の出題分野に合わせた類題</h3><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問1</b>　小説を書いた人に、創作した時点で自動的に発生する権利は何ですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：著作権</b></p><ol style="margin:0;padding-left:1.4em"><li>著作権は届け出が不要です（無方式主義）。</li></ol></details></div><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問2</b>　商品名やロゴマークを独占して使うための権利は何ですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：商標権</b></p><ol style="margin:0;padding-left:1.4em"><li>産業財産権の一つで、登録が必要です。</li></ol></details></div><div style="border:1px solid #cfe8da;border-radius:12px;padding:10px 12px;margin:10px 0;background:#fff"><p style="margin:0 0 6px"><b>問3</b>　本人の許可なく、顔が分かる写真をSNSに公開されないように主張できる権利は何ですか。</p><details><summary style="cursor:pointer;color:#0f5e3e;font-weight:700">答えと解き方</summary><p style="margin:6px 0"><b>答え：肖像権</b></p><ol style="margin:0;padding-left:1.4em"><li>みだりに撮影・公開されない権利です。</li></ol></details></div></section>
+<section id="renshu">
+ <div class="sec-head"><h2><span class="no">✎</span>練習問題</h2><span class="score" id="score"></span></div>
+ <p class="note">選んだらすぐ答えが出ます。まちがえたら「解説にもどる」で確かめよう。</p>
+ <div id="qs"></div>
+ <div class="tool"><button class="btn" id="retry">もう一度ちょうせんする</button></div>
+</section>
+
+<section id="akasheet">
+ <div class="sec-head"><h2 style="color:var(--red)"><span class="no" style="background:var(--red)">赤</span>赤シートまとめ</h2></div>
+ <p class="note">赤い字を隠して覚えよう。隠れた所をタップすると、そこだけ見えます。わからない所は「解説へ」で元のページにもどれます。</p>
+ <div class="tool"><button class="btn redb fill" id="sheetBtn">赤シートをかける</button></div>
+ <div class="sheet" id="sheet"><ul id="sum"></ul></div>
+</section>
+
+</main>
+<footer class="wrap">江原予備校 高校GAMBA 情報Ⅰ 共通テスト対策 ／ 1. 情報社会と権利</footer>
+<script>
+{
+const Q=[{"q": "「メールを送っても、送信済みフォルダに残る」は、情報のどの特性ですか。", "c": ["複製性", "物質性", "残存性", "伝播性"], "a": 2, "s": "s1", "e": "手紙と違い、送っても自分の端末に残ります。"}, {"q": "「データ・情報・知識」の関係として、最も適切なものはどれですか。", "c": ["3つはすべて同じ意味である", "知識を集めるとデータになる", "データは情報より価値が高い", "データを加工すると情報になり、情報が蓄積すると知識になる"], "a": 3, "s": "s1", "e": "データは生の事実、情報は意味を持たせたもの、知識は蓄積して使えるものです。"}, {"q": "個人情報に当てはまらないものはどれですか。", "c": ["「○○高校3年A組の田中さん」という表記", "氏名と顔写真", "日本の人口", "マイナンバー"], "a": 2, "s": "s2", "e": "人口は統計データで、特定の個人を識別できません。"}, {"q": "希望者だけがチェックを入れてメルマガを受け取る方式は何ですか。", "c": ["パブリシティ権", "プライバシーポリシー", "オプトイン", "オプトアウト"], "a": 2, "s": "s2", "e": "事前に同意をとる方式がオプトインです。"}, {"q": "イラストの著作権は、いつ発生しますか。", "c": ["公開して1か月後", "作品を完成させた瞬間", "特許庁に登録した時", "お金を払って認定を受けた時"], "a": 1, "s": "s3", "e": "無方式主義なので、手続きは不要です。"}, {"q": "商標権の保護期間として正しいものはどれですか。", "c": ["登録から10年で、何度でも更新できる", "登録から70年で更新できない", "登録から5年で更新できない", "登録から20年で更新できない"], "a": 0, "s": "s3", "e": "更新を続ければ、長く保有できます。"}];
+const S=[["s1", "送っても手元から消えない＝{残存性}"], ["s1", "何個でもコピーできる＝{複製性}"], ["s1", "世界中に広がる＝{伝播性}"], ["s2", "個人を特定できる情報＝{個人情報}"], ["s2", "事前に同意をとる方式＝{オプトイン}"], ["s2", "勝手に撮影・公表されない権利＝{肖像権}"], ["s3", "著作権は{無方式主義}"], ["s3", "著作権の保護は原則、死後{70年}"], ["s3", "特許権は出願から{20年}"], ["s3", "意匠権は出願から{25年}"], ["s3", "商標権は{更新}できる"]];
+const names={"s1": "情報の特性", "s2": "個人情報とプライバシー", "s3": "知的財産権", "s4": "試験ではこう出る"};
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>t.replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* 穴埋め */
+/* 穴埋め：はじめは答えが入っている。はがして（隠して）練習する */
+const lbl=bs=>bs.some(b=>b.classList.contains("open"))?"この節の答えをはがす（隠す）":"この節の答えをもどす";
+$$(".bl").forEach(b=>{b.innerHTML=esc(b.dataset.a).replace(/~(.+?)~/g,'<span style="text-decoration:overline">$1</span>');b.classList.add("open");b.setAttribute("aria-label","タップで答えを隠す・出す");b.addEventListener("click",()=>{b.classList.toggle("open");const sec=b.closest("section");const btn=sec&&sec.querySelector("[data-all]");if(btn)btn.textContent=lbl([...sec.querySelectorAll(".bl")]);syncAll()})});
+$$("[data-all]").forEach(btn=>{const bs=()=>$$("#"+btn.dataset.all+" .bl");btn.textContent=lbl(bs());btn.addEventListener("click",()=>{const hide=bs().some(b=>b.classList.contains("open"));bs().forEach(b=>b.classList.toggle("open",!hide));btn.textContent=lbl(bs());syncAll()})});
+const allBox=document.createElement("div");allBox.className="tool";allBox.style.marginTop="16px";
+allBox.innerHTML='<button class="btn fill" id="peelAll">ぜんぶの答えをはがす（隠す）</button><span class="note" style="align-self:center">まず答えを読んで覚え、次にはがして言えるか試そう。[　]をタップすると1つずつはがせます。</span>';
+const firstSec=document.querySelector("main section");if(firstSec)firstSec.parentNode.insertBefore(allBox,firstSec);
+const peel=document.getElementById("peelAll");
+function syncAll(){if(!peel)return;const any=$$(".bl").some(b=>b.classList.contains("open"));peel.textContent=any?"ぜんぶの答えをはがす（隠す）":"ぜんぶの答えをもどす";$$("[data-all]").forEach(btn=>{btn.textContent=lbl($$("#"+btn.dataset.all+" .bl"))})}
+if(peel)peel.addEventListener("click",()=>{const any=$$(".bl").some(b=>b.classList.contains("open"));$$(".bl").forEach(b=>b.classList.toggle("open",!any));syncAll()});
+
+
+/* 理解度 */
+$$(".abc").forEach(g=>{const k="abc-K1-"+g.dataset.k,bs=[...g.querySelectorAll("button")];const paint=v=>bs.forEach(b=>b.setAttribute("aria-pressed",b.textContent===v));paint(store.get(k));bs.forEach(b=>b.addEventListener("click",()=>{store.set(k,b.textContent);paint(b.textContent)}))});
+
+/* 練習問題 */
+let right=0,done=0;
+const drawQ=()=>{right=0;done=0;$("#score").textContent="";
+ $("#qs").innerHTML=Q.map((x,i)=>`<div class="q" data-i="${i}"><div class="qt">問${i+1}　${esc(x.q)}</div><div class="ch">${x.c.map((c,j)=>`<button data-j="${j}">${esc(c)}</button>`).join("")}</div><div class="fb"></div></div>`).join("");
+ $$(".q").forEach(el=>{const x=Q[el.dataset.i];el.querySelectorAll(".ch button").forEach(b=>b.addEventListener("click",()=>{if(el.classList.contains("done"))return;el.classList.add("done");done++;const ok=+b.dataset.j===x.a;if(ok)right++;b.classList.add(ok?"ok":"ng");el.querySelectorAll(".ch button")[x.a].classList.add("ok");
+  el.querySelector(".fb").innerHTML=(ok?"<b style='color:var(--green)'>正解！</b> ":"<b style='color:var(--red)'>おしい！</b> 正解は「"+esc(x.c[x.a])+"」。 ")+(x.e?esc(x.e)+" ":"")+`<a href="#${x.s}">解説「${names[x.s]}」にもどる →</a>`;
+  $("#score").textContent=`${right} / ${Q.length} 問正解`+(done===Q.length?(right===Q.length?"　全問正解！":"　もう一度やってみよう"):"");}))})};
+drawQ();$("#retry").addEventListener("click",drawQ);
+
+/* 赤シート */
+$("#sum").innerHTML=S.map(([s,t])=>`<li><span>${esc(t).replace(/\{(.+?)\}/g,'<button class="rs">$1</button>')}</span><a class="go" href="#${s}">解説へ ${names[s].split(" ")[0]} →</a></li>`).join("");
+$$(".rs").forEach(r=>r.addEventListener("click",()=>r.classList.toggle("peek")));
+const sheet=$("#sheet"),sb=$("#sheetBtn");
+sb.addEventListener("click",()=>{const on=!sheet.classList.contains("on");sheet.classList.toggle("on",on);$$(".rs").forEach(r=>r.classList.remove("peek"));sb.textContent=on?"赤シートをはずす":"赤シートをかける";sb.classList.toggle("fill",!on)});
+
+/* リンク先を光らせる */
+const flash=()=>{const id=location.hash.slice(1);const el=id&&document.getElementById(id);if(el&&el.dataset.sec){el.classList.remove("flash");void el.offsetWidth;el.classList.add("flash")}};
+window.addEventListener("hashchange",flash);flash();
+}
+</script>
+<style>.wb-slot,.wb-word{font:inherit;border:2px solid var(--green);border-radius:8px;background:#fff;color:var(--ink,#1b2622);padding:2px 10px;margin:2px;cursor:pointer}.wb-word.sel{background:#ffeb8a}.wb-slot.ok{background:#c4f5d5}.wb-slot.ng{background:#ffe0e0}</style>
+<script>document.querySelectorAll('.wb').forEach(function(w){var slots=[].slice.call(w.querySelectorAll('.wb-slot')),box=w.querySelector('.wb-words'),msg=w.querySelector('.wb-msg'),tm=w.querySelector('.wb-time'),sel=null,id=null,t0=0;
+function halt(){clearInterval(id);id=null}
+function reset(){halt();sel=null;box.textContent='';msg.textContent='';tm.textContent='0.0秒';slots.forEach(function(s){s.textContent='　　　　';s.className='wb-slot'})}
+w.querySelector('.wb-start').onclick=function(){reset();box.dataset.w.split('|').forEach(function(x){var b=document.createElement('button');b.type='button';b.className='wb-word';b.textContent=x;b.onclick=function(){box.querySelectorAll('.wb-word').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel=x};box.appendChild(b)});t0=Date.now();id=setInterval(function(){tm.textContent=((Date.now()-t0)/1000).toFixed(1)+'秒'},100)};
+slots.forEach(function(s){s.onclick=function(){if(sel){s.textContent=sel;s.className='wb-slot'}}});
+w.querySelector('.wb-check').onclick=function(){var n=0;slots.forEach(function(s){var ok=s.textContent===s.dataset.a;if(ok)n++;s.className='wb-slot '+(ok?'ok':'ng')});msg.textContent=slots.length+'問中'+n+'問正解';if(n===slots.length)halt()};
+w.querySelector('.wb-show').onclick=function(){halt();slots.forEach(function(s){s.textContent=s.dataset.a;s.className='wb-slot ok'})}});</script>
+<link rel="stylesheet" href="koe/koe.css">
+<script src="koe/goku.js"></script>
+<script src="koe/data/K1.js"></script>
+<script src="koe/koe.js" data-unit="K1"></script>
+</body>
+</html>
