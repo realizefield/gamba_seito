@@ -1,7 +1,7 @@
 # 物理の各ページの </body> の前に、動くポップ解説の読みこみを入れる（何度実行してもよい）
 import re,sys,os,hashlib
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')
-P={'buttai':'buttai-undou','tsuriai':'tsuriai','undou':'undouhouteishiki','energy':'shigoto-energy','undouryou':'undouryou','enundou':'enundou','tanshindou':'tanshindou','banyuu':'banyuinryoku','nami':'nami','kansho':'kansho','oto':'oto','netsu':'netsu','kitai':'kitai','bunshi':'bunshi','denkai':'denkai','condenser':'condenser','kairo':'kairo','denryu':'denryu','yudou':'yudou','kouryu':'kouryu'}
+P={'buttai':'buttai-undou','tsuriai':'tsuriai','undou':'undouhouteishiki','energy':'shigoto-energy','undouryou':'undouryou','enundou':'enundou','tanshindou':'tanshindou','banyuu':'banyuinryoku','nami':'nami','kansho':'kansho','oto':'oto','netsu':'netsu','kitai':'kitai','bunshi':'bunshi','denkai':'denkai','condenser':'condenser','kairo':'kairo','denryu':'denryu','yudou':'yudou','kouryu':'kouryu','denshi':'denshi','genshi':'genshi'}
 v=lambda f:hashlib.md5(open(os.path.join(R,f),'rb').read()).hexdigest()[:8]
 for u,p in P.items():
     if not os.path.exists(f'{R}/{u}/t.js'): continue
