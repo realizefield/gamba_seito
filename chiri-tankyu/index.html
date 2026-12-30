@@ -5573,7 +5573,7 @@ const store={get(k,d){try{const v=localStorage.getItem("chiritankyu:"+k);return 
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
 
 /* 動く地図（ugoku/）がある単元。作ったら、ここに番号を足す */
-const UGK=window.claude?[]:[1,2,3,4,5,26,27,28,29],hasUg=u=>UGK.includes(u.no);
+const UGK=window.claude?[]:[...Array(18)].map((_,i)=>i+1).concat(26,27,28,29),hasUg=u=>UGK.includes(+u.no);
 const MODES=[["flow","流れでわかる"],["ugoku","動く地図"],["tl","年表"],["map","地図"],["quiz","4択テスト"],["exam","入試類題"],["terms","用語"]];
 let st={u:0,m:"flow",map:0,sheet:false,era:null,talk:store.get("talk",true)!==false};document.body.classList.toggle("notalk",!st.talk);
 const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);

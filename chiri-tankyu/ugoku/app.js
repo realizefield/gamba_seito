@@ -123,12 +123,14 @@ function review(){st.sheet=true;$("#lp").querySelectorAll(".pin").forEach(g=>g.c
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function quizList(){const s=S();if(s.cl)return s.cl.map(k=>({k,t:s.cq[k]}));const o=[];s.steps.forEach((x,i)=>(x.p||[]).forEach(p=>{if(p[5]&&!o.some(y=>y.m===MM(i)&&y.x===p[1]&&y.y===p[2]))o.push({m:MM(i),a:x.a,k:p[0],x:p[1],y:p[2],ic:p[3],sub:p[4],t:p[5]})}));return o.length>1||(s.dq&&o.length)?o:[]}
 const say1=k=>COMMON[k][Math.floor(Math.random()*COMMON[k].length)];
+/* 地図の上が画面の外に出ていたら、見える所へもどす（スマホで縦長の地図のとき） */
+function seeMap(){const e=$("#stage");let t=e.getBoundingClientRect().top;try{if(window.frameElement)t+=window.frameElement.getBoundingClientRect().top}catch(x){}if(t<0)e.scrollIntoView({block:"start"})}
 function quizStart(){clearTimeout(step.t);stopVoice();setPlay(false);const s=S(),all=quizList();st.quiz={L:shuffle(all).slice(0,6),all,i:-1,ok:0,miss:0,lock:true};document.body.classList.add("qz");$("#end").classList.remove("on");$("#card").classList.remove("on");$("#scene").classList.remove("on");$("#scene").dataset.k="";$("#peel").classList.remove("on");st.wait=null;
   const t=COMMON[s.cl?"cstart":"qstart"][0];$("#sub").innerHTML=cap(t);quizBoard();speak(t,null,quizNext)}
 function quizBoard(){const s=S(),q=st.quiz;if(s.cl){$("#stage").classList.add("clm","all");q.G=shuffle(s.cl);$("#graph").innerHTML=`<div class="three">${q.G.map(k=>`<button data-g="${k}" aria-label="雨温図">${climMini(k,s.mx)}？</button>`).join("")}</div>`;return}
   const M=q.L[Math.max(0,q.i)].m;setMap(M,s.f,q.L[Math.max(0,q.i)].a);q.C=q.all.filter(p=>p.m===M).map(p=>({...p})).concat(((s.dq||{})[M]||[]).map(d=>({k:"",x:d[0],y:d[1]})));$("#la").innerHTML="";$("#lp").innerHTML="";cam(FIGM.has(M)?fit([],M):fit(q.C.map(p=>[p.x,p.y]),M,420));quizDots()}
 function quizDots(){const q=st.quiz,z=(vb[2]/px()).toFixed(4);$("#lp").innerHTML=q.C.map((p,j)=>`<g class="cd" data-c="${j}" transform="translate(${p.x} ${p.y})"><g class="sc" transform="scale(${z})"><circle r="24" fill="transparent"/><circle r="${px()<560?12:16}" fill="#fff" stroke="#e2384a" stroke-width="4"/><text y="6" font-size="17" text-anchor="middle" fill="#e2384a">？</text></g></g>`).join("")}
-function quizNext(){const q=st.quiz;if(!q)return;q.i++;q.miss=0;if(q.i>=q.L.length)return quizEnd();const x=q.L[q.i];q.lock=false;if(q.i)quizBoard();
+function quizNext(){const q=st.quiz;if(!q)return;q.i++;q.miss=0;if(q.i>=q.L.length)return quizEnd();const x=q.L[q.i];q.lock=false;seeMap();if(q.i)quizBoard();
   $("#sub").innerHTML=`<small>第${q.i+1}問／${q.L.length}</small><br>`+ruby(x.t);speak(x.t)}
 function quizHit(good,el,x){const q=st.quiz;if(q.lock)return;
   if(good){q.lock=true;if(!q.miss)q.ok++;sfx.ok();confetti(el);const t=say1("ok");$("#sub").innerHTML=`<b style="color:var(--red)">正解！</b>　${ruby(x.k)}${x.sub?"（"+ruby(x.sub)+"）":""}`;quizShow(x);speak(t,null,()=>setTimeout(()=>st.quiz===q&&quizNext(),900))}
@@ -163,7 +165,7 @@ document.addEventListener("click",e=>{const c=s=>e.target.closest(s);let b;wake(
   if(b=c("#self")){st.self=!st.self;b.setAttribute("aria-pressed",st.self);b.textContent=st.self?"自分でめくる：オン":"自分でめくる";if(!st.self)peelNow();return}
   if(b=c("#rate")){st.rate=st.rate===1?1.25:st.rate===1.25?.8:1;if(clock&&clock.fake){clock.at=clock.now();clock.t0=performance.now()}A.playbackRate=st.rate;b.textContent=`速さ ${st.rate}倍`;return}
   if(c("#peel"))return peelNow();if(c("#quit"))return open(st.u,st.s);
-  if(b=c("[data-a]")){const a=b.dataset.a;if(a==="quiz")quizStart();if(a==="sheet")review();if(a==="nx"){open(st.u,st.s+1);step(0);let F=null;try{F=window.frameElement}catch(e){}F?F.scrollIntoView({behavior:"smooth",block:"start"}):scrollTo({top:0,behavior:"smooth"})}if(a==="again")step(0);return}
+  if(b=c("[data-a]")){const a=b.dataset.a;if(a==="quiz")quizStart();if(a==="sheet")review();if(a==="nx"){open(st.u,st.s+1);step(0);let F=null;try{F=window.frameElement}catch(e){}F?F.scrollIntoView({behavior:"smooth",block:"start"}):scrollTo({top:0,behavior:"smooth"})}if(a==="again"){step(0);seeMap()}return}
   if(st.quiz&&!st.quiz.lock){const q=st.quiz,x=q.L[q.i];
     if(b=c("[data-g]"))return quizHit(b.dataset.g===x.k,b,x);
     if(c("#map")){const r=mapEl.getBoundingClientRect(),k=r.width/vb[2];let m=null;q.C.forEach((p,j)=>{const d=Math.hypot(r.left+(p.x-vb[0])*k-e.clientX,r.top+(p.y-vb[1])*k-e.clientY);if(d<48&&(!m||d<m.d))m={d,j,p}});if(m){const g=$(`#lp [data-c="${m.j}"]`);if(g)quizHit(m.p.x===x.x&&m.p.y===x.y,g,x)}}return}
