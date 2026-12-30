@@ -1,0 +1,19 @@
+/* 単元26 風と海流：模式図 */
+{const R=250,cx=450,cy=280,yl=d=>cy-R*Math.sin(d*Math.PI/180),xw=y=>Math.sqrt(R*R-(y-cy)**2),bd=(a,b,c)=>{const y1=yl(a),y2=yl(b);return `<path d="M${cx-xw(y1)} ${y1}A${R} ${R} 0 0 0 ${cx-xw(y2)} ${y2}H${cx+xw(y2)}A${R} ${R} 0 0 0 ${cx+xw(y1)} ${y1}Z" fill="${c}"/>`};
+ const ds=[8,37,23,-23,-37,67,55,-55,-67];
+ const w=(x,a,x2,b,c)=>ARR(`M${x} ${yl(a)}Q${(x+x2)/2+(x2-x)*.12} ${(yl(a)*.45+yl(b)*.55)} ${x2} ${yl(b)}`,c,11);
+ const cell=(a,b,s)=>{const p=(d,r)=>{const t=d*Math.PI/180;return `${(cx+s*r*Math.cos(t)).toFixed(0)} ${(cy-r*Math.sin(t)).toFixed(0)}`},m=(a+b)/2;return `<path class="fl" d="M${p(a,262)}L${p(a,312)}Q${p(m,336)} ${p(b,312)}L${p(b,262)}" fill="none" stroke="#e2384a" stroke-width="7" stroke-linecap="round" marker-end="url(#zare2384a)"/>`};
+ ZU("taiki",560,`<rect width="900" height="560" fill="#1d2440"/>`+ZMK("#e2384a","#1573c9","#e07a1f","#2f7d5b","#6b5fb0")+`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#cfeafb"/>`+bd(8,-8,"#fbb59c")+bd(37,23,"#fbe08a")+bd(-23,-37,"#fbe08a")+bd(67,55,"#b9dcae")+bd(-55,-67,"#b9dcae")
+ +`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#fff" stroke-width="3"/><path d="M${cx-R} ${cy}H${cx+R}" stroke="#e2384a" stroke-width="3" stroke-dasharray="10 8"/>`
+ +`<g class="wn">${[350,450,550].map(x=>w(x+30,20,x-30,9,"#e07a1f")+w(x+30,-20,x-30,-9,"#e07a1f")).join("")}${[360,450,540].map(x=>w(x-30,39,x+34,53,"#2f7d5b")+w(x-30,-39,x+34,-53,"#2f7d5b")).join("")}${[430,500].map(x=>w(x+24,79,x-20,69,"#6b5fb0")+w(x+24,-79,x-20,-69,"#6b5fb0")).join("")}</g>`
+ +`<g class="cel">${[1,-1].map(s=>cell(4,28,s)+cell(-4,-28,s)).join("")}</g>`)}
+/* フェーン */
+ZU("fohn",520,SKYR(520)+ZMK("#1573c9","#e2384a")+`<path d="M0 520V420H150Q300 400 400 200Q450 120 500 200Q600 400 750 420H900V520Z" fill="url(#gl)" stroke="#5d4025" stroke-width="3"/><path d="M0 420H150Q300 400 400 200Q450 120 450 150Q440 300 380 420Q300 440 0 436Z" fill="#8cc06a"/>
+ ${CLOUD(300,110,1.5,.1,"#aab6c4")}${CLOUD(390,86,1.2,.3,"#aab6c4")}${DROPS(230,400,140,150,0,24)}${ARR("M60 380H150Q270 360 350 210","#1573c9",15)}${ARR("M540 200Q630 360 740 380H830","#e2384a",15)}
+ <circle r="17" fill="#fff" stroke="#33313a" stroke-width="4"><animateMotion dur="6s" repeatCount="indefinite" path="M40 384H150Q300 360 390 180Q450 96 510 180Q600 360 750 384H860"/><animate attributeName="fill" dur="6s" repeatCount="indefinite" values="#ffd76a;#8fd3f2;#8fd3f2;#ff7a4a;#ff7a4a" keyTimes="0;.4;.5;.85;1"/></circle>
+ ${HOUSE(800,420,0)}${HOUSE(850,420,0)}${[[80,470,"20℃","#a86a00"],[450,250,"10℃","#1573c9"],[800,470,"30℃","#e2384a"]].map(([x,y,t,c])=>`<rect x="${x-50}" y="${y-32}" width="100" height="44" rx="12" fill="#fff" stroke="${c}" stroke-width="3"/>${ZL(x,y,t,30,c)}`).join("")}${ZL(450,300,"高さ2000m",20,"#fff")}`);
+/* エルニーニョ・ふだん・ラニーニャ：太平洋を横から見た図 */
+{const E=(k,xw,dp,wind,up,cl)=>ZU(k,480,SKYR(480)+ZMK("#2f7d5b","#1573c9")+`<path d="M90 214H810V480H90Z" fill="#6aaee0"/><path d="M90 ${212-(dp>60?6:0)}L${xw} 214Q${xw-40} ${226+dp*.2} ${(xw+90)/2} ${226+dp*.75}T90 ${226+dp}Z" fill="#f28a62"/><path d="M0 190H70L112 222V480H0Z" fill="#c9b27a" stroke="#5d4025" stroke-width="3"/><path d="M900 150H850L792 222V480H900Z" fill="#c9b27a" stroke="#5d4025" stroke-width="3"/>
+ ${CLOUD(cl,66,1.7,.1,"#9fabba")}${CLOUD(cl+70,80,1.2,.2,"#9fabba")}${DROPS(cl-70,cl+120,100,100,0,22)}${[620,460].map(x=>x-150>cl+60||k==="ele"&&x===620?ARR(`M${x+90} 176H${x+90-wind*8}`,"#2f7d5b",wind):"").join("")}
+ ${up?ARR(`M740 420V${up>10?262:280}`,"#1573c9",up)+(up>12?ARR("M680 430V290","#1573c9",up):""):""}${[0,1,2].map(i=>`<circle r="6" fill="#fff" fill-opacity=".7"><animateMotion dur="${k==="ele"?9:k==="ell"?3:5}s" begin="-${i*1.6}s" repeatCount="indefinite" path="${k==="ele"?"M200 232H760":"M760 232H200"}"/></circle>`).join("")}${ZL(54,330,"東南",32)}${ZL(54,360,"アジア",28)}${ZL(850,340,"ペルー",28)}${ZL(300,440,"冷たい水",34,"#123c66")}`);
+ E("elf",560,110,11,13,190);E("ele",796,50,6,0,440);E("ell",420,150,16,18,170)}

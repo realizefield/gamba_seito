@@ -76,6 +76,7 @@ rt{font-size:10px;color:var(--sub);font-weight:500}
 pre{white-space:pre-wrap;font:14px/1.7 inherit;font-family:inherit;background:var(--bg);border-radius:10px;padding:12px;margin:8px 0;max-height:320px;overflow:auto}
 .btn{border:2px solid var(--main);background:var(--paper);color:var(--main);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
 .btn.fill{background:var(--head);color:#fff}
+.ugbtn{display:flex;align-items:center;gap:14px;width:100%;margin:14px 0;padding:12px 18px;border:0;border-radius:16px;background:var(--head);color:#fff;font-weight:900;font-size:20px;text-align:left}.ugbtn b{display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:50%;background:#fff;color:#d6273a;padding-left:3px}.ugbtn small{display:block;font-size:14px;font-weight:500}.ugf{scroll-margin-top:72px;display:block;width:100%;height:700px;border:0}
 .btn.ghost{border-color:var(--line);color:var(--ink)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 /* 年表 */
@@ -5571,7 +5572,9 @@ function fmt(s){
 const store={get(k,d){try{const v=localStorage.getItem("chiritankyu:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("chiritankyu:"+k,JSON.stringify(v));return true}catch(e){return false}}};
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
 
-const MODES=[["flow","流れでわかる"],["tl","年表"],["map","地図"],["quiz","4択テスト"],["exam","入試類題"],["terms","用語"]];
+/* 動く地図（ugoku/）がある単元。作ったら、ここに番号を足す */
+const UGK=window.claude?[]:[1,2,3,4,5,26,27,28,29],hasUg=u=>UGK.includes(u.no);
+const MODES=[["flow","流れでわかる"],["ugoku","動く地図"],["tl","年表"],["map","地図"],["quiz","4択テスト"],["exam","入試類題"],["terms","用語"]];
 let st={u:0,m:"flow",map:0,sheet:false,era:null,talk:store.get("talk",true)!==false};document.body.classList.toggle("notalk",!st.talk);
 const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);
 if(h){const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}
@@ -5583,7 +5586,7 @@ function renderTabs(){
   $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="章">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
     `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
   const u0=UNITS[st.u];
-  $("#modes").innerHTML=MODES.filter(([k])=>(k!=="map"||(u0.maps&&u0.maps.length))&&(k!=="tl"||(u0.timeline&&u0.timeline.length))).map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
+  $("#modes").innerHTML=MODES.filter(([k])=>(k!=="ugoku"||hasUg(u0))&&(k!=="map"||(u0.maps&&u0.maps.length))&&(k!=="tl"||(u0.timeline&&u0.timeline.length))).map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
 }
 function head(u){return `<h2>単元${u.no}　${esc(u.title)}</h2><p class="meta">${esc([u.era,u.page].filter(Boolean).join("／"))}</p>`}
 
@@ -5603,7 +5606,7 @@ function illus(u){
    </details></section>`;
 }
 function flow(u){
-  return head(u)+`<div class="catch">${esc(u.catch)}</div>`+illus(u)+
+  return head(u)+`<div class="catch">${esc(u.catch)}</div>`+illus(u)+(hasUg(u)?`<button class="ugbtn" data-m="ugoku"><b>▶</b><span>動く地図で見る<small>四国めたんの声に合わせて、図が動きます。クイズつき</small></span></button>`:"")+
   `<p class="howto">赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。図の中の、点線のついた言葉もタップできます。</p>`+
   (u.flow.some(s=>s.talk||s.talk2)?`<div class="tksw" role="group" aria-label="ソラと先生の対話"><span>ソラと先生の対話</span><span class="seg"><button data-act="talk" data-on="1" aria-pressed="${st.talk}">出す</button><button data-act="talk" data-on="0" aria-pressed="${!st.talk}">出さない</button></span></div>`:"")+
   u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||"")}の図" loading="lazy">`:""}${(s.imgs||[]).map(([src,al])=>`<img class="sumimg" data-act="zoom" src="${esc(src)}" alt="${esc(al)}の図" loading="lazy">`).join("")}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${talk(s.talk2)}${s.widget?`<figure class="fig2"><figcaption>${esc(s.widget.title)}</figcaption><div class="wd" data-w="${esc(s.widget.type)}"></div><p class="howto">${esc(s.widget.note||"")}</p></figure>`:""}${[s.fig,s.fig2].filter(Boolean).map(g=>`<figure class="fig2"><figcaption>${esc(g.title)}</figcaption>${g.f[0]==="lmap"?`<div class="lmapbox">${FIGS.lmap(g.f[1]).s}</div>`:FIGS[g.f[0]](g.f[1])}<p class="howto">${esc(g.note)}</p></figure>`).join("")}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説${typeof AUDIO!=="undefined"&&AUDIO[`u${u.no}_${si}`]?"（四国めたん）":""}</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">${esc(s.h.charAt(0))} のミニテスト</button>`:""}</div></section>`).join("")+
@@ -5833,16 +5836,19 @@ async function savePdf(u,k){const msg=t=>{const e=$("#prmsg");if(e)e.textContent
     if(window.claude)throw 0;
     const a=document.createElement("a");a.href=URL.createObjectURL(data);a.download=name;a.click();msg("保存しました。PDFを開いて、両面で印刷してください。")}
   catch(e){msg("ここではPDFを保存できませんでした。先生に印刷用のPDFをもらってください。")}}
-const VIEWS={flow,tl,map,quiz,exam,terms};
+/* ----- 動く地図（ugoku/ を単元の中に開く） ----- */
+function ugoku(u){return head(u)+`<iframe class="ugf" src="ugoku/index.html?emb=1#u${u.no}-1" title="単元${u.no}の動く地図" allow="autoplay"></iframe>`+nextBtn("flow","流れでわかるにもどる")+nextBtn("quiz","4択テストに挑戦")}
+const VIEWS={flow,ugoku,tl,map,quiz,exam,terms};
 function render(scroll){
   const u=UNITS[st.u];
   if(st.m==="map"&&!(u.maps&&u.maps.length))st.m="flow";
+  if(st.m==="ugoku"&&!hasUg(u))st.m="flow";
   if(st.m==="tl"&&!(u.timeline&&u.timeline.length))st.m="flow";
   renderTabs();
   $("#main").innerHTML=VIEWS[st.m](u);
   initWidgets();const sx=document.querySelector(".scrollx");if(sx)sx.scrollLeft=(sx.scrollWidth-sx.clientWidth)*.38;
   const sheetOK=st.m==="flow"||st.m==="tl";
-  $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
+  document.querySelector("button.mini").classList.toggle("hide",st.m==="ugoku");  $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
   document.body.classList.toggle("sheet",st.sheet&&sheetOK);
   const hs="u"+u.no+"-"+st.m; if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs);
   store.set("last",{u:st.u,m:st.m});
