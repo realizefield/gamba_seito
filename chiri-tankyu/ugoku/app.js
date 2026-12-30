@@ -152,7 +152,7 @@ function drawBar(){$("#bar").innerHTML=S().steps.map((_,i)=>`<button data-i="${i
 function open(u,s){if(window.VOICE_LOAD)VOICE_LOAD(UGOKU[u].no);clearTimeout(step.t);stopVoice();st.quiz=null;document.body.classList.remove("qz");st.sheet=false;st.u=u;st.s=s;st.i=-1;st.wait=null;tabs();base=null;const x=S();
   $("#stage").classList.toggle("clm",!!x.cl);$("#stage").classList.toggle("all",!!x.cl);$("#scene").classList.remove("on");$("#scene").dataset.k="";$("#card").classList.remove("on");$("#peel").classList.remove("on");$("#end").classList.remove("on");
   $("#graph").innerHTML=x.cl?`<div class="three">${x.cl.map(c=>`<div>${climMini(c,x.mx)}${c}</div>`).join("")}</div>`:"";
-  if(!x.cl){drawMap(0,true)}$("#sub").innerHTML=ruby(`${N[s]} ${x.h}`)+"<br><small>「はじめる」をおすと、四国めたんの説明が始まります。</small>";$("#start").style.display="";setPlay(false);drawBar();
+  if(!x.cl){drawMap(0,true)}$("#sub").innerHTML=ruby(`${N[s]} ${x.h}`)+"<br><small>「はじめる」をおすと、四国めたんの説明が始まります。</small>";{const b=$("#start");b.disabled=false;b.innerHTML="<b>▶ はじめる</b>";b.style.display=""}setPlay(false);drawBar();
   try{history.replaceState(null,"",`#u${U().no}-${s+1}`)}catch(e){}}
 function toggle(){wake();if(st.quiz)return;const n=S().steps.length;if(st.i<0||(!st.play&&$("#end").classList.contains("on")))return st.sheet=false,step(0);
   if(st.play){setPlay(false);clearTimeout(step.t);hold()}else{setPlay(true);if(clock){if(!st.wait)unhold()}else st.i+1<n?step(st.i+1):sectionEnd()}}
